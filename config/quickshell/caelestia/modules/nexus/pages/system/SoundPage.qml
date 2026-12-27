@@ -88,6 +88,14 @@ PageBase {
         }
 
         SectionHeader {
+            text: L10n.t("Dispositivos y códecs")
+        }
+
+        SoundCards {
+            Layout.fillWidth: true
+        }
+
+        SectionHeader {
             text: L10n.t("Avanzado")
         }
 

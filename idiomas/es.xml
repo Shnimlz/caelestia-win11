@@ -1,0 +1,3838 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="es" sourcelanguage="en">
+<context>
+    <name>shell</name>
+    <message>
+        <source>"%1" | %2 | %3</source>
+        <comment>selected file label</comment>
+        <translation>«%1» | %2 | %3</translation>
+    </message>
+    <message>
+        <source>"%1" </source>
+        <comment> Folder|selected folder label</comment>
+        <translation>«%1» | Carpeta</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <comment>keyboard layout language and code</comment>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>%1 - %2</source>
+        <comment>keyboard layout code and name</comment>
+        <translation>%1 - %2</translation>
+    </message>
+    <message>
+        <source>%1 - %2</source>
+        <comment>track artist and title</comment>
+        <translation>%1 - %2</translation>
+    </message>
+    <message>
+        <source>%1 - enable it to use it</source>
+        <translation>%1: actívala para usarla</translation>
+    </message>
+    <message>
+        <source>%1 / %2</source>
+        <comment>min/max temperature</comment>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>%1 Gbps</source>
+        <translation>%1 Gbps</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
+    </message>
+    <message>
+        <source>%1 Mbps</source>
+        <translation>%1 Mbps</translation>
+    </message>
+    <message>
+        <source>%1 days ago</source>
+        <translation>Hace %1 días</translation>
+    </message>
+    <message>
+        <source>%1 km/h</source>
+        <translation>%1 km/h</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>Quedan %1</translation>
+    </message>
+    <message>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <source>%1 on monitor %2 at %3, %4</source>
+        <translation>%1 en el monitor %2 en %3, %4</translation>
+    </message>
+    <message>
+        <source>%1 pending tasks</source>
+        <translation>%1 tareas pendientes</translation>
+    </message>
+    <message>
+        <source>%1 tasks open</source>
+        <translation>%1 tareas abiertas</translation>
+    </message>
+    <message>
+        <source>%1 tasks waiting</source>
+        <translation>%1 tareas esperando</translation>
+    </message>
+    <message>
+        <source>%1 weeks, %2 days left</source>
+        <translation>Faltan %1 semanas y %2 días</translation>
+    </message>
+    <message>
+        <source>%1 · v%2</source>
+        <translation>%1 · v%2</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <comment>vpn name and reason</comment>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>%1d</source>
+        <comment>abbreviated notification age, days</comment>
+        <translation>%1 d</translation>
+    </message>
+    <message>
+        <source>%1h %2m</source>
+        <comment>battery time remaining</comment>
+        <translation>%1 h %2 min</translation>
+    </message>
+    <message>
+        <source>%1h</source>
+        <comment>abbreviated notification age, hours</comment>
+        <translation>%1 h</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <comment>abbreviated notification age, minutes</comment>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%1m</source>
+        <comment>battery time remaining</comment>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>%n app playing audio</source>
+        <translation>%n aplicación reproduciendo sonido</translation>
+    </message>
+    <message>
+        <source>%n apps playing audio</source>
+        <translation>%n aplicaciones reproduciendo sonido</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n day</source>
+        <translation><numerusform>%n día</numerusform><numerusform>%n días</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n device available</source>
+        <translation><numerusform>%n dispositivo disponible</numerusform><numerusform>%n dispositivos disponibles</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n device available (%1 connected)</source>
+        <translation><numerusform>%n dispositivo disponible (%1 conectados)</numerusform><numerusform>%n dispositivos disponibles (%1 conectados)</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hour</source>
+        <translation><numerusform>%n hora</numerusform><numerusform>%n horas</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n min</source>
+        <translation><numerusform>%n min</numerusform><numerusform>%n min</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n minute</source>
+        <translation><numerusform>%n minuto</numerusform><numerusform>%n minutos</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n network available</source>
+        <translation><numerusform>%n red disponible</numerusform><numerusform>%n redes disponibles</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n notification</source>
+        <translation><numerusform>%n notificación</numerusform><numerusform>%n notificaciones</numerusform></translation>
+    </message>
+    <message>
+        <source>%n plugin(s) installed - enable them in the list above</source>
+        <translation>%n extensiones instaladas; actívalas en la lista de arriba</translation>
+    </message>
+    <message>
+        <source>%n plugin(s) updated</source>
+        <translation>%n extensiones actualizadas</translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>duration component separator</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>, </source>
+        <comment>uptime component separator</comment>
+        <translation>, </translation>
+    </message>
+    <message>
+        <source>12-hour</source>
+        <translation>12 horas</translation>
+    </message>
+    <message>
+        <source>2.4 GHz</source>
+        <translation>2,4 GHz</translation>
+    </message>
+    <message>
+        <source>24-hour</source>
+        <translation>24 horas</translation>
+    </message>
+    <message>
+        <source>5 GHz</source>
+        <translation>5 GHz</translation>
+    </message>
+    <message>
+        <source>7-day forecast</source>
+        <translation>Pronóstico de 7 días</translation>
+    </message>
+    <message>
+        <source>AC</source>
+        <translation>CA</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Acerca de</translation>
+    </message>
+    <message>
+        <source>Action prefix</source>
+        <translation>Prefijo de acciones</translation>
+    </message>
+    <message>
+        <source>Actions</source>
+        <translation>Acciones</translation>
+    </message>
+    <message>
+        <source>Active indicator</source>
+        <translation>Indicador del área activa</translation>
+    </message>
+    <message>
+        <source>Active since %1</source>
+        <translation>Activo desde %1</translation>
+    </message>
+    <message>
+        <source>Active trail</source>
+        <translation>Estela al cambiar</translation>
+    </message>
+    <message>
+        <source>Active window</source>
+        <translation>Ventana activa</translation>
+    </message>
+    <message>
+        <source>Actively probe for a network that doesn't broadcast its name</source>
+        <translation>Busca una red que no anuncia su nombre</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Agregar</translation>
+    </message>
+    <message>
+        <source>Add VPN provider</source>
+        <translation>Agregar VPN</translation>
+    </message>
+    <message>
+        <source>Add countdowns in Nexus</source>
+        <translation>Añade cuentas atrás en Configuración</translation>
+    </message>
+    <message>
+        <source>Add entry</source>
+        <translation>Agregar elemento</translation>
+    </message>
+    <message>
+        <source>Add network</source>
+        <translation>Agregar red</translation>
+    </message>
+    <message>
+        <source>Add new entry</source>
+        <translation>Agregar un elemento</translation>
+    </message>
+    <message>
+        <source>Add provider</source>
+        <translation>Agregar VPN</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Dirección</translation>
+    </message>
+    <message>
+        <source>Address (CIDR)</source>
+        <translation>Dirección (CIDR)</translation>
+    </message>
+    <message>
+        <source>Address: %1</source>
+        <comment>window address</comment>
+        <translation>Dirección: %1</translation>
+    </message>
+    <message>
+        <source>Address: unknown</source>
+        <comment>window address</comment>
+        <translation>Dirección: desconocida</translation>
+    </message>
+    <message>
+        <source>Adjust the volume of individual apps currently playing audio.</source>
+        <translation>Ajusta por separado las aplicaciones que están reproduciendo sonido.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todas</translation>
+    </message>
+    <message>
+        <source>All apps</source>
+        <translation>Todas las aplicaciones</translation>
+    </message>
+    <message>
+        <source>All done</source>
+        <translation>Todo listo</translation>
+    </message>
+    <message>
+        <source>All networks</source>
+        <translation>Todas las redes</translation>
+    </message>
+    <message>
+        <source>All tasks complete</source>
+        <translation>Todas las tareas hechas</translation>
+    </message>
+    <message>
+        <source>All up to date!</source>
+        <translation>¡Todo al día!</translation>
+    </message>
+    <message>
+        <source>Allow actions that shut down or log out</source>
+        <translation>Permite apagar o cerrar sesión desde Inicio</translation>
+    </message>
+    <message>
+        <source>Allow nearby devices to find this one</source>
+        <translation>Permite que los dispositivos cercanos encuentren este equipo</translation>
+    </message>
+    <message>
+        <source>Allow nearby devices to pair with this one</source>
+        <translation>Permite que los dispositivos cercanos se emparejen con este equipo</translation>
+    </message>
+    <message>
+        <source>Allow this device to connect automatically</source>
+        <translation>Permite que se conecte solo</translation>
+    </message>
+    <message>
+        <source>Allow this device to wake the system</source>
+        <translation>Permite que saque al equipo de la suspensión</translation>
+    </message>
+    <message>
+        <source>Always visible</source>
+        <translation>Siempre visible</translation>
+    </message>
+    <message>
+        <source>Amount the brightness changes per scroll (%)</source>
+        <translation>Cuánto cambia con cada giro de la rueda (%)</translation>
+    </message>
+    <message>
+        <source>Amount the volume changes per scroll (%)</source>
+        <translation>Cuánto cambia con cada giro de la rueda (%)</translation>
+    </message>
+    <message>
+        <source>An error occurred</source>
+        <translation>Ocurrió un error</translation>
+    </message>
+    <message>
+        <source>Annotate</source>
+        <translation>Anotar</translation>
+    </message>
+    <message>
+        <source>App ID</source>
+        <translation>Identificador</translation>
+    </message>
+    <message>
+        <source>App info</source>
+        <translation>Información de la aplicación</translation>
+    </message>
+    <message>
+        <source>App volumes</source>
+        <translation>Mezclador de volumen</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Apariencia</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Apps</source>
+        <translation>Aplicaciones</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to install %1?</source>
+        <translation>¿Seguro que quieres instalar %1?</translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation>Artista</translation>
+    </message>
+    <message>
+        <source>Asks for administrator rights (pkexec)</source>
+        <translation>Pide permisos de administrador (pkexec)</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Sonido</translation>
+    </message>
+    <message>
+        <source>Audio &amp; media</source>
+        <translation>Sonido y multimedia</translation>
+    </message>
+    <message>
+        <source>Audio idle</source>
+        <translation>Sonido inactivo</translation>
+    </message>
+    <message>
+        <source>Audio input changed</source>
+        <translation>Cambió la entrada de sonido</translation>
+    </message>
+    <message>
+        <source>Audio input changes</source>
+        <translation>La entrada de sonido</translation>
+    </message>
+    <message>
+        <source>Audio output changed</source>
+        <translation>Cambió la salida de sonido</translation>
+    </message>
+    <message>
+        <source>Audio output changes</source>
+        <translation>La salida de sonido</translation>
+    </message>
+    <message>
+        <source>Authentication required</source>
+        <translation>Requiere autenticación</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Autor</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Automatic (DHCP)</source>
+        <translation>Automática (DHCP)</translation>
+    </message>
+    <message>
+        <source>Automatic, DNS only</source>
+        <translation>Automática, solo DNS propio</translation>
+    </message>
+    <message>
+        <source>Available</source>
+        <translation>Disponibles</translation>
+    </message>
+    <message>
+        <source>Available devices</source>
+        <translation>Dispositivos disponibles</translation>
+    </message>
+    <message>
+        <source>BATT: %1%</source>
+        <translation>BATE: %1%</translation>
+    </message>
+    <message>
+        <source>BATT: (+) %1%</source>
+        <translation>BATE: (+) %1%</translation>
+    </message>
+    <message>
+        <source>Backend: %1</source>
+        <translation>Origen: %1</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Con fondo</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <comment>button</comment>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <translation>Equilibrado</translation>
+    </message>
+    <message>
+        <source>Balanced</source>
+        <comment>power profile</comment>
+        <translation>Equilibrado</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Barra</translation>
+    </message>
+    <message>
+        <source>Bar position</source>
+        <translation>Posición de la barra</translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>Batería</translation>
+    </message>
+    <message>
+        <source>Battery is charging</source>
+        <translation>La batería se está cargando</translation>
+    </message>
+    <message>
+        <source>Battery is discharging</source>
+        <translation>La batería se está usando</translation>
+    </message>
+    <message>
+        <source>Battery level is low</source>
+        <translation>Queda poca batería</translation>
+    </message>
+    <message>
+        <source>Battery warning</source>
+        <translation>Aviso de batería</translation>
+    </message>
+    <message>
+        <source>Behaviour</source>
+        <translation>Comportamiento</translation>
+    </message>
+    <message>
+        <source>Binary (KiB, MiB)</source>
+        <translation>Binarias (KiB, MiB)</translation>
+    </message>
+    <message>
+        <source>Blocked</source>
+        <translation>Bloqueado</translation>
+    </message>
+    <message>
+        <source>Bluetooth</source>
+        <translation>Bluetooth</translation>
+    </message>
+    <message>
+        <source>Bluetooth disabled</source>
+        <translation>Bluetooth desactivado</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>Abajo</translation>
+    </message>
+    <message>
+        <source>Break</source>
+        <translation>Descanso</translation>
+    </message>
+    <message>
+        <source>Brightness</source>
+        <translation>Brillo</translation>
+    </message>
+    <message>
+        <source>Brightness step</source>
+        <translation>Paso del brillo</translation>
+    </message>
+    <message>
+        <source>Browse</source>
+        <translation>Examinar fotos</translation>
+    </message>
+    <message>
+        <source>Browse plugins</source>
+        <translation>Explorar extensiones</translation>
+    </message>
+    <message>
+        <source>Built-in id or a custom name</source>
+        <translation>Uno conocido o un nombre propio</translation>
+    </message>
+    <message>
+        <source>Built-in names (wireguard, warp, tailscale, netbird) auto-fill their commands. For others, provide the connect/disconnect commands.</source>
+        <translation>Los nombres conocidos (wireguard, warp, tailscale, netbird) rellenan solos sus comandos. Para otros, escribe los comandos de conexión y desconexión.</translation>
+    </message>
+    <message>
+        <source>By %1</source>
+        <translation>De %1</translation>
+    </message>
+    <message>
+        <source>By %1 · v%2</source>
+        <translation>De %1 · v%2</translation>
+    </message>
+    <message>
+        <source>CLI</source>
+        <translation>CLI</translation>
+    </message>
+    <message>
+        <source>CPU</source>
+        <translation>Procesador</translation>
+    </message>
+    <message>
+        <source>CPU, memory and GPU update interval (seconds)</source>
+        <translation>Cada cuánto se leen el procesador, la memoria y la gráfica (segundos)</translation>
+    </message>
+    <message>
+        <source>Calculating remaining battery life...</source>
+        <translation>Calculando la duración de la batería...</translation>
+    </message>
+    <message>
+        <source>Calculating time until charged...</source>
+        <translation>Calculando el tiempo de carga...</translation>
+    </message>
+    <message>
+        <source>Calculating...</source>
+        <translation>Calculando...</translation>
+    </message>
+    <message>
+        <source>Calculator</source>
+        <comment>launcher action</comment>
+        <translation>Calculadora</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Cannot be installed: %1</source>
+        <translation>No se puede instalar: %1</translation>
+    </message>
+    <message>
+        <source>Cannot load until the manifest is fixed</source>
+        <translation>No se puede cargar hasta corregir su manifiesto</translation>
+    </message>
+    <message>
+        <source>Caps lock and Num lock are ON.</source>
+        <translation>Bloq Mayús y Bloq Num están activados.</translation>
+    </message>
+    <message>
+        <source>Caps lock and Num lock are ON.
+Keyboard layout: %1</source>
+        <translation>Bloq Mayús y Bloq Num están activados.
+Distribución del teclado: %1</translation>
+    </message>
+    <message>
+        <source>Caps lock changes</source>
+        <translation>Bloq Mayús</translation>
+    </message>
+    <message>
+        <source>Caps lock disabled</source>
+        <translation>Bloq Mayús desactivado</translation>
+    </message>
+    <message>
+        <source>Caps lock enabled</source>
+        <translation>Bloq Mayús activado</translation>
+    </message>
+    <message>
+        <source>Caps lock is ON.</source>
+        <translation>Bloq Mayús está activado.</translation>
+    </message>
+    <message>
+        <source>Caps lock is ON. Keyboard layout: %1</source>
+        <translation>Bloq Mayús está activado. Distribución del teclado: %1</translation>
+    </message>
+    <message>
+        <source>Caps lock is currently disabled</source>
+        <translation>Bloq Mayús está desactivado</translation>
+    </message>
+    <message>
+        <source>Caps lock is currently enabled</source>
+        <translation>Bloq Mayús está activado</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>Tarjetas</translation>
+    </message>
+    <message>
+        <source>Change the current colour scheme</source>
+        <translation>Cambia el esquema de color</translation>
+    </message>
+    <message>
+        <source>Change the current wallpaper</source>
+        <translation>Cambia el fondo de pantalla</translation>
+    </message>
+    <message>
+        <source>Change the scheme to dark mode</source>
+        <translation>Pone el modo oscuro</translation>
+    </message>
+    <message>
+        <source>Change the scheme to light mode</source>
+        <translation>Pone el modo claro</translation>
+    </message>
+    <message>
+        <source>Changes Hyprland settings or windows</source>
+        <translation>Cambia ajustes o ventanas de Hyprland</translation>
+    </message>
+    <message>
+        <source>Charger plugged in</source>
+        <translation>Cargador conectado</translation>
+    </message>
+    <message>
+        <source>Charger unplugged</source>
+        <translation>Cargador desconectado</translation>
+    </message>
+    <message>
+        <source>Charging</source>
+        <translation>Cargando</translation>
+    </message>
+    <message>
+        <source>Charging changes</source>
+        <translation>La carga de la batería</translation>
+    </message>
+    <message>
+        <source>Charging</source>
+        <comment>battery state</comment>
+        <translation>Cargando</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Despejado</translation>
+    </message>
+    <message>
+        <source>Clear done</source>
+        <translation>Quitar las hechas</translation>
+    </message>
+    <message>
+        <source>Clear filters</source>
+        <translation>Quitar filtros</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Reloj</translation>
+    </message>
+    <message>
+        <source>Clock format</source>
+        <translation>Formato de hora</translation>
+    </message>
+    <message>
+        <source>Collecting data...</source>
+        <translation>Reuniendo datos...</translation>
+    </message>
+    <message>
+        <source>Colours</source>
+        <translation>Colores</translation>
+    </message>
+    <message>
+        <source>Comma-separated</source>
+        <translation>Separados por comas</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Comando</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Compacto</translation>
+    </message>
+    <message>
+        <source>Components</source>
+        <translation>Elementos de la barra de tareas</translation>
+    </message>
+    <message>
+        <source>Config loaded</source>
+        <translation>Configuración cargada</translation>
+    </message>
+    <message>
+        <source>Config loaded successfully!</source>
+        <translation>Se cargó sin problemas</translation>
+    </message>
+    <message numerus="yes">
+        <source>Config loaded with %n issue.</source>
+        <translation><numerusform>Se cargó con %n problema.</numerusform><numerusform>Se cargó con %n problemas.</numerusform></translation>
+    </message>
+    <message>
+        <source>Configure the shell</source>
+        <translation>Configura el shell</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <source>Connect automatically</source>
+        <translation>Conectar automáticamente</translation>
+    </message>
+    <message>
+        <source>Connect command</source>
+        <translation>Comando para conectar</translation>
+    </message>
+    <message>
+        <source>Connect or disconnect the VPN</source>
+        <translation>Conecta o desconecta la VPN</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <source>Connected devices</source>
+        <translation>Bluetooth y dispositivos</translation>
+    </message>
+    <message>
+        <source>Connected to %1</source>
+        <translation>Conectado a %1</translation>
+    </message>
+    <message>
+        <source>Connected • %1</source>
+        <translation>Conectado • %1</translation>
+    </message>
+    <message>
+        <source>Connected • %1</source>
+        <comment>network connected with security</comment>
+        <translation>Conectada • %1</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <comment>network connected</comment>
+        <translation>Conectada</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <comment>vpn state</comment>
+        <translation>Conectada</translation>
+    </message>
+    <message>
+        <source>Connecting...</source>
+        <translation>Conectando…</translation>
+    </message>
+    <message>
+        <source>Connection</source>
+        <translation>Conexión</translation>
+    </message>
+    <message>
+        <source>Connection failed — check the password</source>
+        <translation>No se pudo conectar; revisa la contraseña</translation>
+    </message>
+    <message>
+        <source>Connection failed. Please check your password and try again.</source>
+        <translation>No se pudo conectar. Revisa la contraseña e inténtalo de nuevo.</translation>
+    </message>
+    <message>
+        <source>Connects to the internet</source>
+        <translation>Se conecta a Internet</translation>
+    </message>
+    <message>
+        <source>Controls audio devices or volume</source>
+        <translation>Controla dispositivos de sonido o el volumen</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Could not connect to %1</source>
+        <translation>No se pudo conectar a %1</translation>
+    </message>
+    <message>
+        <source>Could not convert %1 to %2</source>
+        <translation>No se pudo convertir %1 a %2</translation>
+    </message>
+    <message>
+        <source>Could not load plugin list: %1</source>
+        <translation>No se pudo cargar la lista: %1</translation>
+    </message>
+    <message>
+        <source>Could not remove plugin</source>
+        <translation>No se pudo quitar la extensión</translation>
+    </message>
+    <message>
+        <source>Could not start %1. Is it installed?</source>
+        <translation>No se pudo iniciar %1. ¿Está instalado?</translation>
+    </message>
+    <message>
+        <source>Countdown</source>
+        <translation>Cuenta atrás</translation>
+    </message>
+    <message>
+        <source>Countdowns</source>
+        <translation>Cuentas atrás</translation>
+    </message>
+    <message>
+        <source>Critical battery level</source>
+        <translation>Batería en nivel crítico</translation>
+    </message>
+    <message>
+        <source>Current ping</source>
+        <translation>Latencia</translation>
+    </message>
+    <message>
+        <source>Custom commands (optional)</source>
+        <translation>Comandos propios (opcional)</translation>
+    </message>
+    <message>
+        <source>DNS servers</source>
+        <translation>Servidores DNS</translation>
+    </message>
+    <message>
+        <source>Dark theme</source>
+        <translation>Modo oscuro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <comment>launcher action</comment>
+        <translation>Oscuro</translation>
+    </message>
+    <message>
+        <source>Dashboard</source>
+        <translation>Panel superior</translation>
+    </message>
+    <message>
+        <source>Data sizes</source>
+        <translation>Tamaños de datos</translation>
+    </message>
+    <message>
+        <source>Data usage: %1</source>
+        <translation>Uso de datos: %1</translation>
+    </message>
+    <message>
+        <source>Date, icon, background</source>
+        <translation>Fecha, icono y fondo</translation>
+    </message>
+    <message>
+        <source>Decimal (KB, MB)</source>
+        <translation>Decimales (KB, MB)</translation>
+    </message>
+    <message>
+        <source>Declares it uses</source>
+        <translation>Declara que usa</translation>
+    </message>
+    <message>
+        <source>Dedicated GPU draw</source>
+        <translation>Consumo de la gráfica dedicada</translation>
+    </message>
+    <message>
+        <source>Default applications</source>
+        <translation>Aplicaciones predeterminadas</translation>
+    </message>
+    <message>
+        <source>Default player</source>
+        <translation>Reproductor predeterminado</translation>
+    </message>
+    <message>
+        <source>Default timeout</source>
+        <translation>Tiempo en pantalla</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Delete recording?</source>
+        <translation>¿Eliminar la grabación?</translation>
+    </message>
+    <message>
+        <source>Derive theme mode and variant from the wallpaper</source>
+        <translation>Elige el modo y la variante según el fondo de pantalla</translation>
+    </message>
+    <message>
+        <source>Desktop</source>
+        <translation>Escritorio</translation>
+    </message>
+    <message>
+        <source>Details</source>
+        <translation>Detalles</translation>
+    </message>
+    <message>
+        <source>Detecting GPU...</source>
+        <translation>Detectando la GPU...</translation>
+    </message>
+    <message>
+        <source>Device</source>
+        <translation>Dispositivo</translation>
+    </message>
+    <message>
+        <source>Did you see the previous message?</source>
+        <translation>¿Viste el mensaje anterior?</translation>
+    </message>
+    <message>
+        <source>Directory</source>
+        <translation>Carpeta</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Desactivado</translation>
+    </message>
+    <message>
+        <source>Disabled Hyprland animations, blur, gaps and shadows</source>
+        <translation>Sin animaciones, desenfoque, huecos ni sombras de Hyprland</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>plugins</comment>
+        <translation>Desactivadas</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Desconectar</translation>
+    </message>
+    <message>
+        <source>Disconnect command</source>
+        <translation>Comando para desconectar</translation>
+    </message>
+    <message>
+        <source>Disconnected from %1</source>
+        <translation>Desconectado de %1</translation>
+    </message>
+    <message>
+        <source>Disconnecting...</source>
+        <translation>Desconectando…</translation>
+    </message>
+    <message>
+        <source>Discoverable</source>
+        <translation>Visible para otros dispositivos</translation>
+    </message>
+    <message>
+        <source>Discovering</source>
+        <comment>bluetooth adapter state</comment>
+        <translation>Buscando</translation>
+    </message>
+    <message>
+        <source>Dismiss notifications after their timeout</source>
+        <translation>Las notificaciones se van solas al cabo de un tiempo</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Presentación</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Nombre para mostrar</translation>
+    </message>
+    <message>
+        <source>Display seconds for the clock in the main panel</source>
+        <translation>En el reloj del panel principal</translation>
+    </message>
+    <message>
+        <source>Display wallpaper</source>
+        <translation>Mostrar fondo de pantalla</translation>
+    </message>
+    <message>
+        <source>Distro</source>
+        <translation>Distribución</translation>
+    </message>
+    <message>
+        <source>Do not disturb</source>
+        <translation>No molestar</translation>
+    </message>
+    <message>
+        <source>Do not disturb changes</source>
+        <translation>No molestar</translation>
+    </message>
+    <message>
+        <source>Do not disturb disabled</source>
+        <translation>No molestar desactivado</translation>
+    </message>
+    <message>
+        <source>Do not disturb enabled</source>
+        <translation>No molestar activado</translation>
+    </message>
+    <message>
+        <source>Do simple maths equations (powered by Qalc)</source>
+        <translation>Resuelve operaciones (con Qalc)</translation>
+    </message>
+    <message>
+        <source>Documents</source>
+        <comment>file location</comment>
+        <translation>Documentos</translation>
+    </message>
+    <message>
+        <source>Double-click or press Edit to write...</source>
+        <translation>Haz doble clic o pulsa Editar para escribir...</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <comment>file location</comment>
+        <translation>Descargas</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <comment>network throughput</comment>
+        <translation>Bajada</translation>
+    </message>
+    <message>
+        <source>Drag threshold</source>
+        <translation>Distancia de arrastre</translation>
+    </message>
+    <message>
+        <source>Drag to select a region</source>
+        <translation>Arrastra para elegir una región</translation>
+    </message>
+    <message>
+        <source>Drizzle</source>
+        <translation>Llovizna</translation>
+    </message>
+    <message>
+        <source>Edit VPN provider</source>
+        <translation>Editar VPN</translation>
+    </message>
+    <message>
+        <source>Empty note</source>
+        <translation>Nota vacía</translation>
+    </message>
+    <message>
+        <source>Enable dangerous actions</source>
+        <translation>Permitir acciones de energía</translation>
+    </message>
+    <message>
+        <source>Enable hibernation to use this feature.</source>
+        <translation>Activa la hibernación para usar esta función.</translation>
+    </message>
+    <message>
+        <source>Enable widgets in the dashboard settings</source>
+        <translation>Actívalos en la configuración del panel superior</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Activado</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <comment>plugin</comment>
+        <translation>Activadas</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <comment>plugins</comment>
+        <translation>Activadas</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <comment>toggle label</comment>
+        <translation>Usar este panel</translation>
+    </message>
+    <message>
+        <source>Enhanced Open</source>
+        <translation>Abierta mejorada</translation>
+    </message>
+    <message>
+        <source>Enter a valid address in CIDR notation</source>
+        <translation>Escribe una dirección válida con su prefijo</translation>
+    </message>
+    <message>
+        <source>Enter a valid gateway address</source>
+        <translation>Escribe una puerta de enlace válida</translation>
+    </message>
+    <message>
+        <source>Enter password</source>
+        <translation>Escribe la contraseña</translation>
+    </message>
+    <message>
+        <source>Enter the details below to manually connect to a network.</source>
+        <translation>Escribe los datos para conectarte a una red a mano.</translation>
+    </message>
+    <message>
+        <source>Enter valid DNS server addresses</source>
+        <translation>Escribe servidores DNS válidos</translation>
+    </message>
+    <message>
+        <source>Enter your password</source>
+        <translation>Escribe tu contraseña</translation>
+    </message>
+    <message>
+        <source>Enterprise</source>
+        <translation>Empresa</translation>
+    </message>
+    <message>
+        <source>Entry points</source>
+        <translation>Puntos de entrada</translation>
+    </message>
+    <message>
+        <source>Ethernet</source>
+        <translation>Ethernet</translation>
+    </message>
+    <message>
+        <source>Expected %1 or %2, got %3</source>
+        <translation>Se esperaba %1 o %2, y llegó %3</translation>
+    </message>
+    <message>
+        <source>Expected %1, %2 or %3, got %4</source>
+        <translation>Se esperaba %1, %2 o %3, y llegó %4</translation>
+    </message>
+    <message>
+        <source>Expected %1, got %2</source>
+        <translation>Se esperaba %1 y llegó %2</translation>
+    </message>
+    <message>
+        <source>Expected an integer, got the real %1</source>
+        <translation>Se esperaba un entero y llegó el decimal %1</translation>
+    </message>
+    <message>
+        <source>Expected one of: %1, %2, %3, %4; got %5</source>
+        <translation>Se esperaba uno de estos: %1, %2, %3, %4; llegó %5</translation>
+    </message>
+    <message>
+        <source>Expire automatically</source>
+        <translation>Cerrar automáticamente</translation>
+    </message>
+    <message>
+        <source>FACE ERROR: %1</source>
+        <translation>ERROR DE ROSTRO: %1</translation>
+    </message>
+    <message>
+        <source>FP ERROR: %1</source>
+        <translation>ERROR DE HUELLA: %1</translation>
+    </message>
+    <message>
+        <source>Face not recognised (%1/%2). Please try again or use password.</source>
+        <translation>Rostro no reconocido (%1/%2). Inténtalo de nuevo o usa la contraseña.</translation>
+    </message>
+    <message>
+        <source>Face not recognised (%1/%2). Please try again.</source>
+        <translation>Rostro no reconocido (%1/%2). Inténtalo de nuevo.</translation>
+    </message>
+    <message>
+        <source>Failed to change profile picture to %1</source>
+        <translation>No se pudo cambiar la foto de perfil a %1</translation>
+    </message>
+    <message>
+        <source>Failed to create parent directory</source>
+        <translation>No se pudo crear la carpeta</translation>
+    </message>
+    <message>
+        <source>Failed to open: %1</source>
+        <translation>No se pudo abrir: %1</translation>
+    </message>
+    <message>
+        <source>Failed to parse config</source>
+        <translation>No se entiende la configuración</translation>
+    </message>
+    <message>
+        <source>Failed to parse config for %1</source>
+        <translation>No se entiende la configuración de %1</translation>
+    </message>
+    <message>
+        <source>Failed to parse token config</source>
+        <translation>No se entienden las medidas</translation>
+    </message>
+    <message>
+        <source>Failed to parse token config for %1</source>
+        <translation>No se entienden las medidas de %1</translation>
+    </message>
+    <message>
+        <source>Failed to parse: %1</source>
+        <translation>No se entiende: %1</translation>
+    </message>
+    <message>
+        <source>Failed to save config</source>
+        <translation>No se pudo guardar la configuración</translation>
+    </message>
+    <message>
+        <source>Failed to save config for %1</source>
+        <translation>No se pudo guardar la configuración de %1</translation>
+    </message>
+    <message>
+        <source>Failed to write: %1</source>
+        <translation>No se pudo escribir: %1</translation>
+    </message>
+    <message>
+        <source>Favourite</source>
+        <translation>Anclada a Inicio</translation>
+    </message>
+    <message>
+        <source>Featured</source>
+        <translation>Destacadas</translation>
+    </message>
+    <message>
+        <source>Featured wallpaper</source>
+        <translation>Fondo de Caelestia</translation>
+    </message>
+    <message>
+        <source>Feels like %1</source>
+        <translation>Sensación de %1</translation>
+    </message>
+    <message>
+        <source>Feels like</source>
+        <comment>apparent temperature</comment>
+        <translation>Sensación</translation>
+    </message>
+    <message>
+        <source>File manager</source>
+        <translation>Explorador de archivos</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <comment>file dialog sidebar heading</comment>
+        <translation>Archivos</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtros</translation>
+    </message>
+    <message>
+        <source>Fingerprint not recognised (%1/%2). Please try again or use password.</source>
+        <translation>Huella no reconocida (%1/%2). Inténtalo de nuevo o usa la contraseña.</translation>
+    </message>
+    <message>
+        <source>Fingerprint not recognised (%1/%2). Please try again.</source>
+        <translation>Huella no reconocida (%1/%2). Inténtalo de nuevo.</translation>
+    </message>
+    <message>
+        <source>Firmware</source>
+        <translation>Firmware</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Flotar</translation>
+    </message>
+    <message>
+        <source>Floating: no</source>
+        <translation>Flotante: no</translation>
+    </message>
+    <message>
+        <source>Floating: yes</source>
+        <translation>Flotante: sí</translation>
+    </message>
+    <message>
+        <source>Focus</source>
+        <translation>Concentrarse</translation>
+    </message>
+    <message>
+        <source>Focusing</source>
+        <translation>Concentración</translation>
+    </message>
+    <message>
+        <source>Fog</source>
+        <translation>Niebla</translation>
+    </message>
+    <message>
+        <source>Forget</source>
+        <translation>Olvidar</translation>
+    </message>
+    <message>
+        <source>Freezing drizzle</source>
+        <translation>Llovizna helada</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frecuencia</translation>
+    </message>
+    <message>
+        <source>Full in %1</source>
+        <translation>Llena en %1</translation>
+    </message>
+    <message>
+        <source>Fullscreen state: maximised</source>
+        <translation>Pantalla completa: maximizada</translation>
+    </message>
+    <message>
+        <source>Fullscreen state: off</source>
+        <translation>Pantalla completa: no</translation>
+    </message>
+    <message>
+        <source>Fullscreen state: on</source>
+        <translation>Pantalla completa: sí</translation>
+    </message>
+    <message>
+        <source>Fullscreen state: unknown</source>
+        <translation>Pantalla completa: desconocido</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <comment>recording mode</comment>
+        <translation>Pantalla completa</translation>
+    </message>
+    <message>
+        <source>Fully charged</source>
+        <translation>Carga completa</translation>
+    </message>
+    <message>
+        <source>Fully charged!</source>
+        <translation>¡Carga completa!</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <comment>battery state</comment>
+        <translation>Llena</translation>
+    </message>
+    <message>
+        <source>Fun</source>
+        <translation>Diversión</translation>
+    </message>
+    <message>
+        <source>Fuzzy search</source>
+        <translation>Búsqueda aproximada</translation>
+    </message>
+    <message>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <source>GPU Power</source>
+        <translation>Consumo de la GPU</translation>
+    </message>
+    <message>
+        <source>GPU utilization</source>
+        <translation>Uso de la GPU</translation>
+    </message>
+    <message>
+        <source>Game mode</source>
+        <translation>Modo de juego</translation>
+    </message>
+    <message>
+        <source>Game mode changes</source>
+        <translation>El modo de juego</translation>
+    </message>
+    <message>
+        <source>Game mode disabled</source>
+        <translation>Modo de juego desactivado</translation>
+    </message>
+    <message>
+        <source>Game mode enabled</source>
+        <translation>Modo de juego activado</translation>
+    </message>
+    <message>
+        <source>Gaming</source>
+        <translation>Juegos</translation>
+    </message>
+    <message>
+        <source>Gateway</source>
+        <translation>Puerta de enlace</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>Generic</source>
+        <translation>Genérica</translation>
+    </message>
+    <message>
+        <source>Global options should not be defined in overlay files</source>
+        <translation>Las opciones globales no van en los archivos por monitor</translation>
+    </message>
+    <message>
+        <source>Good afternoon</source>
+        <translation>Buenas tardes</translation>
+    </message>
+    <message>
+        <source>Good evening</source>
+        <translation>Buenas noches</translation>
+    </message>
+    <message>
+        <source>Good morning</source>
+        <translation>Buenos días</translation>
+    </message>
+    <message>
+        <source>Good night</source>
+        <translation>Buenas noches</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <translation>Gráfica</translation>
+    </message>
+    <message>
+        <source>Group preview count</source>
+        <translation>Notificaciones por grupo</translation>
+    </message>
+    <message>
+        <source>HSL</source>
+        <translation>HSL</translation>
+    </message>
+    <message>
+        <source>Happening today</source>
+        <translation>Es hoy</translation>
+    </message>
+    <message>
+        <source>Heavy rain</source>
+        <translation>Lluvia intensa</translation>
+    </message>
+    <message>
+        <source>Heavy snow</source>
+        <translation>Nieve intensa</translation>
+    </message>
+    <message>
+        <source>Heavy snow showers</source>
+        <translation>Chubascos de nieve intensos</translation>
+    </message>
+    <message>
+        <source>Hey. There really is nothing here...</source>
+        <translation>Oye. Aquí no hay nada, de verdad...</translation>
+    </message>
+    <message>
+        <source>Hibernate failed</source>
+        <translation>No se pudo hibernar</translation>
+    </message>
+    <message>
+        <source>Hibernating in 5 seconds</source>
+        <translation>Hibernando en 5 segundos</translation>
+    </message>
+    <message>
+        <source>Hibernating to prevent data loss</source>
+        <translation>Se hiberna para no perder datos</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Oculta</translation>
+    </message>
+    <message>
+        <source>Hidden network</source>
+        <translation>Red oculta</translation>
+    </message>
+    <message>
+        <source>Hide delay</source>
+        <translation>Tiempo en pantalla</translation>
+    </message>
+    <message>
+        <source>Hide from the launcher</source>
+        <translation>No aparece en el menú Inicio</translation>
+    </message>
+    <message>
+        <source>Hide workspaces not on the current monitor</source>
+        <translation>Oculta las áreas de otros monitores</translation>
+    </message>
+    <message>
+        <source>High %1 • Low %2</source>
+        <translation>Máx. %1 • Mín. %2</translation>
+    </message>
+    <message>
+        <source>Homepage</source>
+        <translation>Página web</translation>
+    </message>
+    <message>
+        <source>Home</source>
+        <comment>file location</comment>
+        <translation>Inicio</translation>
+    </message>
+    <message>
+        <source>Hostname</source>
+        <translation>Nombre del equipo</translation>
+    </message>
+    <message>
+        <source>Hourly forecast</source>
+        <translation>Pronóstico por horas</translation>
+    </message>
+    <message>
+        <source>How often available networks are rescanned (seconds)</source>
+        <translation>Cada cuánto se buscan redes disponibles (segundos)</translation>
+    </message>
+    <message>
+        <source>How often the media position updates (ms)</source>
+        <translation>Cada cuánto se actualiza la posición de la canción (ms)</translation>
+    </message>
+    <message>
+        <source>How times are shown across the shell</source>
+        <translation>Cómo se muestra la hora en todo el shell</translation>
+    </message>
+    <message>
+        <source>Humidity</source>
+        <translation>Humedad</translation>
+    </message>
+    <message>
+        <source>Hyprland settings restored</source>
+        <translation>Se restauraron los ajustes de Hyprland</translation>
+    </message>
+    <message>
+        <source>I really will leave...</source>
+        <translation>De verdad que me voy...</translation>
+    </message>
+    <message>
+        <source>IP address</source>
+        <translation>Dirección IP</translation>
+    </message>
+    <message>
+        <source>IP and prefix, e.g. 192.168.1.50/24</source>
+        <translation>IP y prefijo, p. ej. 192.168.1.50/24</translation>
+    </message>
+    <message>
+        <source>IP assignment</source>
+        <translation>Asignación de IP</translation>
+    </message>
+    <message>
+        <source>IPv4</source>
+        <translation>IPv4</translation>
+    </message>
+    <message>
+        <source>Image files</source>
+        <translation>Imágenes</translation>
+    </message>
+    <message>
+        <source>Important</source>
+        <translation>Solo importantes</translation>
+    </message>
+    <message>
+        <source>Incorrect password. Please try again or use face.</source>
+        <translation>Contraseña incorrecta. Inténtalo de nuevo o usa el rostro.</translation>
+    </message>
+    <message>
+        <source>Incorrect password. Please try again or use fingerprint.</source>
+        <translation>Contraseña incorrecta. Inténtalo de nuevo o usa la huella.</translation>
+    </message>
+    <message>
+        <source>Incorrect password. Please try again.</source>
+        <translation>Contraseña incorrecta. Inténtalo de nuevo.</translation>
+    </message>
+    <message>
+        <source>Index order</source>
+        <translation>Orden original</translation>
+    </message>
+    <message>
+        <source>Indicators, window icons</source>
+        <translation>Indicadores e iconos de ventanas</translation>
+    </message>
+    <message>
+        <source>Initial class: %1</source>
+        <translation>Clase inicial: %1</translation>
+    </message>
+    <message>
+        <source>Initial class: unknown</source>
+        <translation>Clase inicial: desconocida</translation>
+    </message>
+    <message>
+        <source>Initial title: %1</source>
+        <translation>Título inicial: %1</translation>
+    </message>
+    <message>
+        <source>Initial title: unknown</source>
+        <translation>Título inicial: desconocido</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Entrada</translation>
+    </message>
+    <message>
+        <source>Input device</source>
+        <comment>audio input device</comment>
+        <translation>Dispositivo de entrada</translation>
+    </message>
+    <message>
+        <source>Input increments</source>
+        <translation>Pasos</translation>
+    </message>
+    <message>
+        <source>Install</source>
+        <translation>Instalar</translation>
+    </message>
+    <message>
+        <source>Installation failed: %1</source>
+        <translation>Falló la instalación: %1</translation>
+    </message>
+    <message>
+        <source>Installed plugins</source>
+        <translation>Extensiones instaladas</translation>
+    </message>
+    <message>
+        <source>Installing…</source>
+        <translation>Instalando…</translation>
+    </message>
+    <message>
+        <source>Integer %1 is out of range, expected between %2 and %3</source>
+        <translation>El entero %1 está fuera de rango: debe ir de %2 a %3</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interfaz</translation>
+    </message>
+    <message>
+        <source>Invalid</source>
+        <translation>No válida</translation>
+    </message>
+    <message>
+        <source>Invalid enum value %1. Expected one of %2</source>
+        <translation>Valor no válido: %1. Se esperaba uno de %2</translation>
+    </message>
+    <message>
+        <source>Invalid manifest</source>
+        <translation>Manifiesto no válido</translation>
+    </message>
+    <message>
+        <source>Inverted</source>
+        <translation>Invertido</translation>
+    </message>
+    <message>
+        <source>Issues</source>
+        <translation>Con problemas</translation>
+    </message>
+    <message>
+        <source>Join this network when it's in range</source>
+        <translation>Se conecta cuando esté al alcance</translation>
+    </message>
+    <message>
+        <source>K</source>
+        <translation>K</translation>
+    </message>
+    <message>
+        <source>Keep awake</source>
+        <translation>Mantener activo</translation>
+    </message>
+    <message>
+        <source>Keep the bar visible at all times</source>
+        <translation>Si la apagas, la barra se oculta automáticamente</translation>
+    </message>
+    <message>
+        <source>Keep what matters in front of you.</source>
+        <translation>Ten delante lo que importa.</translation>
+    </message>
+    <message>
+        <source>Kernel</source>
+        <translation>Kernel</translation>
+    </message>
+    <message>
+        <source>Keyboard layout</source>
+        <translation>Distribución del teclado</translation>
+    </message>
+    <message>
+        <source>Keyboard layout changed</source>
+        <translation>Cambió la distribución del teclado</translation>
+    </message>
+    <message>
+        <source>Keyboard layout changes</source>
+        <translation>La distribución del teclado</translation>
+    </message>
+    <message>
+        <source>Keyboard layout limit</source>
+        <translation>Límite de distribuciones de teclado</translation>
+    </message>
+    <message>
+        <source>Keyboard layout: %1</source>
+        <translation>Distribución del teclado: %1</translation>
+    </message>
+    <message>
+        <source>Keyboard layouts</source>
+        <translation>Distribuciones de teclado</translation>
+    </message>
+    <message>
+        <source>Kill</source>
+        <translation>Cerrar a la fuerza</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>Language &amp; region</source>
+        <translation>Idioma y región</translation>
+    </message>
+    <message>
+        <source>Launcher</source>
+        <translation>Inicio</translation>
+    </message>
+    <message>
+        <source>Layout changed to: %1</source>
+        <translation>Ahora es: %1</translation>
+    </message>
+    <message>
+        <source>Leave empty to use the built-in default</source>
+        <translation>Déjalo vacío para usar el habitual</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Izquierda</translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation>Biblioteca</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licencia</translation>
+    </message>
+    <message>
+        <source>Light rain</source>
+        <translation>Lluvia ligera</translation>
+    </message>
+    <message>
+        <source>Light snow</source>
+        <translation>Nieve ligera</translation>
+    </message>
+    <message>
+        <source>Light snow showers</source>
+        <translation>Chubascos de nieve ligeros</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <comment>launcher action</comment>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Live wallpaper</source>
+        <translation>Fondo animado</translation>
+    </message>
+    <message>
+        <source>Loaded into the shell</source>
+        <translation>Cargada en el shell</translation>
+    </message>
+    <message>
+        <source>Loaded plugins</source>
+        <translation>Extensiones cargadas</translation>
+    </message>
+    <message>
+        <source>Loading lyrics...</source>
+        <translation>Cargando la letra...</translation>
+    </message>
+    <message>
+        <source>Loading plugins...</source>
+        <translation>Cargando extensiones…</translation>
+    </message>
+    <message>
+        <source>Loading...</source>
+        <translation>Cargando...</translation>
+    </message>
+    <message>
+        <source>Local</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <source>Local IP Address</source>
+        <translation>Dirección IP local</translation>
+    </message>
+    <message>
+        <source>Local wallpapers</source>
+        <translation>Imágenes de tu carpeta</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <translation>Bloquear</translation>
+    </message>
+    <message>
+        <source>Lock keys</source>
+        <translation>Teclas de bloqueo</translation>
+    </message>
+    <message>
+        <source>Lock the current session</source>
+        <translation>Bloquea la sesión</translation>
+    </message>
+    <message>
+        <source>Lock</source>
+        <comment>launcher action</comment>
+        <translation>Bloquear</translation>
+    </message>
+    <message>
+        <source>Log out of the current session</source>
+        <translation>Cierra la sesión</translation>
+    </message>
+    <message>
+        <source>Logout</source>
+        <comment>launcher action</comment>
+        <translation>Cerrar sesión</translation>
+    </message>
+    <message>
+        <source>Low battery</source>
+        <translation>Batería baja</translation>
+    </message>
+    <message>
+        <source>Lyrics</source>
+        <translation>Letra</translation>
+    </message>
+    <message>
+        <source>Lyrics backend</source>
+        <translation>Origen de las letras</translation>
+    </message>
+    <message>
+        <source>MAC address</source>
+        <translation>Dirección física (MAC)</translation>
+    </message>
+    <message>
+        <source>Manage</source>
+        <translation>Administrar</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Matched by a regex in favouriteApps — edit the config file to change</source>
+        <translation>Coincide con una expresión de favouriteApps; se cambia en el archivo de configuración</translation>
+    </message>
+    <message>
+        <source>Matched by a regex in hiddenApps — edit the config file to change</source>
+        <translation>Coincide con una expresión de hiddenApps; se cambia en el archivo de configuración</translation>
+    </message>
+    <message>
+        <source>Max items shown</source>
+        <translation>Máximo de resultados</translation>
+    </message>
+    <message>
+        <source>Max tries reached</source>
+        <translation>Se agotaron los intentos</translation>
+    </message>
+    <message>
+        <source>Max volume</source>
+        <translation>Volumen máximo</translation>
+    </message>
+    <message>
+        <source>Max wallpapers</source>
+        <translation>Máximo de fondos</translation>
+    </message>
+    <message>
+        <source>Max window icons</source>
+        <translation>Máximo de iconos</translation>
+    </message>
+    <message>
+        <source>Maximum attempts for all authentication methods reached.</source>
+        <translation>Se agotaron los intentos de todos los métodos.</translation>
+    </message>
+    <message>
+        <source>Maximum face attempts reached. Please use password.</source>
+        <translation>Demasiados intentos de rostro. Usa la contraseña.</translation>
+    </message>
+    <message>
+        <source>Maximum fingerprint attempts reached. Please use password.</source>
+        <translation>Demasiados intentos de huella. Usa la contraseña.</translation>
+    </message>
+    <message>
+        <source>Maximum number of toasts shown at once</source>
+        <translation>Máximo de avisos en pantalla</translation>
+    </message>
+    <message>
+        <source>Maximum password attempts reached.</source>
+        <translation>Se agotaron los intentos de contraseña.</translation>
+    </message>
+    <message>
+        <source>Maximum password attempts reached. Please use face.</source>
+        <translation>Demasiados intentos de contraseña. Usa el rostro.</translation>
+    </message>
+    <message>
+        <source>Maximum password attempts reached. Please use fingerprint.</source>
+        <translation>Demasiados intentos de contraseña. Usa la huella.</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Media &amp; lyrics</source>
+        <translation>Música y letras</translation>
+    </message>
+    <message>
+        <source>Media playback</source>
+        <translation>Reproducción multimedia</translation>
+    </message>
+    <message>
+        <source>Media refresh</source>
+        <translation>Reproductor</translation>
+    </message>
+    <message>
+        <source>Memory</source>
+        <translation>Memoria</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>Micrófono</translation>
+    </message>
+    <message>
+        <source>Milestone</source>
+        <translation>Hito</translation>
+    </message>
+    <message>
+        <source>Monitor: %1 (%2) at %3, %4</source>
+        <translation>Monitor: %1 (%2) en %3, %4</translation>
+    </message>
+    <message>
+        <source>Monitor: unknown</source>
+        <translation>Monitor: desconocido</translation>
+    </message>
+    <message>
+        <source>Monitoring: %1</source>
+        <translation>Supervisando: %1</translation>
+    </message>
+    <message>
+        <source>Move to workspace</source>
+        <translation>Mover al área de trabajo</translation>
+    </message>
+    <message>
+        <source>Music</source>
+        <comment>file location</comment>
+        <translation>Música</translation>
+    </message>
+    <message>
+        <source>Mute or unmute the default source</source>
+        <translation>Silencia o activa el micrófono</translation>
+    </message>
+    <message>
+        <source>Muted</source>
+        <translation>Silenciado</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Navigate results with Ctrl+hjkl</source>
+        <translation>Moverse por los resultados con Ctrl+hjkl</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Red</translation>
+    </message>
+    <message>
+        <source>Network interface (for WireGuard / status checks)</source>
+        <translation>Interfaz de red (para WireGuard y comprobar el estado)</translation>
+    </message>
+    <message>
+        <source>Network name (SSID)</source>
+        <translation>Nombre de la red (SSID)</translation>
+    </message>
+    <message>
+        <source>Network name is required</source>
+        <translation>Hace falta el nombre de la red</translation>
+    </message>
+    <message>
+        <source>Network: %1</source>
+        <translation>Red: %1</translation>
+    </message>
+    <message>
+        <source>New task...</source>
+        <translation>Nueva tarea...</translation>
+    </message>
+    <message>
+        <source>Newest</source>
+        <translation>Más recientes</translation>
+    </message>
+    <message>
+        <source>No VPN providers configured</source>
+        <translation>No hay ninguna VPN configurada</translation>
+    </message>
+    <message>
+        <source>No active client</source>
+        <translation>Ninguna ventana activa</translation>
+    </message>
+    <message>
+        <source>No apps playing audio</source>
+        <translation>Ninguna aplicación está reproduciendo sonido</translation>
+    </message>
+    <message>
+        <source>No battery detected</source>
+        <translation>No se detectó una batería</translation>
+    </message>
+    <message>
+        <source>No body here! :/</source>
+        <translation>¡Aquí no hay nada! :/</translation>
+    </message>
+    <message>
+        <source>No countdowns</source>
+        <translation>No hay cuentas atrás</translation>
+    </message>
+    <message>
+        <source>No description</source>
+        <comment>launcher action with no description</comment>
+        <translation>Sin descripción</translation>
+    </message>
+    <message>
+        <source>No disks</source>
+        <translation>Sin discos</translation>
+    </message>
+    <message>
+        <source>No disks detected</source>
+        <translation>No se detectaron discos</translation>
+    </message>
+    <message>
+        <source>No input devices</source>
+        <translation>No hay dispositivos de entrada</translation>
+    </message>
+    <message>
+        <source>No installed plugins match.</source>
+        <translation>Ninguna extensión instalada coincide.</translation>
+    </message>
+    <message>
+        <source>No local wallpapers found</source>
+        <translation>No hay imágenes en la carpeta de fondos</translation>
+    </message>
+    <message>
+        <source>No lyrics found</source>
+        <translation>No se encontró la letra</translation>
+    </message>
+    <message>
+        <source>No media</source>
+        <translation>Sin multimedia</translation>
+    </message>
+    <message>
+        <source>No networks found</source>
+        <translation>No se encontraron redes</translation>
+    </message>
+    <message>
+        <source>No notifications</source>
+        <translation>No hay notificaciones</translation>
+    </message>
+    <message>
+        <source>No output devices</source>
+        <translation>No hay dispositivos de salida</translation>
+    </message>
+    <message>
+        <source>No playback</source>
+        <translation>No suena nada</translation>
+    </message>
+    <message>
+        <source>No players</source>
+        <comment>no media players active</comment>
+        <translation>Sin reproductores</translation>
+    </message>
+    <message>
+        <source>No plugins available.</source>
+        <translation>No hay extensiones disponibles.</translation>
+    </message>
+    <message>
+        <source>No plugins found in %1</source>
+        <translation>No hay extensiones en %1</translation>
+    </message>
+    <message>
+        <source>No plugins installed.</source>
+        <translation>No hay extensiones instaladas.</translation>
+    </message>
+    <message>
+        <source>No plugins match “%1”.</source>
+        <translation>Ninguna extensión coincide con «%1».</translation>
+    </message>
+    <message>
+        <source>No plugins to install in this category.</source>
+        <translation>No hay nada que instalar en esta categoría.</translation>
+    </message>
+    <message>
+        <source>No recent colours</source>
+        <translation>No hay colores recientes</translation>
+    </message>
+    <message>
+        <source>No recordings found</source>
+        <translation>No hay grabaciones</translation>
+    </message>
+    <message>
+        <source>No results</source>
+        <translation>Sin resultados</translation>
+    </message>
+    <message>
+        <source>No saved devices</source>
+        <translation>No hay dispositivos guardados</translation>
+    </message>
+    <message>
+        <source>No saved networks</source>
+        <translation>No hay redes guardadas</translation>
+    </message>
+    <message>
+        <source>No selected file</source>
+        <translation>Ningún archivo elegido</translation>
+    </message>
+    <message>
+        <source>No tasks yet</source>
+        <translation>Aún no hay tareas</translation>
+    </message>
+    <message>
+        <source>No wallpapers found</source>
+        <translation>No se encontraron fondos</translation>
+    </message>
+    <message>
+        <source>No weather</source>
+        <translation>Sin datos del clima</translation>
+    </message>
+    <message>
+        <source>No widgets enabled</source>
+        <translation>No hay widgets activados</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ninguna</translation>
+    </message>
+    <message>
+        <source>None (open)</source>
+        <translation>Ninguna (abierta)</translation>
+    </message>
+    <message>
+        <source>Normal power management</source>
+        <comment>idle inhibitor</comment>
+        <translation>Administración de energía normal</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>No conectado</translation>
+    </message>
+    <message>
+        <source>Not connected • %1</source>
+        <translation>No conectado • %1</translation>
+    </message>
+    <message>
+        <source>Not loaded</source>
+        <translation>No cargada</translation>
+    </message>
+    <message>
+        <source>Not paired</source>
+        <translation>Sin emparejar</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notas</translation>
+    </message>
+    <message>
+        <source>Nothing playing</source>
+        <translation>No suena nada</translation>
+    </message>
+    <message>
+        <source>Nothing to see here... I mean it, really.</source>
+        <translation>Aquí no hay nada que ver... En serio.</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificaciones</translation>
+    </message>
+    <message>
+        <source>Notifications shown per group before collapsing</source>
+        <translation>Cuántas se muestran antes de contraer el grupo</translation>
+    </message>
+    <message>
+        <source>Notifications, toasts, timeouts</source>
+        <translation>Avisos de aplicaciones y del sistema</translation>
+    </message>
+    <message>
+        <source>Now playing</source>
+        <translation>La canción</translation>
+    </message>
+    <message>
+        <source>Now using: %1</source>
+        <translation>Ahora se usa: %1</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>forecast column</comment>
+        <translation>Ahora</translation>
+    </message>
+    <message>
+        <source>Num lock changes</source>
+        <translation>Bloq Num</translation>
+    </message>
+    <message>
+        <source>Num lock disabled</source>
+        <translation>Bloq Num desactivado</translation>
+    </message>
+    <message>
+        <source>Num lock enabled</source>
+        <translation>Bloq Num activado</translation>
+    </message>
+    <message>
+        <source>Num lock is ON.</source>
+        <translation>Bloq Num está activado.</translation>
+    </message>
+    <message>
+        <source>Num lock is ON. Keyboard layout: %1</source>
+        <translation>Bloq Num está activado. Distribución del teclado: %1</translation>
+    </message>
+    <message>
+        <source>Num lock is currently disabled</source>
+        <translation>Bloq Num está desactivado</translation>
+    </message>
+    <message>
+        <source>Num lock is currently enabled</source>
+        <translation>Bloq Num está activado</translation>
+    </message>
+    <message>
+        <source>Number of bars in the audio visualisers</source>
+        <translation>Número de barras de los visualizadores de sonido</translation>
+    </message>
+    <message>
+        <source>Number of workspaces displayed</source>
+        <translation>Cuántas áreas de trabajo se muestran</translation>
+    </message>
+    <message>
+        <source>OKLCH</source>
+        <translation>OKLCH</translation>
+    </message>
+    <message>
+        <source>OS  : %1</source>
+        <translation>SO  : %1</translation>
+    </message>
+    <message>
+        <source>OSD</source>
+        <translation>Indicadores en pantalla</translation>
+    </message>
+    <message>
+        <source>Occupied background</source>
+        <translation>Fondo en las ocupadas</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ninguna</translation>
+    </message>
+    <message>
+        <source>Offline (%1) - showing the list from %2</source>
+        <translation>Sin conexión (%1): lista guardada el %2</translation>
+    </message>
+    <message>
+        <source>Offset: %1 ms</source>
+        <translation>Desfase: %1 ms</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Todas</translation>
+    </message>
+    <message>
+        <source>On battery</source>
+        <translation>Con batería</translation>
+    </message>
+    <message>
+        <source>Only show the active window title while hovering</source>
+        <translation>Muestra el título solo al pasar el puntero</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abierta</translation>
+    </message>
+    <message>
+        <source>Open a media player</source>
+        <translation>Abre un reproductor</translation>
+    </message>
+    <message>
+        <source>Open expanded</source>
+        <translation>Abrir desplegadas</translation>
+    </message>
+    <message>
+        <source>Open in calculator</source>
+        <translation>Abrir en la calculadora</translation>
+    </message>
+    <message>
+        <source>Open settings</source>
+        <translation>Abrir configuración</translation>
+    </message>
+    <message>
+        <source>Open the settings window</source>
+        <translation>Abre esta ventana</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Otras</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>Salida</translation>
+    </message>
+    <message>
+        <source>Output device</source>
+        <comment>audio output device</comment>
+        <translation>Dispositivo de salida</translation>
+    </message>
+    <message>
+        <source>Overcast</source>
+        <translation>Nublado</translation>
+    </message>
+    <message>
+        <source>Override for GPU type</source>
+        <translation>Forzar el tipo de gráfica</translation>
+    </message>
+    <message>
+        <source>PAUSED</source>
+        <comment>recording status</comment>
+        <translation>PAUSA</translation>
+    </message>
+    <message>
+        <source>PLUG THE CHARGER RIGHT NOW!!</source>
+        <translation>¡¡CONECTA EL CARGADOR YA!!</translation>
+    </message>
+    <message>
+        <source>PW ERROR: %1</source>
+        <translation>ERROR DE CONTRASEÑA: %1</translation>
+    </message>
+    <message>
+        <source>Page under construction</source>
+        <translation>Página en construcción</translation>
+    </message>
+    <message>
+        <source>Pair new device</source>
+        <translation>Agregar dispositivo</translation>
+    </message>
+    <message>
+        <source>Pairable</source>
+        <translation>Permitir emparejamiento</translation>
+    </message>
+    <message>
+        <source>Paired</source>
+        <translation>Emparejado</translation>
+    </message>
+    <message>
+        <source>Pairing...</source>
+        <translation>Emparejando…</translation>
+    </message>
+    <message>
+        <source>Panels</source>
+        <translation>Paneles</translation>
+    </message>
+    <message>
+        <source>Partly cloudy</source>
+        <translation>Parcialmente nublado</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Contraseña</translation>
+    </message>
+    <message>
+        <source>Password must be at least 8 characters</source>
+        <translation>La contraseña debe tener al menos 8 caracteres</translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <source>Paused</source>
+        <translation>En pausa</translation>
+    </message>
+    <message>
+        <source>Paused</source>
+        <comment>recorder state</comment>
+        <translation>En pausa</translation>
+    </message>
+    <message>
+        <source>Per monitor</source>
+        <translation>Por monitor</translation>
+    </message>
+    <message>
+        <source>Performance</source>
+        <translation>Rendimiento</translation>
+    </message>
+    <message>
+        <source>Performance degraded</source>
+        <translation>Rendimiento reducido</translation>
+    </message>
+    <message>
+        <source>Performance widgets</source>
+        <translation>Tarjetas de rendimiento</translation>
+    </message>
+    <message>
+        <source>Persistent</source>
+        <translation>Siempre visible</translation>
+    </message>
+    <message>
+        <source>Pictures</source>
+        <comment>file location</comment>
+        <translation>Imágenes</translation>
+    </message>
+    <message>
+        <source>Pin</source>
+        <translation>Fijar</translation>
+    </message>
+    <message>
+        <source>Pin to the top of the launcher</source>
+        <translation>Aparece en la parte de arriba del menú Inicio</translation>
+    </message>
+    <message>
+        <source>Pinned: no</source>
+        <translation>Fijada: no</translation>
+    </message>
+    <message>
+        <source>Pinned: yes</source>
+        <translation>Fijada: sí</translation>
+    </message>
+    <message>
+        <source>Pixels dragged before the bar reveals</source>
+        <translation>Píxeles que hay que arrastrar para que aparezca</translation>
+    </message>
+    <message>
+        <source>Pixels dragged before the dashboard opens</source>
+        <translation>Píxeles que hay que arrastrar para abrirlo</translation>
+    </message>
+    <message>
+        <source>Pixels dragged before the launcher opens</source>
+        <translation>Píxeles que hay que arrastrar para abrirlo</translation>
+    </message>
+    <message>
+        <source>Pixels dragged before the sidebar opens</source>
+        <translation>Píxeles que hay que arrastrar para abrirla</translation>
+    </message>
+    <message>
+        <source>Play or pause the live wallpaper</source>
+        <translation>Reproduce o pausa el fondo animado</translation>
+    </message>
+    <message>
+        <source>Play something for it to show up here!</source>
+        <translation>¡Reproduce algo para que aparezca aquí!</translation>
+    </message>
+    <message>
+        <source>Plugin</source>
+        <translation>Extensión</translation>
+    </message>
+    <message>
+        <source>Plugin ID</source>
+        <translation>Identificador</translation>
+    </message>
+    <message>
+        <source>Plugin installation failed</source>
+        <translation>No se pudo instalar la extensión</translation>
+    </message>
+    <message>
+        <source>Plugin installed</source>
+        <translation>Extensión instalada</translation>
+    </message>
+    <message>
+        <source>Plugin update failed</source>
+        <translation>No se pudo actualizar la extensión</translation>
+    </message>
+    <message>
+        <source>Plugin updated</source>
+        <translation>Extensión actualizada</translation>
+    </message>
+    <message>
+        <source>Plugins</source>
+        <translation>Extensiones del shell</translation>
+    </message>
+    <message>
+        <source>Plugins installed</source>
+        <translation>Extensiones instaladas</translation>
+    </message>
+    <message>
+        <source>Plugins run with your permissions and are not checked by Caelestia. Install only plugins you trust; nothing runs until you enable it.</source>
+        <translation>Las extensiones se ejecutan con tus permisos y Caelestia no las revisa. Instala solo las que te inspiren confianza; ninguna se ejecuta hasta que la actives.</translation>
+    </message>
+    <message>
+        <source>Plugins updated</source>
+        <translation>Extensiones actualizadas</translation>
+    </message>
+    <message>
+        <source>Polling</source>
+        <translation>Frecuencia de actualización</translation>
+    </message>
+    <message>
+        <source>Popout on hover</source>
+        <translation>Vista emergente al pasar el puntero</translation>
+    </message>
+    <message>
+        <source>Popup notifications are now disabled</source>
+        <translation>Las notificaciones emergentes están desactivadas</translation>
+    </message>
+    <message>
+        <source>Popup notifications are now enabled</source>
+        <translation>Las notificaciones emergentes están activadas</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Posición</translation>
+    </message>
+    <message>
+        <source>Position: %1, %2</source>
+        <translation>Posición: %1, %2</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Energía</translation>
+    </message>
+    <message>
+        <source>Power Saver</source>
+        <translation>Ahorro de energía</translation>
+    </message>
+    <message>
+        <source>Power draw</source>
+        <translation>Consumo</translation>
+    </message>
+    <message>
+        <source>Power profile: %1</source>
+        <translation>Modo de energía: %1</translation>
+    </message>
+    <message>
+        <source>Power saver</source>
+        <comment>power profile</comment>
+        <translation>Ahorro de energía</translation>
+    </message>
+    <message>
+        <source>Preferred media player when several are open</source>
+        <translation>El preferido cuando hay varios abiertos</translation>
+    </message>
+    <message>
+        <source>Prefix must not be alphanumeric</source>
+        <translation>El prefijo no puede ser una letra ni un número</translation>
+    </message>
+    <message>
+        <source>Prefix used to run actions in the launcher</source>
+        <translation>Lo que se escribe para ejecutar acciones en Inicio</translation>
+    </message>
+    <message>
+        <source>Prevent this device from connecting</source>
+        <translation>Impide que se conecte</translation>
+    </message>
+    <message>
+        <source>Preventing sleep mode</source>
+        <comment>idle inhibitor</comment>
+        <translation>Evitando que se suspenda</translation>
+    </message>
+    <message>
+        <source>Primary DNS</source>
+        <translation>DNS principal</translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation>Problemas</translation>
+    </message>
+    <message>
+        <source>Process id: %1</source>
+        <translation>Id. de proceso: %1</translation>
+    </message>
+    <message>
+        <source>Processor</source>
+        <translation>Procesador</translation>
+    </message>
+    <message>
+        <source>Productivity</source>
+        <translation>Productividad</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Profile picture changed</source>
+        <translation>Foto de perfil cambiada</translation>
+    </message>
+    <message>
+        <source>Profile picture changed to %1</source>
+        <translation>La foto de perfil ahora es %1</translation>
+    </message>
+    <message>
+        <source>Protect your focus today.</source>
+        <translation>Protege hoy tu concentración.</translation>
+    </message>
+    <message>
+        <source>Provider name</source>
+        <translation>Proveedor</translation>
+    </message>
+    <message>
+        <source>Provider name is required</source>
+        <translation>Hace falta el proveedor</translation>
+    </message>
+    <message>
+        <source>Quick settings</source>
+        <translation>Configuración rápida</translation>
+    </message>
+    <message>
+        <source>Quick toggles</source>
+        <translation>Botones rápidos</translation>
+    </message>
+    <message>
+        <source>REC</source>
+        <comment>recording status</comment>
+        <translation>REC</translation>
+    </message>
+    <message>
+        <source>RGB</source>
+        <translation>RGB</translation>
+    </message>
+    <message>
+        <source>Rain</source>
+        <translation>Lluvia</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <translation>Al azar</translation>
+    </message>
+    <message>
+        <source>Random</source>
+        <comment>launcher action</comment>
+        <translation>Al azar</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>Ritmo</translation>
+    </message>
+    <message>
+        <source>Reads or writes files outside its own data</source>
+        <translation>Lee o escribe archivos fuera de los suyos</translation>
+    </message>
+    <message>
+        <source>Reads or writes the clipboard</source>
+        <translation>Lee o escribe el portapapeles</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <comment>recorder state</comment>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Reboot the system</source>
+        <translation>Reinicia el equipo</translation>
+    </message>
+    <message>
+        <source>Reboot</source>
+        <comment>launcher action</comment>
+        <translation>Reiniciar</translation>
+    </message>
+    <message>
+        <source>Recent</source>
+        <translation>Recientes</translation>
+    </message>
+    <message>
+        <source>Recolour icons</source>
+        <translation>Recolorear iconos</translation>
+    </message>
+    <message>
+        <source>Record fullscreen</source>
+        <translation>Grabar toda la pantalla</translation>
+    </message>
+    <message>
+        <source>Record fullscreen with sound</source>
+        <translation>Grabar toda la pantalla con sonido</translation>
+    </message>
+    <message>
+        <source>Record region</source>
+        <translation>Grabar una región</translation>
+    </message>
+    <message>
+        <source>Record region with sound</source>
+        <translation>Grabar una región con sonido</translation>
+    </message>
+    <message>
+        <source>Recording '%1' will be permanently deleted.</source>
+        <translation>La grabación «%1» se eliminará para siempre.</translation>
+    </message>
+    <message>
+        <source>Recording at %1 %2</source>
+        <translation>Grabación del %1, %2</translation>
+    </message>
+    <message>
+        <source>Recording for %1</source>
+        <translation>Grabando desde hace %1</translation>
+    </message>
+    <message>
+        <source>Recordings</source>
+        <translation>Grabaciones</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <comment>recording mode</comment>
+        <translation>Región</translation>
+    </message>
+    <message>
+        <source>Remaining</source>
+        <translation>Queda</translation>
+    </message>
+    <message>
+        <source>Remaining: %1%</source>
+        <comment>battery remaining</comment>
+        <translation>Queda: %1%</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Quitar</translation>
+    </message>
+    <message>
+        <source>Remove %1?</source>
+        <translation>¿Quitar %1?</translation>
+    </message>
+    <message>
+        <source>Remove plugin</source>
+        <translation>Quitar extensión</translation>
+    </message>
+    <message>
+        <source>Repository</source>
+        <translation>Repositorio</translation>
+    </message>
+    <message>
+        <source>Rescan networks</source>
+        <translation>Buscar redes de nuevo</translation>
+    </message>
+    <message>
+        <source>Reset all</source>
+        <translation>Restablecer todo</translation>
+    </message>
+    <message>
+        <source>Resources</source>
+        <translation>Recursos</translation>
+    </message>
+    <message>
+        <source>Reveal on drag</source>
+        <translation>Se muestra al arrastrar</translation>
+    </message>
+    <message>
+        <source>Reveal on hover</source>
+        <translation>Se muestra al acercar el puntero</translation>
+    </message>
+    <message>
+        <source>Reveal the bar when the cursor reaches the screen edge</source>
+        <translation>La barra aparece cuando el puntero llega al borde de la pantalla</translation>
+    </message>
+    <message>
+        <source>Reveal when the cursor reaches the screen edge</source>
+        <translation>Aparece cuando el puntero llega al borde de la pantalla</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Derecha</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Correr</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>En marcha</translation>
+    </message>
+    <message>
+        <source>Running...</source>
+        <comment>recorder state</comment>
+        <translation>Grabando...</translation>
+    </message>
+    <message>
+        <source>Runs programs and commands</source>
+        <translation>Ejecuta programas y comandos</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>Save as</source>
+        <comment>save file</comment>
+        <translation>Guardar como</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <translation>Guardado</translation>
+    </message>
+    <message>
+        <source>Saved networks</source>
+        <translation>Administrar redes conocidas</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <comment>network filter</comment>
+        <translation>Guardadas</translation>
+    </message>
+    <message>
+        <source>Saved</source>
+        <comment>network saved</comment>
+        <translation>Guardada</translation>
+    </message>
+    <message>
+        <source>Scanning face...</source>
+        <translation>Buscando tu rostro...</translation>
+    </message>
+    <message>
+        <source>Schedule clear</source>
+        <translation>Agenda libre</translation>
+    </message>
+    <message>
+        <source>Schemes</source>
+        <translation>Esquemas</translation>
+    </message>
+    <message>
+        <source>Scheme</source>
+        <comment>launcher action</comment>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Screen edge the taskbar sits on</source>
+        <translation>Borde de la pantalla donde va la barra de tareas</translation>
+    </message>
+    <message>
+        <source>Screen recorder</source>
+        <translation>Grabador de pantalla</translation>
+    </message>
+    <message>
+        <source>Scroll actions</source>
+        <translation>Acciones de la rueda</translation>
+    </message>
+    <message>
+        <source>Scroll on the bottom half of the bar to adjust brightness</source>
+        <translation>Girar la rueda en la segunda mitad de la barra cambia el brillo</translation>
+    </message>
+    <message>
+        <source>Scroll on the top half of the bar to adjust volume</source>
+        <translation>Girar la rueda en la primera mitad de la barra cambia el volumen</translation>
+    </message>
+    <message>
+        <source>Scroll over the workspace indicator to switch workspaces</source>
+        <translation>Girar la rueda sobre el indicador cambia de área de trabajo</translation>
+    </message>
+    <message>
+        <source>Search plugins, authors or tags</source>
+        <translation>Buscar extensiones, autores o etiquetas</translation>
+    </message>
+    <message>
+        <source>Search settings</source>
+        <translation>Buscar una configuración</translation>
+    </message>
+    <message>
+        <source>Searching for devices…</source>
+        <translation>Buscando dispositivos…</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <comment>search files</comment>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <source>Secured</source>
+        <translation>Protegidas</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>Seguridad</translation>
+    </message>
+    <message>
+        <source>Security: %1</source>
+        <translation>Seguridad: %1</translation>
+    </message>
+    <message>
+        <source>Security: %1 • %2</source>
+        <translation>Seguridad: %1 • %2</translation>
+    </message>
+    <message>
+        <source>Select a file</source>
+        <translation>Elige un archivo</translation>
+    </message>
+    <message>
+        <source>Select a profile picture</source>
+        <translation>Elige una foto de perfil</translation>
+    </message>
+    <message>
+        <source>Select an image</source>
+        <translation>Elige una imagen</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Elegida</translation>
+    </message>
+    <message>
+        <source>Selected candidate: %1 | %2 | %3</source>
+        <translation>Candidato elegido: %1 | %2 | %3</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <comment>button</comment>
+        <translation>Seleccionar</translation>
+    </message>
+    <message>
+        <source>Service tuning</source>
+        <translation>Ajustes de los servicios</translation>
+    </message>
+    <message>
+        <source>Services</source>
+        <translation>Servicios del shell</translation>
+    </message>
+    <message>
+        <source>Set date in options</source>
+        <translation>Pon la fecha en las opciones</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configuración</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <comment>launcher action</comment>
+        <translation>Configuración</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Show a details popout when hovering the status icons</source>
+        <translation>Muestra los detalles al pasar el puntero por los iconos</translation>
+    </message>
+    <message>
+        <source>Show a window details popout when hovering</source>
+        <translation>Muestra los detalles de la ventana al pasar el puntero</translation>
+    </message>
+    <message>
+        <source>Show all networks (%1)</source>
+        <translation>Mostrar todas las redes (%1)</translation>
+    </message>
+    <message>
+        <source>Show clock seconds</source>
+        <translation>Mostrar segundos en el reloj</translation>
+    </message>
+    <message>
+        <source>Show date</source>
+        <translation>Mostrar fecha</translation>
+    </message>
+    <message>
+        <source>Show icon</source>
+        <translation>Mostrar icono</translation>
+    </message>
+    <message>
+        <source>Show icons of open windows on each workspace</source>
+        <translation>Iconos de las ventanas abiertas en cada área</translation>
+    </message>
+    <message>
+        <source>Show in fullscreen</source>
+        <translation>Mostrar en pantalla completa</translation>
+    </message>
+    <message>
+        <source>Show it in the utilities card</source>
+        <translation>Mostrarla en la configuración rápida</translation>
+    </message>
+    <message>
+        <source>Show notifications expanded by default</source>
+        <translation>Muestra las notificaciones completas desde el principio</translation>
+    </message>
+    <message>
+        <source>Show on hover</source>
+        <translation>Mostrar al acercar el puntero</translation>
+    </message>
+    <message>
+        <source>Show seconds</source>
+        <translation>Mostrar segundos</translation>
+    </message>
+    <message>
+        <source>Show the idle inhibitor card</source>
+        <translation>Tarjeta para impedir que el equipo se suspenda</translation>
+    </message>
+    <message>
+        <source>Show the microphone input slider</source>
+        <translation>Muestra el control del micrófono</translation>
+    </message>
+    <message>
+        <source>Show the on-screen display panel</source>
+        <translation>Muestra el volumen y el brillo al cambiarlos</translation>
+    </message>
+    <message>
+        <source>Show the quick toggles card</source>
+        <translation>Tarjeta de botones rápidos</translation>
+    </message>
+    <message>
+        <source>Show the screen brightness slider</source>
+        <translation>Muestra el control de brillo</translation>
+    </message>
+    <message>
+        <source>Show the screen recorder card</source>
+        <translation>Tarjeta para grabar la pantalla</translation>
+    </message>
+    <message>
+        <source>Show the tray menu popout when hovering</source>
+        <translation>Muestra el menú al pasar el puntero</translation>
+    </message>
+    <message>
+        <source>Show the utilities panel</source>
+        <translation>Muestra el panel de configuración rápida</translation>
+    </message>
+    <message>
+        <source>Show unoccupied</source>
+        <translation>Mostrar las vacías</translation>
+    </message>
+    <message>
+        <source>Show windows</source>
+        <translation>Mostrar ventanas</translation>
+    </message>
+    <message>
+        <source>Show workspaces that are inactive and empty</source>
+        <translation>Muestra las áreas sin ventanas</translation>
+    </message>
+    <message>
+        <source>Shown</source>
+        <translation>Visibles</translation>
+    </message>
+    <message>
+        <source>Shown in the list</source>
+        <translation>El que aparece en la lista</translation>
+    </message>
+    <message>
+        <source>Shutdown the system</source>
+        <translation>Apaga el equipo</translation>
+    </message>
+    <message>
+        <source>Shutdown</source>
+        <comment>launcher action</comment>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>Sidebar</source>
+        <translation>Barra lateral</translation>
+    </message>
+    <message>
+        <source>Signal</source>
+        <translation>Señal</translation>
+    </message>
+    <message>
+        <source>Silence notifications</source>
+        <translation>Silencia las notificaciones</translation>
+    </message>
+    <message>
+        <source>Size: %1 x %2</source>
+        <translation>Tamaño: %1 x %2</translation>
+    </message>
+    <message>
+        <source>Sleep</source>
+        <comment>launcher action</comment>
+        <translation>Suspender</translation>
+    </message>
+    <message>
+        <source>Sliders</source>
+        <translation>Controles</translation>
+    </message>
+    <message>
+        <source>Small steps compound daily.</source>
+        <translation>Los pasos pequeños se suman cada día.</translation>
+    </message>
+    <message>
+        <source>Smart colour scheme</source>
+        <translation>Esquema de color inteligente</translation>
+    </message>
+    <message>
+        <source>Snow</source>
+        <translation>Nieve</translation>
+    </message>
+    <message>
+        <source>Software</source>
+        <translation>Software</translation>
+    </message>
+    <message>
+        <source>Some plugins failed to install</source>
+        <translation>Algunas extensiones no se instalaron</translation>
+    </message>
+    <message>
+        <source>Some plugins failed to update</source>
+        <translation>Algunas extensiones no se actualizaron</translation>
+    </message>
+    <message>
+        <source>Source used to fetch synced lyrics</source>
+        <translation>De dónde se descargan las letras sincronizadas</translation>
+    </message>
+    <message>
+        <source>Speakers</source>
+        <translation>Altavoces</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Velocidad</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Iniciar</translation>
+    </message>
+    <message>
+        <source>Start playback</source>
+        <translation>Reproducir</translation>
+    </message>
+    <message>
+        <source>Start typing...</source>
+        <translation>Empieza a escribir...</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Status icons</source>
+        <translation>Iconos de estado</translation>
+    </message>
+    <message>
+        <source>Stay curious, move steady.</source>
+        <translation>Mantén la curiosidad, avanza con calma.</translation>
+    </message>
+    <message>
+        <source>Stop clicking me. Can't a folder be empty in peace?</source>
+        <translation>Deja de hacerme clic. ¿No puede una carpeta estar vacía en paz?</translation>
+    </message>
+    <message>
+        <source>Stopwatch</source>
+        <translation>Cronómetro</translation>
+    </message>
+    <message>
+        <source>Storage</source>
+        <translation>Almacenamiento</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Amanecer</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Atardecer</translation>
+    </message>
+    <message>
+        <source>Suspend then hibernate</source>
+        <translation>Suspende y después hiberna</translation>
+    </message>
+    <message>
+        <source>Switch to a random wallpaper</source>
+        <translation>Pone un fondo al azar</translation>
+    </message>
+    <message>
+        <source>System</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <source>System stats refresh</source>
+        <translation>Rendimiento del sistema</translation>
+    </message>
+    <message>
+        <source>System temperatures</source>
+        <translation>Temperaturas del sistema</translation>
+    </message>
+    <message>
+        <source>System tray icons</source>
+        <translation>Iconos de las aplicaciones en segundo plano</translation>
+    </message>
+    <message>
+        <source>Tabs</source>
+        <translation>Pestañas</translation>
+    </message>
+    <message>
+        <source>Tap + in larger view</source>
+        <translation>Toca + en la vista grande</translation>
+    </message>
+    <message>
+        <source>Tap + to create a note</source>
+        <translation>Toca + para crear una nota</translation>
+    </message>
+    <message>
+        <source>Tap to select</source>
+        <translation>Haz clic para elegirla</translation>
+    </message>
+    <message>
+        <source>Taskbar</source>
+        <translation>Barra de tareas</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Temp.</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <source>Terminal</source>
+        <translation>Terminal</translation>
+    </message>
+    <message>
+        <source>That's it, I'm leaving.</source>
+        <translation>Se acabó, me voy.</translation>
+    </message>
+    <message>
+        <source>The device is on a lap</source>
+        <translation>El equipo está sobre tus piernas</translation>
+    </message>
+    <message>
+        <source>The device is too hot</source>
+        <translation>El equipo está demasiado caliente</translation>
+    </message>
+    <message>
+        <source>The language used in the shell UI</source>
+        <translation>El idioma del resto del shell</translation>
+    </message>
+    <message>
+        <source>The quick toggles card is turned off in Nexus → Panels → Utilities</source>
+        <translation>La tarjeta de botones rápidos está apagada en Personalización → Configuración rápida</translation>
+    </message>
+    <message>
+        <source>This deletes the plugin directory. Its saved settings are kept.</source>
+        <translation>Se borrará la carpeta de la extensión. Sus ajustes guardados se conservan.</translation>
+    </message>
+    <message>
+        <source>This folder is annoyed</source>
+        <translation>Esta carpeta está molesta</translation>
+    </message>
+    <message>
+        <source>This folder is done with you</source>
+        <translation>Esta carpeta se cansó de ti</translation>
+    </message>
+    <message>
+        <source>This folder is empty</source>
+        <translation>Esta carpeta está vacía</translation>
+    </message>
+    <message>
+        <source>This page will be available in a future update.</source>
+        <translation>Esta página llegará en una próxima versión.</translation>
+    </message>
+    <message>
+        <source>This plugin has its own settings page. Enable the plugin to use it.</source>
+        <translation>Esta extensión tiene su propia página de ajustes. Actívala para usarla.</translation>
+    </message>
+    <message>
+        <source>This plugin has no configurable settings.</source>
+        <translation>Esta extensión no tiene ajustes.</translation>
+    </message>
+    <message>
+        <source>Thunderstorm</source>
+        <translation>Tormenta</translation>
+    </message>
+    <message>
+        <source>Thunderstorm with hail</source>
+        <translation>Tormenta con granizo</translation>
+    </message>
+    <message>
+        <source>Tile</source>
+        <translation>Mosaico</translation>
+    </message>
+    <message>
+        <source>Time &amp; date</source>
+        <translation>Fecha y hora</translation>
+    </message>
+    <message>
+        <source>Time before a notification dismisses (ms)</source>
+        <translation>Cuánto tarda en cerrarse una notificación (ms)</translation>
+    </message>
+    <message>
+        <source>Time before the OSD closes (ms)</source>
+        <translation>Cuánto tarda en ocultarse (ms)</translation>
+    </message>
+    <message>
+        <source>Time remaining: %1</source>
+        <translation>Tiempo restante: %1</translation>
+    </message>
+    <message>
+        <source>Time until charged: %1</source>
+        <translation>Tiempo hasta cargarse: %1</translation>
+    </message>
+    <message>
+        <source>Timers need the Focus plugin</source>
+        <translation>Los temporizadores necesitan el plugin Focus</translation>
+    </message>
+    <message>
+        <source>Title display, popout</source>
+        <translation>Título y vista previa</translation>
+    </message>
+    <message>
+        <source>Title...</source>
+        <translation>Título...</translation>
+    </message>
+    <message>
+        <source>To full</source>
+        <translation>Para llenarse</translation>
+    </message>
+    <message>
+        <source>Toast events</source>
+        <translation>Avisar cuando cambie…</translation>
+    </message>
+    <message>
+        <source>Toasts</source>
+        <translation>Avisos del sistema</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <translation>Hoy</translation>
+    </message>
+    <message>
+        <source>Today</source>
+        <comment>forecast column</comment>
+        <translation>Hoy</translation>
+    </message>
+    <message>
+        <source>Todo</source>
+        <translation>Tareas</translation>
+    </message>
+    <message>
+        <source>Toggle game mode</source>
+        <translation>Activa o desactiva el modo de juego</translation>
+    </message>
+    <message>
+        <source>Toggle the Bluetooth adapter</source>
+        <translation>Activa o desactiva el Bluetooth</translation>
+    </message>
+    <message>
+        <source>Toggle wireless networking</source>
+        <translation>Activa o desactiva el Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>Arriba</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <comment>total network data transferred</comment>
+        <translation>Total</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>Efectos de transparencia</translation>
+    </message>
+    <message>
+        <source>Tray</source>
+        <translation>Bandeja del sistema</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>De confianza</translation>
+    </message>
+    <message>
+        <source>Try playing some music!</source>
+        <translation>¡Prueba a poner música!</translation>
+    </message>
+    <message>
+        <source>Try putting some wallpapers in %1</source>
+        <translation>Prueba a poner fondos en %1</translation>
+    </message>
+    <message>
+        <source>Try searching for something else</source>
+        <translation>Prueba a buscar otra cosa</translation>
+    </message>
+    <message>
+        <source>Try switching to a window</source>
+        <translation>Prueba a cambiar a una ventana</translation>
+    </message>
+    <message>
+        <source>Type "%1" for commands</source>
+        <translation>Escribe «%1» para ver las órdenes</translation>
+    </message>
+    <message>
+        <source>Type an expression to calculate</source>
+        <translation>Escribe una operación para calcularla</translation>
+    </message>
+    <message>
+        <source>UI language</source>
+        <translation>Idioma para mostrar</translation>
+    </message>
+    <message>
+        <source>UP  : %1</source>
+        <translation>ENC : %1</translation>
+    </message>
+    <message>
+        <source>USER: %1</source>
+        <translation>USUA: %1</translation>
+    </message>
+    <message>
+        <source>Unable to change profile picture</source>
+        <translation>No se pudo cambiar la foto de perfil</translation>
+    </message>
+    <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
+        <source>Units</source>
+        <translation>Unidades</translation>
+    </message>
+    <message>
+        <source>Units for CPU and GPU temperatures</source>
+        <translation>Unidad para el procesador y la gráfica</translation>
+    </message>
+    <message>
+        <source>Units for data sizes and network speeds</source>
+        <translation>Unidad para tamaños de archivo y velocidad de red</translation>
+    </message>
+    <message>
+        <source>Units for weather temperatures</source>
+        <translation>Unidad para el clima</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown album</source>
+        <translation>Álbum desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown application</source>
+        <comment>unknown application audio stream</comment>
+        <translation>Aplicación desconocida</translation>
+    </message>
+    <message>
+        <source>Unknown artist</source>
+        <translation>Artista desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown city</source>
+        <comment>weather location unavailable</comment>
+        <translation>Ciudad desconocida</translation>
+    </message>
+    <message>
+        <source>Unknown device</source>
+        <translation>Dispositivo desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown error</source>
+        <translation>Error desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown network</source>
+        <translation>Red desconocida</translation>
+    </message>
+    <message>
+        <source>Unknown option %1</source>
+        <translation>Opción desconocida: %1</translation>
+    </message>
+    <message>
+        <source>Unknown reason</source>
+        <translation>Motivo desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown title</source>
+        <translation>Título desconocido</translation>
+    </message>
+    <message>
+        <source>Unknown track</source>
+        <translation>Pista desconocida</translation>
+    </message>
+    <message>
+        <source>Unlock for notifications</source>
+        <translation>Desbloquea para ver las notificaciones</translation>
+    </message>
+    <message>
+        <source>Unnamed</source>
+        <comment>launcher action with no name</comment>
+        <translation>Sin nombre</translation>
+    </message>
+    <message>
+        <source>Unpin</source>
+        <translation>Soltar</translation>
+    </message>
+    <message>
+        <source>Untitled Note</source>
+        <translation>Nota sin título</translation>
+    </message>
+    <message>
+        <source>Update all (%1)</source>
+        <translation>Actualizar todas (%1)</translation>
+    </message>
+    <message>
+        <source>Update automatically</source>
+        <translation>Actualizar automáticamente</translation>
+    </message>
+    <message>
+        <source>Update to %1</source>
+        <translation>Actualizar a %1</translation>
+    </message>
+    <message>
+        <source>Update to %1 (installed %2)</source>
+        <translation>Actualizar a %1 (instalada: %2)</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Actualizaciones</translation>
+    </message>
+    <message>
+        <source>Updating %1/%2</source>
+        <translation>Actualizando %1/%2</translation>
+    </message>
+    <message>
+        <source>Updating…</source>
+        <translation>Actualizando…</translation>
+    </message>
+    <message>
+        <source>Upload</source>
+        <comment>network throughput</comment>
+        <translation>Subida</translation>
+    </message>
+    <message>
+        <source>Upper limit for output volume (%)</source>
+        <translation>Límite del volumen de salida (%)</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <comment>resource usage</comment>
+        <translation>Uso</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <comment>memory used</comment>
+        <translation>Usada</translation>
+    </message>
+    <message>
+        <source>Used</source>
+        <comment>storage used</comment>
+        <translation>Usado</translation>
+    </message>
+    <message>
+        <source>Uses Bluetooth devices</source>
+        <translation>Usa dispositivos Bluetooth</translation>
+    </message>
+    <message>
+        <source>Utilities</source>
+        <translation>Configuración rápida</translation>
+    </message>
+    <message>
+        <source>VPN</source>
+        <translation>VPN</translation>
+    </message>
+    <message>
+        <source>VPN authentication required</source>
+        <translation>La VPN pide que inicies sesión</translation>
+    </message>
+    <message>
+        <source>VPN changes</source>
+        <translation>La VPN</translation>
+    </message>
+    <message>
+        <source>VPN connected</source>
+        <translation>VPN conectada</translation>
+    </message>
+    <message>
+        <source>VPN connection failed</source>
+        <translation>No se pudo conectar la VPN</translation>
+    </message>
+    <message>
+        <source>VPN disconnected</source>
+        <translation>VPN desconectada</translation>
+    </message>
+    <message>
+        <source>VPN disconnection failed</source>
+        <translation>No se pudo desconectar la VPN</translation>
+    </message>
+    <message>
+        <source>VPN error</source>
+        <translation>Error de VPN</translation>
+    </message>
+    <message>
+        <source>Variants</source>
+        <translation>Variantes</translation>
+    </message>
+    <message>
+        <source>Videos</source>
+        <comment>file location</comment>
+        <translation>Vídeos</translation>
+    </message>
+    <message>
+        <source>Vim keybinds</source>
+        <translation>Teclas de Vim</translation>
+    </message>
+    <message>
+        <source>Visible icons</source>
+        <translation>Iconos visibles</translation>
+    </message>
+    <message>
+        <source>Visible indicators</source>
+        <translation>Red, Bluetooth, sonido, batería…</translation>
+    </message>
+    <message>
+        <source>Visible toasts</source>
+        <translation>Avisos a la vez</translation>
+    </message>
+    <message>
+        <source>Visualiser bars</source>
+        <translation>Barras del visualizador</translation>
+    </message>
+    <message>
+        <source>Volume</source>
+        <translation>Volumen</translation>
+    </message>
+    <message>
+        <source>Volume (%1%)</source>
+        <translation>Volumen (%1%)</translation>
+    </message>
+    <message>
+        <source>Volume (muted)</source>
+        <translation>Volumen (silenciado)</translation>
+    </message>
+    <message>
+        <source>Volume step</source>
+        <translation>Paso del volumen</translation>
+    </message>
+    <message>
+        <source>WM  : %1</source>
+        <translation>WM  : %1</translation>
+    </message>
+    <message>
+        <source>WPA passwords are at least 8 characters</source>
+        <translation>Las contraseñas WPA tienen al menos 8 caracteres</translation>
+    </message>
+    <message>
+        <source>WPA/WPA2/WPA3 Personal</source>
+        <translation>WPA/WPA2/WPA3 Personal</translation>
+    </message>
+    <message>
+        <source>Wake allowed</source>
+        <translation>Puede activar el equipo</translation>
+    </message>
+    <message>
+        <source>Wallpaper &amp; style</source>
+        <translation>Personalización</translation>
+    </message>
+    <message>
+        <source>Wallpaper disabled</source>
+        <translation>Fondo desactivado</translation>
+    </message>
+    <message>
+        <source>Wallpapers</source>
+        <translation>Elegir una foto</translation>
+    </message>
+    <message>
+        <source>Wallpaper</source>
+        <comment>launcher action</comment>
+        <translation>Fondo</translation>
+    </message>
+    <message>
+        <source>Watch</source>
+        <translation>Reloj</translation>
+    </message>
+    <message>
+        <source>Weather</source>
+        <translation>Clima</translation>
+    </message>
+    <message>
+        <source>Whether notifications appear over fullscreen apps</source>
+        <translation>Si las notificaciones salen encima de juegos y vídeos a pantalla completa</translation>
+    </message>
+    <message>
+        <source>Whether toasts appear over fullscreen apps</source>
+        <translation>Si los avisos salen encima de juegos y vídeos a pantalla completa</translation>
+    </message>
+    <message>
+        <source>Why are you still here?? Go touch some grass.</source>
+        <translation>¿Sigues aquí? Sal a tomar el aire.</translation>
+    </message>
+    <message>
+        <source>Wi-Fi</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Wi-Fi disabled</source>
+        <translation>Wi-Fi desactivado</translation>
+    </message>
+    <message>
+        <source>Wi-Fi rescan</source>
+        <translation>Búsqueda de redes Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Viento</translation>
+    </message>
+    <message>
+        <source>Windows on special workspaces</source>
+        <translation>Ventanas en áreas especiales</translation>
+    </message>
+    <message>
+        <source>Wired connection</source>
+        <translation>Conexión por cable</translation>
+    </message>
+    <message>
+        <source>Wireless</source>
+        <translation>Wi-Fi</translation>
+    </message>
+    <message>
+        <source>Workspace: %1</source>
+        <translation>Área de trabajo: %1</translation>
+    </message>
+    <message>
+        <source>Workspace: unknown</source>
+        <translation>Área de trabajo: desconocida</translation>
+    </message>
+    <message>
+        <source>Workspaces</source>
+        <translation>Áreas de trabajo</translation>
+    </message>
+    <message>
+        <source>XKB limitation: maximum 4 layouts allowed</source>
+        <translation>Límite de XKB: 4 distribuciones como máximo</translation>
+    </message>
+    <message>
+        <source>XKB supports only 4 layouts at a time</source>
+        <translation>XKB solo admite 4 distribuciones a la vez</translation>
+    </message>
+    <message>
+        <source>Xwayland: no</source>
+        <translation>Xwayland: no</translation>
+    </message>
+    <message>
+        <source>Xwayland: yes</source>
+        <translation>Xwayland: sí</translation>
+    </message>
+    <message>
+        <source>You might want to plug in a charger</source>
+        <translation>Quizá quieras conectar el cargador</translation>
+    </message>
+    <message>
+        <source>You should probably plug in a charger &lt;b&gt;now&lt;/b&gt;</source>
+        <translation>Deberías conectar el cargador &lt;b&gt;ahora&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <source>You win. I'm out.</source>
+        <translation>Tú ganas. Me voy.</translation>
+    </message>
+    <message>
+        <source>a boolean</source>
+        <comment>expected type</comment>
+        <translation>un sí/no</translation>
+    </message>
+    <message>
+        <source>a boolean</source>
+        <comment>received type</comment>
+        <translation>un sí/no</translation>
+    </message>
+    <message>
+        <source>a number</source>
+        <comment>expected type</comment>
+        <translation>un número</translation>
+    </message>
+    <message>
+        <source>a number</source>
+        <comment>received type</comment>
+        <translation>un número</translation>
+    </message>
+    <message>
+        <source>a string</source>
+        <comment>expected type</comment>
+        <translation>un texto</translation>
+    </message>
+    <message>
+        <source>a string</source>
+        <comment>received type</comment>
+        <translation>un texto</translation>
+    </message>
+    <message>
+        <source>an array</source>
+        <comment>expected type</comment>
+        <translation>una lista</translation>
+    </message>
+    <message>
+        <source>an array</source>
+        <comment>received type</comment>
+        <translation>una lista</translation>
+    </message>
+    <message>
+        <source>an integer</source>
+        <comment>expected type</comment>
+        <translation>un entero</translation>
+    </message>
+    <message>
+        <source>an object</source>
+        <comment>expected type</comment>
+        <translation>un objeto</translation>
+    </message>
+    <message>
+        <source>an object</source>
+        <comment>received type</comment>
+        <translation>un objeto</translation>
+    </message>
+    <message>
+        <source>e.g. MyHiddenNetwork</source>
+        <translation>p. ej. MiRedOculta</translation>
+    </message>
+    <message>
+        <source>error: %1</source>
+        <translation>error: %1</translation>
+    </message>
+    <message>
+        <source>nothing</source>
+        <comment>received type</comment>
+        <translation>nada</translation>
+    </message>
+    <message numerus="yes">
+        <source>notification</source>
+        <translation><numerusform>notificación</numerusform><numerusform>notificaciones</numerusform></translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>ahora</translation>
+    </message>
+    <message>
+        <source>null</source>
+        <comment>received type</comment>
+        <translation>null</translation>
+    </message>
+    <message>
+        <source>tasks left</source>
+        <translation>tareas pendientes</translation>
+    </message>
+    <message>
+        <source>up %1</source>
+        <translation>encendido hace %1</translation>
+    </message>
+    <message>
+        <source>up %1</source>
+        <comment>system uptime</comment>
+        <translation>encendido hace %1</translation>
+    </message>
+    <message>
+        <source>warning: %1</source>
+        <translation>aviso: %1</translation>
+    </message>
+    <message>
+        <source>°C</source>
+        <translation>°C</translation>
+    </message>
+    <message>
+        <source>°F</source>
+        <translation>°F</translation>
+    </message>
+    <message>
+        <source>↓%1 ↑%2</source>
+        <translation>↓%1 ↑%2</translation>
+    </message>
+</context>
+</TS>

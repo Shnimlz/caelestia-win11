@@ -60,6 +60,12 @@ PageBase {
             value: root.daemon
         }
         NavRow {
+            icon: "developer_board"
+            text: L10n.t("Tarjeta gráfica")
+            subtext: L10n.t("Comprueba si rinde todo lo que puede: energía, Resizable BAR, sombreadores y VRR")
+            onClicked: root.nState.openSubPage("juego.grafica")
+        }
+        NavRow {
             icon: "speed"
             text: L10n.t("Modo de energía")
             subtext: L10n.t("Rendimiento, equilibrado o ahorro")

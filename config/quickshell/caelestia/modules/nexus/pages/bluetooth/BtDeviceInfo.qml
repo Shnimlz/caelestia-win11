@@ -97,6 +97,13 @@ PageBase {
             onMuteClicked: Audio.setStreamMuted(root.output, !muted)
         }
 
+        SoundCards {
+            Layout.fillWidth: true
+            Layout.bottomMargin: 12
+            visible: root.connected && shown.length > 0
+            address: root.device?.address ?? "-"
+        }
+
         // Connection group
         ToggleRow {
             verticalPadding: Tokens.padding.large

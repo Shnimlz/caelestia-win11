@@ -25,7 +25,8 @@ grep -q '\$HOME' "$S/shell.qml" && falla "queda \$HOME sin resolver en shell.qml
 [[ $(cat "$HOME/dots/hypr/hyprland.lua") == "mi hyprland" ]] || falla "se tocó la carpeta a la que apuntaba un enlace"
 [[ -d $HOME/.config/hypr && ! -L $HOME/.config/hypr && $(cat "$HOME/.config/hypr/mio.lua") == otro ]] || falla "se perdió lo que había detrás del enlace"
 [[ -e $HOME/.config/wireplumber || -e $HOME/.local/bin/vigila-nvme || -e $HOME/.config/caelestia/hypr-equipo.lua ]] && falla "se instaló lo de mi equipo sin pedirlo"
-[[ -e $HOME/.local/share/caelestia/idiomas/en.json && -e $HOME/.local/share/caelestia/win11/version.json ]] || falla "faltan los idiomas o la versión"
+[[ -e $S/idiomas/en.xml && -e $HOME/.local/share/caelestia/win11/version.json ]] || falla "faltan el inglés o la versión"
+[[ -e $HOME/.local/share/caelestia/idiomas ]] && falla "se instaló un idioma sin pedirlo"
 (cd "$HOME" && sha256sum --quiet -c .local/share/caelestia/win11/manifiesto) || falla "el manifiesto no cuadra"
 
 # Actualizar: respeta tus ajustes, quita lo que ya no viene y lo guarda
@@ -34,9 +35,11 @@ echo '{"mio":1}' >"$HOME/.config/caelestia/shell.json"
 echo viejo >"$S/modules/Viejo.qml"; (cd "$HOME" && sha256sum .config/quickshell/caelestia/modules/Viejo.qml >>.local/share/caelestia/win11/manifiesto)
 echo .config/quickshell/caelestia/modules/Viejo.qml >>"$(ls -d "$HOME"/.local/share/caelestia-respaldos/* | head -1)/.nuevos" # como si lo trajera la versión anterior
 echo "// tocado" >>"$S/modules/nexus/Nexus.qml"
+mkdir -p "$HOME/.local/share/caelestia/idiomas"; echo '{}' >"$HOME/.local/share/caelestia/idiomas/es.json" # el formato de antes
 echo '{"version":"vieja"}' >"$HOME/.local/share/caelestia/win11/version.json"
 copia=$("$repo/instalar.sh" --shell --actualizar </dev/null | tail -1)
 [[ -d $copia ]] || falla "--actualizar no escribió la copia"
+[[ -e $HOME/.local/share/caelestia/idiomas/es.xml && ! -e $HOME/.local/share/caelestia/idiomas/es.json ]] || falla "no se pasó el idioma instalado al formato nuevo"
 [[ -e $S/modules/Viejo.qml ]] && falla "no se quitó lo que ya no viene"
 [[ -e $copia/.config/quickshell/caelestia/modules/Viejo.qml ]] || falla "lo quitado no está en la copia"
 grep -q tocado "$S/modules/nexus/Nexus.qml" && falla "no se actualizó un archivo tocado"

@@ -6,9 +6,10 @@ import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import "ts.js" as Ts
 
 // Sustituye al `Tr` de Caelestia, que solo admite catálogos metidos en su binario (y no trae ninguno). Este lee
-// el paquete de idioma instalado: `~/.local/share/caelestia/idiomas/<código>.json`, parte `shell`. Las claves son
+// el paquete de idioma instalado: `~/.local/share/caelestia/idiomas/<código>.xml`, parte `shell`. Las claves son
 // los textos en inglés; «texto|contexto» gana a «texto», y un plural es una lista [uno, varios].
 TranslatorInternal {
     id: root
@@ -16,19 +17,9 @@ TranslatorInternal {
     readonly property string chosen: GlobalConfig.general.language || Qt.locale().name
     readonly property string code: chosen.split(/[_-]/)[0]
     readonly property var locale: Qt.locale(chosen)
-    readonly property var words: {
-        const text = code === "en" ? "" : pack.text();
-        if (!text)
-            return {};
-        try {
-            return JSON.parse(text).shell ?? {};
-        } catch (e) {
-            console.warn("Paquete de idioma dañado:", e);
-            return {};
-        }
-    }
+    readonly property var words: code === "en" ? ({}) : Ts.parse(pack.text(), "shell")
     readonly property FileView pack: FileView {
-        path: root.code === "en" ? "" : `${Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share"}/caelestia/idiomas/${root.code}.json`
+        path: root.code === "en" ? "" : `${Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share"}/caelestia/idiomas/${root.code}.xml`
         blockLoading: true
         printErrors: false
         watchChanges: true

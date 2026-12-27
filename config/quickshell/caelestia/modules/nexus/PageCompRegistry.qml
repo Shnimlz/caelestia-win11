@@ -116,6 +116,9 @@ Singleton {
             "act.historial": c_act_historial,
             "act.avanzadas": c_act_avanzadas,
             "act.firmware": c_act_firmware,
+            "seg.cortafuegos": c_seg_cortafuegos,
+            "juego.grafica": c_juego_grafica,
+            "seg.ssh": c_seg_ssh,
             "act.pacnew": c_act_pacnew,
             "act.puntos": c_act_puntos,
             "act.versiones": c_act_versiones,
@@ -384,6 +387,15 @@ Singleton {
     }
     readonly property Component c_act_avanzadas: Component {
         AdvancedPage {}
+    }
+    readonly property Component c_juego_grafica: Component {
+        GpuPage {}
+    }
+    readonly property Component c_seg_cortafuegos: Component {
+        FirewallPage {}
+    }
+    readonly property Component c_seg_ssh: Component {
+        SshPage {}
     }
     readonly property Component c_act_firmware: Component {
         FirmwarePage {}

@@ -4,12 +4,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import "../qml/Caelestia/I18n/ts.js" as Ts
 
-// Idioma de lo que añaden estos dots. Los textos están escritos en español en el propio código y un paquete
-// de idioma (`idiomas/<código>.json`) los traduce:
+// Idioma de lo que añaden estos dots. Los textos están escritos en español en el código:
 //     L10n.t("Fuentes instaladas (%1)").arg(n)
-// El resto del shell usa `Tr`, con los textos en inglés; el mismo paquete trae los dos catálogos
-// (`dots` y `shell`). Si a un idioma le falta un texto nuestro, sale en inglés antes que en español.
+// El inglés viene siempre (`idiomas/en.xml`) y es lo que sale si no hay otra cosa. Los demás se descargan en
+// Configuración > Idioma y región; el español no trae estos textos porque son los del código, solo los de Caelestia.
 Singleton {
     id: root
 
@@ -17,22 +17,13 @@ Singleton {
     readonly property string system: Qt.locale().name.split("_")[0]
     // Vacío: el del sistema
     readonly property string chosen: GlobalConfig.general.language
-    readonly property string language: chosen ? chosen.split(/[_-]/)[0] : system
-    readonly property var locale: Qt.locale(chosen || Qt.locale().name)
+    readonly property string wanted: (chosen || system).split(/[_-]/)[0]
+    // Sin su paquete no hay traducción: inglés
+    readonly property string language: wanted !== "en" && pack.text() ? wanted : "en"
+    readonly property var locale: Qt.locale(chosen || (language === system ? Qt.locale().name : language))
 
-    readonly property var words: parse(pack.text())
-    readonly property var english: language === "es" || language === "en" ? ({}) : parse(fallback.text())
-
-    function parse(text: string): var {
-        if (!text)
-            return {};
-        try {
-            return JSON.parse(text).dots ?? {};
-        } catch (e) {
-            console.warn("Paquete de idioma dañado:", e);
-            return {};
-        }
-    }
+    readonly property var words: language === "es" ? ({}) : Ts.parse(pack.text(), "dots")
+    readonly property var english: language === "es" ? ({}) : Ts.parse(base.text(), "dots")
 
     function t(text: string): string {
         return words[text] || english[text] || text;
@@ -55,7 +46,7 @@ Singleton {
     FileView {
         id: pack
 
-        path: root.language === "es" ? "" : `${root.dir}/${root.language}.json`
+        path: root.wanted === "en" ? "" : `${root.dir}/${root.wanted}.xml`
         blockLoading: true
         printErrors: false
         watchChanges: true
@@ -63,10 +54,9 @@ Singleton {
     }
 
     FileView {
-        id: fallback
+        id: base
 
-        path: root.language === "es" || root.language === "en" ? "" : `${root.dir}/en.json`
+        path: Quickshell.shellPath("idiomas/en.xml")
         blockLoading: true
-        printErrors: false
     }
 }

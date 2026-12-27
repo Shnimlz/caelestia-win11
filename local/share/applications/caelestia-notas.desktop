@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Notepad
+Name[es]=Bloc de notas
+Comment=Plain text editor
+Comment[es]=Editor de texto sin formato
+Exec=$HOME/.config/quickshell/caelestia/modules/apps/abre.sh notas %F
+Icon=caelestia-notas
+Categories=Utility;TextEditor;
+StartupWMClass=caelestia-notas
+MimeType=text/plain;text/x-log;text/markdown;application/json;application/xml;text/csv;
+Keywords=notepad;bloc;notas;texto;txt;editor;

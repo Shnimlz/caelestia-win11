@@ -21,17 +21,19 @@ Singleton {
 
     property bool open
     property bool alive
-    property string view: "main" // main | sound | bluetooth
+    property string view: "main" // main | network | sound | bluetooth
     readonly property ShellScreen screen: Quickshell.screens.find(s => s.name === Hypr.focusedMonitor?.name) ?? Quickshell.screens[0]
 
-    function toggle(): void {
-        if (!open) {
-            const st = ShellState.forActive();
-            if (st)
-                st.launcher = st.sidebar = st.utilities = false;
-            view = "main";
+    function toggle(page = "main"): void {
+        if (open && view === page) {
+            open = false;
+            return;
         }
-        open = !open;
+        const st = ShellState.forActive();
+        if (st)
+            st.launcher = st.sidebar = st.utilities = false;
+        view = page;
+        open = true;
     }
 
     function settings(page: string): void {
@@ -138,7 +140,7 @@ Singleton {
 
                     width: parent.width
                     height: item?.implicitHeight ?? 0
-                    sourceComponent: root.view === "sound" ? soundView : root.view === "bluetooth" ? btView : mainView
+                    sourceComponent: ({ network: netView, sound: soundView, bluetooth: btView })[root.view] ?? mainView
                 }
 
                 // --- Pie: batería o modo de energía, y el engranaje
@@ -203,8 +205,8 @@ Singleton {
                             icon: Net.icon
                             label: Net.online ? Net.name : L10n.t("Red")
                             on: Net.online
-                            onClicked: root.settings("network")
-                            onMore: root.settings("network")
+                            onClicked: root.view = "network"
+                            onMore: root.view = "network"
                             hasMore: true
                         }
                         Tile {
@@ -295,10 +297,53 @@ Singleton {
             }
 
             Component {
+                id: netView
+
+                Sub {
+                    title: L10n.t("Red e Internet")
+
+                    Choice {
+                        icon: Net.icon
+                        label: Net.online ? Net.name : L10n.t("Sin conexión")
+                        detail: Net.online ? L10n.t("Conectado") : ""
+                        chosen: Net.online
+                        onClicked: root.settings("network")
+                    }
+                    Repeater {
+                        model: ScriptModel {
+                            values: Nmcli.wifiEnabled ? [...Nmcli.networks].filter(n => !n.active && n.ssid).sort((a, b) => b.strength - a.strength).slice(0, 6) : []
+                        }
+
+                        Choice {
+                            required property var modelData
+
+                            icon: Icons.getNetworkIcon(modelData.strength)
+                            label: modelData.ssid
+                            detail: modelData.isSecure ? L10n.t("Protegida") : L10n.t("Abierta")
+                            // Sin contraseña guardada hay que escribirla, y eso se hace en Configuración
+                            onClicked: !modelData.isSecure || Nmcli.hasSavedProfile(modelData.ssid) ? Nmcli.connectToNetwork(modelData.ssid, "", modelData.bssid, null) : root.settings("network/red.wifi")
+                        }
+                    }
+
+                    LinkRow {
+                        text: L10n.t("Más opciones de red")
+                        onClicked: root.settings("network")
+                    }
+                }
+            }
+
+            Component {
                 id: soundView
 
                 Sub {
                     title: L10n.t("Salida de sonido")
+
+                    Bar {
+                        icon: Icons.getVolumeIcon(Audio.volume, Audio.muted)
+                        value: Audio.volume / GlobalConfig.services.maxVolume
+                        onMoved: v => Audio.setVolume(v * GlobalConfig.services.maxVolume)
+                        onIconClicked: Audio.toggleMuted()
+                    }
 
                     Repeater {
                         model: ScriptModel {

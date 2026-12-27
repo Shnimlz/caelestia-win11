@@ -31,6 +31,7 @@ shell("SUPER + R", "winRun")                    -- Ejecutar (antes: espacio de t
 shell("SUPER + A", "quickSettings")             -- configuración rápida
 shell("SUPER + I", "winSettings")               -- Configuración
 shell("SUPER + E", "winExplorer")               -- el explorador que elijas en Configuración
+shell("SUPER + SHIFT + S", "winSnip")           -- Recortes: elegir una zona, dibujar encima, copiar o guardar
 shell("CTRL + SHIFT + Escape", "taskManager")   -- Administrador de tareas (antes: espacio con btop)
 
 -- Volumen por el shell: junta los cambios seguidos, que unos audífonos Bluetooth aplican despacio
@@ -45,4 +46,5 @@ hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, spring = "aeroSp
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "emphasizedAccel", style = "popin 82%" })
 
 -- Configuración y Administrador de tareas: esquinas de 8 px, como en Windows 11
-hl.window_rule({ name = "ventanas-win11", match = { class = "^org\\.quickshell$" }, rounding = 8 })
+hl.window_rule({ name = "ventanas-win11", match = { class = "^(org\\.quickshell|caelestia-(fotos|notas))$" }, rounding = 8 })
+hl.window_rule({ name = "apps-win11", match = { class = "^caelestia-(fotos|notas)$" }, float = true, center = true })

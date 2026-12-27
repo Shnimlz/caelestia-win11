@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Comprueba los paquetes de idioma: que no falte ningún texto y que cuadren sus huecos (%1), saltos y letras de acceso.
+"""Comprueba los paquetes de idioma (XML de Qt Linguist): que no falte ningún texto y que cuadren sus huecos
+(%1), saltos y letras de acceso.
 
-  idiomas.py            comprueba; sale con 1 si hay algo mal
-  idiomas.py faltan en  escribe los textos que le faltan a un idioma, listos para traducir
-  idiomas.py indice     el índice que se publica (JSON)
+  idiomas.py              comprueba; sale con 1 si hay algo mal
+  idiomas.py faltan <f>   escribe los textos que le faltan a un paquete, como <message> para traducir
 """
 import json
 import pathlib
 import re
 import sys
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+INGLES = RAIZ / "config/quickshell/caelestia/idiomas/en.xml"  # viene con los dots; a él se recurre cuando falta algo
 QML = [RAIZ / "config/quickshell/caelestia", RAIZ / "local/share/caelestia/plugins/shni-aero"]
 
 
@@ -50,31 +53,33 @@ def accesos(t):  # «&Abrir»: la letra que lo pulsa. «Red & Internet» no cuen
     return len(re.findall(r"&(?=\w)", t))
 
 
+def lee(f):
+    """{parte: [(original, [traducciones])]}"""
+    out = {}
+    for c in ET.parse(f).getroot().iter("context"):
+        out[c.findtext("name")] = [(m.findtext("source"), [x.text or "" for x in m.iter("numerusform")] or [m.findtext("translation") or ""]) for m in c.iter("message")]
+    return out
+
+
 def main():
     textos, mal = usados(), []
-    packs = {f.stem: json.loads(f.read_text()) for f in sorted((RAIZ / "idiomas").glob("*.json"))}
     if sys.argv[1:2] == ["faltan"]:
-        json.dump({t: "" for t in sorted(textos) if t not in packs.get(sys.argv[2], {}).get("dots", {})}, sys.stdout, ensure_ascii=False, indent=1)
+        hay = {a for a, _ in lee(sys.argv[2]).get("dots", [])}
+        for t in sorted(set(textos) - hay):
+            print(f"    <message>\n        <source>{escape(t)}</source>\n        <translation></translation>\n    </message>")
         return 0
-    if sys.argv[1:2] == ["indice"]:
-        json.dump([{"codigo": p["codigo"], "nombre": p["nombre"], "version": p["version"], "paquetes": p["paquetes"], "dots": len(p["dots"]), "shell": len(p["shell"])} for p in packs.values()], sys.stdout, ensure_ascii=False)
-        return 0
-    for c, p in packs.items():
-        if p.get("codigo") != c or not re.fullmatch(r"\d{4}\.\d\d\.\d\d(\.\d+)?", p.get("version", "")):
-            mal.append(f"{c}: código o versión no válidos")
-        for a, b in p["dots"].items():
-            if huecos(a) != huecos(b) or a.count("\n") != b.count("\n") or accesos(a) != accesos(b):
-                mal.append(f"{c}: no cuadra «{a}» → «{b}»")
-        for a, b in p["shell"].items():
-            for x in b if isinstance(b, list) else [b]:
-                if huecos(x) not in (huecos(a), huecos(a.rsplit("|", 1)[0])):
-                    mal.append(f"{c}: no cuadra «{a}» → «{x}»")
-        if c == "es":
-            continue
-        falta = [t for t in textos if not p["dots"].get(t)]
-        # Al inglés recurren los demás idiomas cuando les falta algo, así que tiene que estar entero
-        (mal if c == "en" else []).extend(f"{c}: falta «{t}» ({textos[t]})" for t in falta)
-        print(f"{c}: {len(textos) - len(falta)} de {len(textos)} textos, {len([t for t in p['dots'] if t not in textos])} de más")
+    for f in [INGLES, *sorted((RAIZ / "idiomas").glob("*.xml"))]:
+        partes = lee(f)
+        for a, bs in [p for x in partes.values() for p in x]:
+            for b in bs:
+                if huecos(a) != huecos(b) or a.count("\n") != b.count("\n") or accesos(a) != accesos(b):
+                    mal.append(f"{f.name}: no cuadra «{a}» → «{b}»")
+        dots = dict(partes.get("dots", []))
+        falta = [t for t in textos if not dots.get(t, [""])[0]]
+        if f == INGLES:
+            mal += [f"en: falta «{t}» ({textos[t]})" for t in falta]
+        if f.stem != "es":  # el español es el del código
+            print(f"{f.stem}: {len(textos) - len(falta)} de {len(textos)} textos, {len(set(dots) - set(textos))} de más")
     print(*mal[:40], sep="\n")
     return bool(mal)
 

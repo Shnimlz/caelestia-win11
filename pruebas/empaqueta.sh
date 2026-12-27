@@ -7,22 +7,18 @@ sale=$(realpath -m "${1:?falta la carpeta}"); mkdir -p "$sale"
 pruebas/version.sh >"$sale/version.json"
 n=caelestia-win11
 t=$(mktemp -d)
-# Sin los vídeos: pesan más que todo lo demás y no se instalan
-git archive --prefix=$n/ HEAD -- . ':!media' ':!.github' | tar -x -C "$t"
+# Sin los vídeos, que pesan más que todo lo demás y no se instalan, ni los idiomas, que van sueltos
+git archive --prefix=$n/ HEAD -- . ':!media' ':!.github' ':!idiomas' | tar -x -C "$t"
 cp "$sale/version.json" "$t/$n/"
-# La versión de cada idioma sube sola cuando cambia su archivo
-for f in idiomas/*.json; do
-    v=$(git log -1 --format=%cd --date=format:%Y.%m.%d -- "$f").$(git rev-list --count HEAD -- "$f")
-    jq --indent 1 --arg v "$v" '.version=$v' "$f" >"$t/$n/$f"
-    cp "$t/$n/$f" "$sale/idioma-$(basename "$f")"
-done
 tar -C "$t" --sort=name --owner=0 --group=0 --mtime="@$(jq .fecha "$sale/version.json")" -cf - $n | gzip -9n >"$sale/$n.tar.gz"
 (cd "$sale" && sha256sum $n.tar.gz >$n.tar.gz.sha256)
-python3 -I "$t/$n/pruebas/idiomas.py" indice >"$sale/idiomas.json"
+# Los idiomas van aparte: se descargan desde Configuración, que comprueba su suma
+for f in idiomas/*.xml; do cp "$f" "$sale/idioma-$(basename "$f")"; done
+(cd "$sale" && sha256sum idioma-*.xml >idiomas.sha256)
 cp local/bin/$n "$sale/"
 antes=$(git describe --tags --abbrev=0 2>/dev/null || true)
 {
     git log --no-merges --format='- %s%n%w(0,2,2)%b' ${antes:+"$antes..HEAD"} -n 30 | grep -viE '^\s*(co-authored-by|signed-off-by|claude-session):' | cat -s
-    printf '\nHechos para el shell `%s`. Se instalan desde **Configuración > Linux Update**.\n' "$(cat pruebas/shell.txt)"
+    printf '\nMade for shell `%s`. Install them from **Settings > Linux Update**. Languages: Settings > Language & region.\n' "$(cat pruebas/shell.txt)"
 } >"$sale/notas.md"
 ls -la "$sale"

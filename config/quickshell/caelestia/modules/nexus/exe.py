@@ -6,6 +6,7 @@
   exe.py abrir <archivo>         lo que ejecuta el explorador: pregunta en el shell antes de abrir nada
   exe.py info <archivo>          nombre, editor, versión e icono del programa (JSON)
   exe.py ejecutar <archivo> [entorno]
+  exe.py opcion <clave> <valor>  versión de Proton, GameMode, MangoHud, Gamescope… para todos los programas
   exe.py herramienta <ajustes|desinstalar|registro|cerrar>
   exe.py olvidar <id>            quita un programa del menú Inicio
   exe.py borrar-entorno          manda el «Windows» entero a la papelera
@@ -46,8 +47,36 @@ def gio():
     return Gio
 
 
+OPCIONES = {"proton": str, "gamemode": bool, "mangohud": bool, "gamescope": bool, "wayland": bool, "wined3d": bool}
+
+
+def opciones():
+    return lee(ESTADO / "windows.json").get("opciones", {})
+
+
+def protones():
+    """Los Proton instalados, por nombre. umu sabe bajar GE-Proton él solo."""
+    out = []
+    for d in sorted([*glob.glob("/usr/share/steam/compatibilitytools.d/*"), *glob.glob(f"{CASA}/.steam/root/compatibilitytools.d/*"),
+                     *glob.glob(f"{DATOS}/Steam/steamapps/common/Proton*")]):
+        if os.path.exists(f"{d}/proton"):
+            v = (Path(d, "version").read_text().split() or [""])[-1] if Path(d, "version").exists() else ""
+            out.append({"ruta": d, "nombre": os.path.basename(d), "version": v})
+    return [*out, {"ruta": "GE-Proton", "nombre": "GE-Proton", "version": ""}]
+
+
 def proton():
+    elegido = opciones().get("proton", "")
+    if elegido == "GE-Proton" or elegido and os.path.exists(f"{elegido}/proton"):
+        return elegido
     return next((p for p in PROTON if os.path.exists(f"{p}/proton")), "")
+
+
+def opcion(clave, valor):
+    if clave not in OPCIONES or clave == "proton" and valor and valor not in [p["ruta"] for p in protones()]:
+        sys.exit("opción no válida")
+    guarda(opciones={**opciones(), clave: valor if OPCIONES[clave] is str else valor == "1"})
+    return estado()
 
 
 def entorno(nombre):
@@ -226,6 +255,8 @@ def estado():
     d = gio().AppInfo.get_default_for_type(TIPOS[0], False)
     existe = RAIZ.is_dir()
     return {"activo": bool(d and d.get_id() == MANEJA), "motor": bool(shutil.which("umu-run")), "proton": os.path.basename(proton()),
+            "opciones": opciones(), "usa": proton(), "protones": protones(), "hay": {x: bool(shutil.which(y)) for x, y in (("gamemode", "gamemoderun"), ("mangohud", "mangohud"), ("gamescope", "gamescope"))},
+            "wine": subprocess.run(["wine", "--version"], capture_output=True, text=True).stdout.strip() if shutil.which("wine") else "",
             "otra": d.get_display_name() if d and d.get_id() != MANEJA else "", "runtime": (DATOS / "umu").is_dir(),
             "entornos": sorted(x.name for x in RAIZ.iterdir() if x.is_dir()) if existe else [],
             "ocupa": int(subprocess.run(["du", "-sb", str(RAIZ)], capture_output=True, text=True).stdout.split("\t")[0] or 0) if existe else 0,
@@ -294,14 +325,19 @@ def shell(*args):
     return subprocess.run(["qs", "-c", "caelestia", "ipc", "call", "win11", *args], capture_output=True, timeout=5).returncode == 0
 
 
-def umu(base, *args, **kw):
+def umu(base, *args, juego=False, **kw):
     base.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "WINEPREFIX": str(base), "GAMEID": "umu-default", "STORE": "none",
            "PROTON_VERB": "run",  # si no, el segundo programa espera a que se cierre el primero
            "WINEDEBUG": os.environ.get("WINEDEBUG", "-all")}
     if proton():
         env["PROTONPATH"] = proton()
-    return subprocess.run(["umu-run", *args], env=env, **kw)
+    o = opciones() if juego else {}
+    env.update({k: "1" for k, x in (("MANGOHUD", "mangohud"), ("PROTON_ENABLE_WAYLAND", "wayland"), ("PROTON_USE_WINED3D", "wined3d")) if o.get(x)})
+    antes = ["gamemoderun"] if o.get("gamemode") and shutil.which("gamemoderun") else []
+    if o.get("gamescope") and shutil.which("gamescope"):
+        antes = ["gamescope", "-f", "-F", "fsr", "--", *antes]
+    return subprocess.run([*antes, "umu-run", *args], env=env, **kw)
 
 
 def ejecutar(ruta, nombre=""):
@@ -314,7 +350,7 @@ def ejecutar(ruta, nombre=""):
     registro = ESTADO / "windows.log"
     shell("exeEspera", p.stem)
     with registro.open("w") as log:
-        r = umu(base, *args, cwd=p.parent, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+        r = umu(base, *args, juego=True, cwd=p.parent, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
     nuevos = anota_programas(base)
     shell("exeFin", p.stem, "" if r.returncode == 0 else str(r.returncode), ", ".join(nuevos[:4]))
     return r.returncode
@@ -327,6 +363,8 @@ def main(a):
     if que in ("activar", "desactivar"):
         (activar if que == "activar" else desactivar)()
         return estado()
+    if que == "opcion" and len(resto) == 2:
+        return opcion(*resto)
     if que == "info" and resto:
         return info(resto[0])
     if que == "abrir" and resto:

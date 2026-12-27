@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Instala estos dots en tu $HOME. No borra nada: lo que sustituye o sobra pasa a una copia de seguridad.
-#   ./instalar.sh             todo
-#   ./instalar.sh --shell     solo el shell: barra, Inicio, Configuración, Administrador de tareas y Aero
-#   ./instalar.sh --simular   dice qué haría, sin tocar nada
-#   ./instalar.sh --paquetes  además instala los paquetes imprescindibles (pide contraseña)
-#   ./instalar.sh --mi-equipo además lo de mi hardware (equipo/): monitor, audio y discos. No es para el tuyo.
-#   ./instalar.sh --volver <copia>   deshace una instalación con su copia de seguridad
-# Para quitarlo todo: ./desinstalar.sh
+# Installs these dots in your $HOME. Nothing is deleted: whatever is replaced or left over goes to a backup.
+#   ./instalar.sh             everything
+#   ./instalar.sh --shell     only the shell: taskbar, Start, Settings, Task Manager, apps and Aero
+#   ./instalar.sh --simular   says what it would do, without touching anything
+#   ./instalar.sh --paquetes  also installs the packages it needs (asks for the password)
+#   ./instalar.sh --mi-equipo also my own hardware settings (equipo/): monitor, audio and disks. Not for yours.
+#   ./instalar.sh --volver <backup>   undoes an installation with its backup
+# To remove everything: ./desinstalar.sh
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")" && pwd)
 paquete=${CAELESTIA_PAQUETE:-/etc/xdg/quickshell/caelestia}
-datos="$HOME/.local/share/caelestia/win11" # versión instalada, manifiesto e idiomas que trae
+datos="$HOME/.local/share/caelestia/win11" # versión instalada, y manifiesto
 idiomas="$HOME/.local/share/caelestia/idiomas"
 propio="$HOME/.config/quickshell/caelestia"
 copia="$HOME/.local/share/caelestia-respaldos/$(date +%F-%H%M%S)-antes-de-instalar"
@@ -23,13 +23,13 @@ while (($#)); do
         --paquetes) paquetes=1 ;;
         --mi-equipo) equipo=1 ;;
         --actualizar) actualizar=1 ;; # la usa Linux Update: solo escribe la ruta de la copia
-        --volver) volver=${2:?falta la carpeta de la copia}; shift ;;
+        --volver) volver=${2:?the backup folder is missing}; shift ;;
         *) sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 2 ;;
     esac
     shift
 done
 
-[[ $EUID -eq 0 ]] && { echo "Ejecútalo con tu usuario, no como root." >&2; exit 1; }
+[[ $EUID -eq 0 ]] && { echo "Run it as your user, not as root." >&2; exit 1; }
 
 # Mueve un archivo de $HOME a una carpeta, con su misma ruta dentro
 aparta() {
@@ -80,26 +80,26 @@ if [[ -n $volver ]]; then
     done < <(cd "$volver" && find . \( -path ./.quitados -o -path ./.config-completa \) -prune -o \( -type f -o -type l \) ! -name .nuevos ! -name .instalador -print0)
     limpia_enlaces
     [[ -d $propio && -d $paquete ]] && enlaza "$paquete" "$propio"
-    echo "Restaurado desde ${volver/#$HOME/\~}. Reinicia el shell:  caelestia shell restart -d"
+    echo "Restored from ${volver/#$HOME/\~}. Restart the shell:  caelestia shell restart -d"
     exit 0
 fi
 
 if ((paquetes && !simular)); then
     ayudante=$(command -v paru || command -v yay || true)
-    [[ -n $ayudante ]] || { echo "Hace falta paru o yay." >&2; exit 1; }
+    [[ -n $ayudante ]] || { echo "paru or yay is needed." >&2; exit 1; }
     "$ayudante" -S --needed aur/ftxui # el ftxui-git de CachyOS trae las bibliotecas vacías y el cli no enlaza
     "$ayudante" -S --needed hyprland caelestia-shell-plugins-git caelestia-cli-git quickshell-git ttf-selawik \
         jq rsync grim slurp wl-clipboard cliphist pacman-contrib expac xdg-utils xdg-user-dirs polkit-gnome python \
-        python-gobject accountsservice iproute2 util-linux xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+        python-gobject accountsservice imagemagick libpulse iproute2 util-linux xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
         ghostty fish starship fastfetch mpv pwvucontrol
 fi
 
-[[ -d $paquete ]] || { echo "Falta el shell de Caelestia ($paquete). Prueba con --paquetes." >&2; exit 1; }
+[[ -d $paquete ]] || { echo "The Caelestia shell is missing ($paquete). Try --paquetes." >&2; exit 1; }
 
 # Desde la r378 los colores son un módulo en C++ y el cli tiene otra sintaxis
 if [[ -e $paquete/services/Colours.qml ]]; then
-    echo "Tu versión del shell es anterior a la r378 y la barra no arrancaría. Actualiza antes" >&2
-    echo "caelestia-shell-plugins-git y caelestia-cli-git. No se ha tocado nada." >&2
+    echo "Your shell is older than r378 and the taskbar would not start. First update" >&2
+    echo "caelestia-shell-plugins-git and caelestia-cli-git. Nothing was changed." >&2
     exit 1
 fi
 
@@ -143,7 +143,7 @@ despeja() {
     unlink "$d"
     mkdir -p "$d"
     [[ -d $destino ]] && cp -a -- "$destino/." "$d/"
-    ((actualizar)) || echo "Aviso: ${d/#$HOME/\~} era un enlace a $destino. Ahora es una carpeta; el enlace está en la copia."
+    ((actualizar)) || echo "Note: ${d/#$HOME/\~} was a link to $destino. Now it is a folder; the link is in the backup."
 }
 
 # Copia un archivo del repo a su sitio, con $HOME resuelto y guardando el anterior
@@ -151,14 +151,14 @@ pon() {
     local de=$1 a=$2
     printf '%s\n' "${a#"$HOME"/}" >>"$puestos"
     # fish y yazi ya entienden $HOME; en estos otros hay que escribir la ruta
-    if [[ $de == *.ghostty || $de == *.json || $de == *.ini || $de == */caelestia/shell.qml ]]; then
+    if [[ $de == *.ghostty || $de == *.json || $de == *.ini || $de == *.desktop || $de == */caelestia/shell.qml ]]; then
         sed "s#\$HOME#$HOME#g" "$de" >"$tmp"
     else
         cat -- "$de" >"$tmp"
     fi
     if [[ -e $a && ! -L $a ]] && cmp -s "$tmp" "$a"; then return; fi
     if ((simular)); then
-        if [[ -e $a ]]; then echo "cambiaría  ${a/#$HOME/\~}"; else echo "crearía    ${a/#$HOME/\~}"; fi
+        if [[ -e $a ]]; then echo "would change  ${a/#$HOME/\~}"; else echo "would create  ${a/#$HOME/\~}"; fi
         return
     fi
     despeja "$(dirname "$a")"
@@ -174,7 +174,7 @@ if ((!simular && !solo_shell && !actualizar)); then
     if cp --reflink=always -- "$copia/.instalador" "$copia/.prueba" 2>/dev/null; then
         unlink "$copia/.prueba"
         cp -a --reflink=always -- "$HOME/.config" "$copia/.config-completa" 2>/dev/null || true
-        echo "Copia de todo tu ~/.config en ${copia/#$HOME/\~}/.config-completa"
+        echo "Backup of your whole ~/.config in ${copia/#$HOME/\~}/.config-completa"
     fi
 fi
 
@@ -185,7 +185,7 @@ while IFS= read -r -d '' f; do
     rel=${rel#equipo/}
     if ((solo_shell)); then
         case $rel in
-            config/quickshell/* | config/caelestia/monitors/Windows11/* | config/caelestia/win11.lua | local/share/caelestia/plugins/shni-aero/* | local/bin/caelestia-win11) ;;
+            config/quickshell/* | config/caelestia/monitors/Windows11/* | config/caelestia/win11.lua | config/caelestia/ventanas.lua | local/share/caelestia/plugins/shni-aero/* | local/share/applications/* | local/share/icons/* | local/bin/caelestia-win11) ;;
             *) continue ;;
         esac
     fi
@@ -193,14 +193,6 @@ while IFS= read -r -d '' f; do
     if [[ $rel == config/caelestia/@(shell|taskbar-pins|plugins).json && -e $datos/version.json && -e $HOME/.$rel ]]; then continue; fi
     pon "$f" "$HOME/.$rel"
 done < <(find "${raices[@]}" -type f -print0 | sort -z)
-
-# Idiomas: los que trae esta versión, y al día los instalados. La primera vez, español e inglés.
-hay=$(find "$idiomas" -name '*.json' 2>/dev/null | head -1 || true)
-for f in "$repo"/idiomas/*.json; do
-    n=$(basename "$f")
-    pon "$f" "$datos/idiomas/$n"
-    if [[ -e $idiomas/$n || (-z $hay && $n =~ ^(es|en)\.json$) ]]; then pon "$f" "$idiomas/$n"; fi
-done
 
 if ((!simular)); then
     # Lo que puso una versión anterior y esta ya no trae, a la copia
@@ -225,36 +217,46 @@ if ((!simular)); then
 fi
 enlaza "$paquete" "$propio"
 
+# Los idiomas que ya tenías, al día: del repositorio si está, o de la publicación. El inglés viene con el shell.
+if ((!simular)) && [[ -d $idiomas ]]; then
+    while IFS= read -r c; do
+        if [[ -e $repo/idiomas/$c.xml ]]; then pon "$repo/idiomas/$c.xml" "$idiomas/$c.xml"
+        elif [[ $c != en ]]; then "$propio/modules/nexus/idiomas.sh" instalar "$c" || true; fi
+        abre_copia
+        aparta ".local/share/caelestia/idiomas/$c.json" "$copia" # el formato de antes
+    done < <(find "$idiomas" -maxdepth 1 \( -name '*.xml' -o -name '*.json' \) -printf '%f\n' | sed 's/\..*//' | sort -u)
+fi
+
 if ((actualizar)); then
     abre_copia
     echo "$copia"
     exit 0
 fi
-((simular)) && { echo "Simulación: no se ha tocado nada."; exit 0; }
+((simular)) && { echo "Dry run: nothing was changed."; exit 0; }
 if ((solo_shell)); then
     echo
-    echo "Falta que tu hypr-user.lua cargue los atajos:  pcall(require, \"win11\")"
-    echo "y, al final del todo, lo que se cambia en Configuración:  pcall(require, \"hypr-settings\")"
-    echo "Y activa «Aero» en Configuración > Aplicaciones > Extensiones."
+    echo "Your hypr-user.lua still has to load the shortcuts:  pcall(require, \"win11\")"
+    echo "and, at the very end, what you change in Settings:  pcall(require, \"hypr-settings\")"
+    echo "And turn on “Aero” in Settings > Apps > Extensions."
 fi
-[[ -d $copia ]] && echo "Lo que había está en ${copia/#$HOME/\~}"
+[[ -d $copia ]] && echo "What you had is in ${copia/#$HOME/\~}"
 
 # Las aplicaciones que completan los dots: también están en Configuración > Aplicaciones > Recomendadas
 if [[ -t 0 && -t 1 ]]; then
     echo
-    echo "¿Quieres instalar también estas aplicaciones? Se bajan de la página oficial de cada una, sin contraseña:"
-    echo "  arke       Explorador de archivos (para Linux solo hay versiones de prueba)"
-    echo "  helium     Navegador basado en Chromium, sin servicios de Google"
-    echo "  artcraft   Oficina y edición libres: documentos, hojas, fotos, vídeo y sonido"
-    echo "  waywallen  Fondos animados; los de Wallpaper Engine hay que tenerlos en Steam"
-    read -rp "Escribe «todas», sus nombres separados por espacios, o Intro para ninguna: " cuales
-    [[ $cuales == todas ]] && cuales="arke helium artcraft waywallen"
+    echo "Do you also want these apps? They come from each official page, no password needed:"
+    echo "  arke       File explorer (preview versions only on Linux)"
+    echo "  helium     Chromium-based browser, without Google services"
+    echo "  artcraft   Free office and editing: documents, sheets, photos, video and sound"
+    echo "  waywallen  Animated wallpapers; Wallpaper Engine ones must be in your Steam library"
+    read -rp "Type “all”, their names separated by spaces, or press Enter for none: " cuales
+    [[ $cuales == all ]] && cuales="arke helium artcraft waywallen"
     if [[ -n $cuales ]]; then
         read -ra lista <<<"$cuales"
         "$propio/modules/nexus/apps.py" instalar "${lista[@]}" |
-            jq -r --unbuffered 'if .paso=="error" then "\n\(.app): \(.error)" elif .paso=="hecho" then "\n\(.app): instalada (\(.version))" else "\r\(.app): \(.pct|floor) %   " end' --join-output || true
+            jq -r --unbuffered 'if .paso=="error" then "\n\(.app): \(.error)" elif .paso=="hecho" then "\n\(.app): installed (\(.version))" else "\r\(.app): \(.pct|floor) %   " end' --join-output || true
         echo
     fi
 fi
-echo "Hecho. Reinicia el shell:  caelestia shell restart -d"
-echo "Si es la primera vez, cierra la sesión y entra en Hyprland. Lo demás se hace desde Configuración (Super+I)."
+echo "Done. Restart the shell:  caelestia shell restart -d"
+echo "First time? Sign out and choose Hyprland. Everything else is in Settings (Super+I)."

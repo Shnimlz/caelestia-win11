@@ -56,7 +56,8 @@ seguridad)
     sb=null; f=$(compgen -G '/sys/firmware/efi/efivars/SecureBoot-*' | head -1)
     [ -n "$f" ] && sb=$([ "$(od -An -t u1 -j4 -N1 "$f" 2>/dev/null | xargs)" = 1 ] && echo true || echo false)
     fw=""; for s in ufw firewalld nftables; do [ "$(activo $s)" = true ] && fw=$s && break; done
-    [ "$fw" = ufw ] && ! grep -qs '^ENABLED=yes' /etc/ufw/ufw.conf && fw=""
+    # ufw encendido pero que acepta todo lo que entra no protege de nada
+    [ "$fw" = ufw ] && { ! grep -qs '^ENABLED=yes' /etc/ufw/ufw.conf || grep -qs '^DEFAULT_INPUT_POLICY="ACCEPT"' /etc/default/ufw; } && fw=""
     luks=$(lsblk -rno FSTYPE 2>/dev/null | grep -q crypto_LUKS && echo true || echo false)
     jq -n --argjson sb "$sb" --arg fw "$fw" --argjson ssh "$(activo sshd)" --argjson luks "$luks" --arg lsm "$(cat /sys/kernel/security/lsm 2>/dev/null)" \
         --arg lock "$(sed -nE 's/.*\[(.*)\].*/\1/p' /sys/kernel/security/lockdown 2>/dev/null)" --argjson tpm "$([ -e /dev/tpmrm0 ] && echo true || echo false)" \

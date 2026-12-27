@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -26,6 +27,14 @@ PageBase {
             text: L10n.t("Activar Bloq Num al iniciar")
             checked: HyprSettings.get("input.numlock", Hypr.numLock)
             onToggled: HyprSettings.set("input.numlock", checked)
+        }
+
+        SectionHeader {
+            text: L10n.t("Teclas")
+        }
+
+        InputActions {
+            Layout.fillWidth: true
         }
 
         SectionHeader {

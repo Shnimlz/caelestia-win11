@@ -35,7 +35,6 @@ hl.window_rule({
 -- Capturas al portapapeles con grim y slurp, como en los atajos del respaldo.
 for _, shortcut in ipairs({
     { "Print", "region" },
-    { "SUPER + SHIFT + S", "region" },
     { "SUPER + SHIFT + ALT + S", "region" },
     { "ALT + Print", "ventana" },
     { "CTRL + Print", "pantalla" },

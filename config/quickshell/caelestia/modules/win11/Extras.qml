@@ -41,6 +41,12 @@ Scope {
     }
 
     CustomShortcut {
+        name: "winSnip"
+        description: "Recortes (Win+Mayús+S)"
+        onPressed: Quickshell.execDetached(["caelestia", "screenshot", "region", "-e"])
+    }
+
+    CustomShortcut {
         name: "winExplorer"
         description: "Explorador de archivos (Win+E)"
         onPressed: Quickshell.execDetached([...GlobalConfig.general.apps.explorer])

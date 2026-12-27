@@ -19,6 +19,10 @@
 .local/bin/waywallen-colores-caelestia
 .local/bin/caelestia-win11
 .local/share/caelestia/plugins/shni-aero
+.local/share/applications/caelestia-fotos.desktop
+.local/share/applications/caelestia-notas.desktop
+.local/share/icons/hicolor/scalable/apps/caelestia-fotos.svg
+.local/share/icons/hicolor/scalable/apps/caelestia-notas.svg
 # Hardware y cosas mías: van a equipo/ y solo se instalan con --mi-equipo
 equipo:.config/caelestia/hypr-equipo.lua
 equipo:.config/caelestia/monitors/HDMI-A-1

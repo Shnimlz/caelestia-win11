@@ -23,6 +23,7 @@ if command -v magick >/dev/null; then
     mkdir -p "$XDG_STATE_HOME/caelestia/wallpaper"; echo -n "$HOME/fondo.png" >"$XDG_STATE_HOME/caelestia/wallpaper/path.txt"
 fi
 
+mkdir -p "$XDG_DATA_HOME/caelestia/idiomas"; cp "$repo"/idiomas/*.xml "$XDG_DATA_HOME/caelestia/idiomas/"
 dbus-daemon --session --print-address=3 --print-pid=4 --fork 3>"$t/dir" 4>"$t/pid"
 DBUS_SESSION_BUS_ADDRESS=$(cat "$t/dir"); export DBUS_SESSION_BUS_ADDRESS; pids+=("$(cat "$t/pid")")
 printf 'output HEADLESS-1 resolution 1600x900\ndefault_border none\nfor_window [app_id=".*"] floating enable\n' >"$t/sway"
@@ -69,5 +70,15 @@ recorre() { # idioma
     fi
     kill "$p"; wait "$p" 2>/dev/null
 }
+aplicacion() { # fotos o notas, con un archivo
+    local reg="$sale/$1.txt" p
+    QML_IMPORT_PATH="$HOME/.config/quickshell/caelestia/qml" CAELESTIA_ABRIR=$2 qs -p "$HOME/.config/quickshell/caelestia/$1.qml" >"$reg" 2>&1 & p=$!; pids+=("$p")
+    for _ in {1..60}; do grep -aqE 'Configuration Loaded|Failed to load' "$reg" && break; sleep 0.2; done; sleep 1.5
+    grim "$sale/$1.png" 2>/dev/null
+    if grep -aq 'Configuration Loaded' "$reg" && kill -0 "$p" 2>/dev/null && ! limpio "$reg" | grep -aqE 'TypeError|ReferenceError'; then echo "bien  $1"; else echo "MAL   $1"; limpio "$reg" | grep -aE 'ERROR|Error|caused' | tail -8; mal=1; fi
+    kill "$p"
+}
 for i in ${IDIOMAS:-es en}; do recorre "$i"; done
+aplicacion fotos "$HOME/fondo.png"
+aplicacion notas "$repo/LICENSE"
 exit $mal

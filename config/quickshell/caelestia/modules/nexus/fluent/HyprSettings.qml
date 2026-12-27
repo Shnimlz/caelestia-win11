@@ -96,8 +96,25 @@ Singleton {
             for (const name of m.devices ?? [])
                 out.push(`hl.device({ name = ${str(name)}, ${f.join(", ")}, left_handed = ${!!m.left} })`);
         }
+        // Variables para lo que se abra a partir de ahora; vacía, como si no estuviera
+        if (want("env"))
+            for (const [name, v] of Object.entries(data.env))
+                if (/^\w+$/.test(name) && (v || part)) // al arrancar, las vacías ni se nombran
+                    out.push(`hl.env(${str(name)}, ${str(v)})`);
+        if (want("game") && data.game.vrr !== undefined)
+            out.push(`hl.config({ misc = { vrr = ${num(data.game.vrr)} } })`);
+        // Botones del mouse y teclas con otra función
+        if (want("keys"))
+            for (const [key, k] of Object.entries(data.keys)) {
+                out.push(`hl.unbind(${str(key)})`);
+                const act = action(k);
+                if (act)
+                    out.push(`hl.bind(${str(key)}, ${act}, { repeating = ${/^caelestia:volume/.test(k.do)} })`);
+            }
         if (want("windows")) {
             const w = data.windows;
+            if (["normal", "hybrid", "windows"].includes(w.mode))
+                out.push(`require("ventanas").set(${str(w.mode)})`);
             if (w.wobble !== undefined)
                 out.push(`hl.config({ decoration = { wobble = { enabled = ${!!w.wobble} } } })`);
             if (w.animations !== undefined)
@@ -112,6 +129,19 @@ Singleton {
         if (want("screen"))
             out.push(`hl.config({ decoration = { screen_shader = ${str(shaderNeeded() ? `${base}.frag` : "")} } })`);
         return out.join("\n");
+    }
+
+    // `do`: caelestia:<atajo> | combo:<MODS>|<tecla> | app:<orden en JSON> | none | "" (como venía)
+    function action(k: var): string {
+        const [kind, ...rest] = String(k.do ?? "").split(":");
+        const arg = rest.join(":");
+        if (kind === "caelestia")
+            return `hl.dsp.global(${str(k.do)})`;
+        if (kind === "combo")
+            return `hl.dsp.send_shortcut({ mods = ${str(arg.split("|")[0])}, key = ${str(arg.split("|")[1])}, window = "activewindow" })`;
+        if (kind === "app")
+            return `hl.dsp.exec_cmd(${str(JSON.parse(arg).map(a => `'${a.replace(/'/g, "'\\''")}'`).join(" "))})`;
+        return kind === "none" ? "hl.dsp.no_op()" : "";
     }
 
     function shaderNeeded(): bool {

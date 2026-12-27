@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Instala y mantiene los dots de Windows 11 para Caelestia. Lo normal es usar Configuración > Linux Update.
-#   caelestia-win11 install     descarga la última versión, la comprueba y la instala (guarda copia de tu .config)
-#   caelestia-win11 update      actualiza solo el shell, como Linux Update
-#   caelestia-win11 apps        instala las aplicaciones recomendadas: arke helium artcraft waywallen
-#   caelestia-win11 uninstall   deja todo como estaba
+# Installs and maintains the Windows 11 dots for Caelestia. Normally you use Settings > Linux Update.
+#   caelestia-win11 install     downloads the latest version, checks it and installs it (your .config is backed up)
+#   caelestia-win11 update      updates only the shell, like Linux Update
+#   caelestia-win11 apps        installs the recommended apps: arke helium artcraft waywallen
+#   caelestia-win11 uninstall   leaves everything as it was
 set -euo pipefail
 repo=${CAELESTIA_WIN11_REPO:-Shnimlz/caelestia-win11}
 shell="$HOME/.config/quickshell/caelestia/modules/nexus"
@@ -11,17 +11,17 @@ datos="$HOME/.local/share/caelestia/win11"
 case ${1:-} in
     install)
         shift
-        for x in curl tar sha256sum; do command -v $x >/dev/null || { echo "Falta $x." >&2; exit 1; }; done
+        for x in curl tar sha256sum; do command -v $x >/dev/null || { echo "$x is missing." >&2; exit 1; }; done
         base="https://github.com/$repo/releases/latest/download"
         d=$(mktemp -d)
         curl -fL --progress-bar -o "$d/dots.tar.gz" "$base/caelestia-win11.tar.gz"
         curl -fsSL -o "$d/suma" "$base/caelestia-win11.tar.gz.sha256"
-        [[ $(sha256sum "$d/dots.tar.gz" | cut -d' ' -f1) == "$(cut -d' ' -f1 "$d/suma")" ]] || { echo "Lo descargado no coincide con lo publicado. No se ha instalado nada." >&2; exit 1; }
+        [[ $(sha256sum "$d/dots.tar.gz" | cut -d' ' -f1) == "$(cut -d' ' -f1 "$d/suma")" ]] || { echo "The download does not match what was published. Nothing was installed." >&2; exit 1; }
         mkdir "$d/x"
         tar -xzf "$d/dots.tar.gz" -C "$d/x" --strip-components=1
         # Con «curl … | bash» la entrada es el propio guion: las preguntas van a la terminal
         if [[ -r /dev/tty ]]; then "$d/x/instalar.sh" --paquetes "$@" </dev/tty; else "$d/x/instalar.sh" --paquetes "$@"; fi ;;
-    update) "$shell/dots.sh" instalar && echo "En marcha. El shell se reiniciará solo; el resultado sale en Linux Update." ;;
+    update) "$shell/dots.sh" instalar && echo "Running. The shell will restart by itself; the result shows up in Linux Update." ;;
     apps) shift; "$shell/apps.py" instalar "${@:-arke}" ;;
     uninstall) shift; "$datos/desinstalar.sh" "$@" ;;
     *) sed -n '2,6s/^# \{0,1\}//p' "$0"; exit 2 ;;

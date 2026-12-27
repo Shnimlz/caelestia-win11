@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell.Io
 import qs.services
 import qs.modules.nexus.common
@@ -29,8 +30,27 @@ PageBase {
         }
     }
 
+    Datos {
+        id: mice
+
+        script: "modules/nexus/raton.py"
+        cmd: "lista"
+    }
+
     PageColumn {
         page: root
+
+        Repeater {
+            model: mice.value ?? []
+
+            InfoRow {
+                required property var modelData
+
+                icon: "mouse"
+                label: modelData.nombre
+                value: modelData.id
+            }
+        }
 
         ChoiceRow {
             icon: "mouse"
@@ -69,6 +89,21 @@ PageBase {
             subtext: L10n.t("Aceleración del mouse. Para juegos suele ser mejor apagada.")
             checked: root.m.accel ?? false
             onToggled: root.put({ accel: checked })
+        }
+
+        SectionHeader {
+            text: L10n.t("Botones")
+        }
+
+        InputActions {
+            Layout.fillWidth: true
+            mouse: true
+        }
+
+        MouseMemory {
+            Layout.fillWidth: true
+            visible: mouseId !== ""
+            mouseId: (mice.value ?? []).find(m => m.memoria)?.id ?? ""
         }
 
         SectionHeader {

@@ -140,6 +140,61 @@ PageBase {
 
         SectionHeader {
             visible: root.ready
+            text: L10n.t("Cómo se abren")
+        }
+
+        ChoiceRow {
+            visible: root.ready
+            icon: "deployed_code"
+            label: L10n.t("Versión de Proton")
+            subtext: L10n.t("Si un programa falla con una, prueba con otra. GE-Proton se descarga solo.")
+            options: (root.s?.protones ?? []).map(p => ({ text: [p.nombre, p.version && !p.nombre.includes(p.version) ? `(${p.version})` : ""].filter(x => x).join(" "), value: p.ruta }))
+            current: root.s?.usa
+            onChosen: v => act.go("opcion", "proton", v)
+        }
+        Option {
+            icon: "sports_esports"
+            text: "GameMode"
+            subtext: L10n.t("Da prioridad al programa y sube el procesador y la gráfica mientras está abierto (gamemoderun)")
+            key: "gamemode"
+            pack: "gamemode"
+        }
+        Option {
+            icon: "monitoring"
+            text: "MangoHud"
+            subtext: L10n.t("Enseña los FPS, las temperaturas y el uso encima del juego")
+            key: "mangohud"
+            pack: "mangohud"
+        }
+        Option {
+            icon: "fit_screen"
+            text: L10n.t("Gamescope con FSR")
+            subtext: L10n.t("A pantalla completa y reescalado: baja la resolución dentro del juego y se verá mejor que estirada")
+            key: "gamescope"
+            pack: "gamescope"
+        }
+        Option {
+            icon: "layers"
+            text: L10n.t("Wayland directo")
+            subtext: L10n.t("Sin pasar por XWayland. Menos retraso, pero algunos programas no se llevan bien con él.")
+            key: "wayland"
+        }
+        Option {
+            icon: "history"
+            text: L10n.t("Modo para gráficas antiguas (WineD3D)")
+            subtext: L10n.t("Usa OpenGL en vez de Vulkan. Más lento; solo si la tuya no tiene Vulkan o el programa se ve mal.")
+            key: "wined3d"
+        }
+        InfoRow {
+            visible: (root.s?.wine ?? "") !== ""
+            icon: "wine_bar"
+            label: L10n.t("Wine del sistema")
+            subtext: L10n.t("Lo usan otros programas; aquí manda Proton, que trae el suyo")
+            value: root.s?.wine ?? ""
+        }
+
+        SectionHeader {
+            visible: root.ready
             text: L10n.t("Herramientas")
         }
 
@@ -207,6 +262,28 @@ PageBase {
                 text: L10n.t("Borrar")
                 onClicked: wipe.open = true
             }
+        }
+    }
+
+    component Option: ToggleRow {
+        id: o
+
+        property string key
+        property string pack
+
+        readonly property bool missing: pack !== "" && !(root.s?.hay[key] ?? true)
+
+        visible: root.ready
+        checked: root.s?.opciones[key] ?? false
+        disabled: missing || act.running
+        onToggled: act.go("opcion", key, checked ? "1" : "0")
+
+        TextButton {
+            parent: o.trailing
+            visible: o.missing
+            type: TextButton.Tonal
+            text: L10n.t("Instalar")
+            onClicked: Paquetes.start("instalar", [o.pack])
         }
     }
 

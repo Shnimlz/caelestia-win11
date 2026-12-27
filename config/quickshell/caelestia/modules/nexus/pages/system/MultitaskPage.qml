@@ -27,6 +27,31 @@ PageBase {
             text: L10n.t("Ventanas")
         }
 
+        Expander {
+            readonly property string mode: HyprSettings.get("windows.mode", "normal")
+
+            icon: "select_window"
+            label: L10n.t("Modo de las ventanas")
+            subtext: ({
+                    normal: L10n.t("Hyprland las reparte por la pantalla sin taparse"),
+                    hybrid: L10n.t("En mosaico, pero la que arrastras con Super se suelta y queda flotando"),
+                    windows: L10n.t("Flotan: muévelas por la barra de título, estíralas por los bordes y llévalas a un lado para acoplarlas")
+                })[mode]
+            open: true
+
+            Repeater {
+                model: [{ text: L10n.t("Normal (mosaico de Hyprland)"), value: "normal" }, { text: L10n.t("Híbrido (mosaico y flotantes)"), value: "hybrid" }, { text: L10n.t("Windows (flotantes)"), value: "windows" }]
+
+                RadioRow {
+                    required property var modelData
+
+                    text: modelData.text
+                    checked: HyprSettings.get("windows.mode", "normal") === modelData.value
+                    onClicked: HyprSettings.set("windows.mode", modelData.value)
+                }
+            }
+        }
+
         ToggleRow {
             icon: "grid_view"
             text: L10n.t("Acoplar ventanas")

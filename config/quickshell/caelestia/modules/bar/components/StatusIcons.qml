@@ -12,9 +12,9 @@ import qs.utils
 import qs.modules.nexus.fluent
 import qs.modules.win11
 
-// Red, volumen y batería en un solo botón, como en Windows 11: abre la configuración rápida (Win+A).
+// Red, volumen, Bluetooth… Cada icono es un botón y abre su parte de la configuración rápida (Win+A).
 // Qué iconos salen y en qué orden se elige en Configuración > Personalización > Barra de tareas.
-StyledRect {
+Row {
     id: root
 
     required property Item bar
@@ -48,77 +48,78 @@ StyledRect {
         return none;
     }
 
-    function tip(): string {
-        const net = Net.online ? `${Net.name}: ${L10n.t("con acceso a Internet")}` : L10n.t("Sin conexión");
-        const vol = Audio.muted ? L10n.t("silenciado") : `${Math.round(Audio.volume * 100)}%`;
-        return `${net}\n${Audio.sink?.description ?? L10n.t("Altavoces")}: ${vol}`;
+    function tip(id: string): string {
+        switch (id) {
+        case "network":
+            return Net.online ? `${Net.name}: ${L10n.t("con acceso a Internet")}` : L10n.t("Sin conexión");
+        case "audio":
+            return `${Audio.sink?.description ?? L10n.t("Altavoces")}: ${Audio.muted ? L10n.t("silenciado") : `${Math.round(Audio.volume * 100)}%`}`;
+        case "bluetooth":
+            return Bluetooth.devices.values.filter(d => d.connected).map(d => d.batteryAvailable ? `${d.name}: ${Math.round(d.battery * 100)}%` : d.name).join("\n") || L10n.t("Bluetooth");
+        case "battery":
+            return L10n.t("Batería: %1").arg(`${Math.round(battery.percentage * 100)}%`);
+        }
+        return "";
     }
 
-    implicitWidth: row.implicitWidth + 20
-    implicitHeight: 36
-    radius: Tokens.rounding.small
-    color: Qt.alpha(Colours.palette.onSurface, QuickSettings.open ? 0.12 : mouse.pressed ? 0.05 : mouse.containsMouse ? 0.08 : 0)
+    spacing: 0
 
-    Behavior on color {
-        CAnim {}
-    }
+    Repeater {
+        model: root.shown
 
-    Row {
-        id: row
+        StyledRect {
+            id: cell
 
-        anchors.centerIn: parent
-        spacing: 9
+            required property string modelData
+            readonly property var face: root.look(modelData)
+            readonly property string view: ({ network: "network", audio: "sound", bluetooth: "bluetooth" })[modelData] ?? "main"
 
-        Repeater {
-            model: root.shown
+            implicitWidth: (face.icon ? icon.implicitWidth : label.implicitWidth) + 14
+            implicitHeight: 36
+            radius: Tokens.rounding.small
+            color: Qt.alpha(Colours.palette.onSurface, QuickSettings.open && QuickSettings.view === view ? 0.12 : mouse.pressed ? 0.05 : mouse.containsMouse ? 0.08 : 0)
 
-            Item {
-                id: cell
+            Behavior on color {
+                CAnim {}
+            }
 
-                required property string modelData
-                readonly property var face: root.look(modelData)
+            MaterialIcon {
+                id: icon
 
-                width: face.icon ? icon.implicitWidth : label.implicitWidth
-                height: 20
+                anchors.centerIn: parent
+                visible: cell.face.icon !== ""
+                text: cell.face.icon
+                color: root.colour
+                fontStyle: Tokens.font.icon.medium
+            }
 
-                MaterialIcon {
-                    id: icon
+            StyledText {
+                id: label
 
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: cell.face.icon !== ""
-                    text: cell.face.icon
-                    color: root.colour
-                    fontStyle: Tokens.font.icon.medium
+                anchors.centerIn: parent
+                visible: !icon.visible
+                text: cell.face.text
+                color: root.colour
+                font: Tokens.font.label.medium
+            }
+
+            MouseArea {
+                id: mouse
+
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
+                onClicked: event => {
+                    root.popouts.hasCurrent = false;
+                    if (event.button === Qt.MiddleButton)
+                        Audio.toggleMuted();
+                    else if (event.button === Qt.RightButton)
+                        TaskbarMenu.quick(cell);
+                    else
+                        QuickSettings.toggle(cell.view);
                 }
-
-                StyledText {
-                    id: label
-
-                    anchors.verticalCenter: parent.verticalCenter
-                    visible: !icon.visible
-                    text: cell.face.text
-                    color: root.colour
-                    font: Tokens.font.label.medium
-                }
+                onContainsMouseChanged: BarTip.set(containsMouse ? cell : null, () => root.tip(cell.modelData))
             }
         }
-    }
-
-    MouseArea {
-        id: mouse
-
-        anchors.fill: parent
-        hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
-        onClicked: event => {
-            root.popouts.hasCurrent = false;
-            if (event.button === Qt.MiddleButton)
-                Audio.toggleMuted();
-            else if (event.button === Qt.RightButton)
-                TaskbarMenu.quick(root);
-            else
-                QuickSettings.toggle();
-        }
-        onContainsMouseChanged: BarTip.set(containsMouse ? root : null, () => root.tip())
     }
 }
