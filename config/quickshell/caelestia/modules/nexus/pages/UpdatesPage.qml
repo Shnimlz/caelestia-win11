@@ -10,10 +10,47 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    readonly property var repo: Updates.list.filter(u => !u.aur)
-    readonly property var aur: Updates.list.filter(u => u.aur)
+    readonly property var repo: Updates.ready.filter(u => !u.aur)
+    readonly property var aur: Updates.ready.filter(u => u.aur)
+
+    readonly property bool busy: Paquetes.running
+    readonly property var kinds: ["repos", "aur", "todo"]
 
     title: "Linux Update"
+    Component.onCompleted: {
+        if (!Paquetes.running)
+            Updates.refreshIfStale();
+    }
+
+    // Del AUR se compila código que no ha revisado nadie más: se avisa una vez y con nombres
+    function install(kind: string): void {
+        if (kind !== "repos" && aur.length > 0) {
+            ask.kind = kind;
+            ask.open = true;
+        } else {
+            Paquetes.start("repos");
+        }
+    }
+
+    Connections {
+        function onEnded(kind: string, ok: bool): void {
+            if (root.kinds.includes(kind))
+                Updates.check();
+        }
+
+        target: Paquetes
+    }
+
+    ContentDialog {
+        id: ask
+
+        property string kind
+
+        title: root.aur.length === 1 ? "¿Instalar 1 paquete del AUR?" : `¿Instalar ${root.aur.length} paquetes del AUR?`
+        message: `${root.aur.map(u => u.name).join(", ")}.\n\nLos publica la comunidad y se compilan en tu equipo con tu usuario, sin que nadie los revise antes. Puede tardar varios minutos.`
+        acceptLabel: kind === "todo" ? "Instalar todas" : "Instalar"
+        onAccepted: Paquetes.start(kind)
+    }
 
     PageColumn {
         page: root
@@ -34,7 +71,7 @@ PageBase {
                 source: Qt.resolvedUrl("../icons/updates.svg")
 
                 RotationAnimator on rotation {
-                    running: Updates.checking
+                    running: Updates.checking || (root.busy && root.kinds.includes(Paquetes.kind))
                     from: 0
                     to: 360
                     duration: 1600
@@ -50,7 +87,7 @@ PageBase {
 
                 StyledText {
                     width: parent.width
-                    text: Updates.checking ? "Buscando actualizaciones…" : !Updates.checked ? "Todavía no se ha comprobado" : Updates.count > 0 ? "Hay actualizaciones disponibles" : "Está todo actualizado"
+                    text: root.busy && root.kinds.includes(Paquetes.kind) ? "Instalando actualizaciones" : Updates.checking ? "Buscando actualizaciones…" : !Updates.checked ? "Todavía no se ha comprobado" : Updates.count > 0 ? "Hay actualizaciones disponibles" : "Está todo actualizado"
                     font: Fluent.font(20, Font.DemiBold)
                     elide: Text.ElideRight
                 }
@@ -67,11 +104,18 @@ PageBase {
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                disabled: Updates.checking
+                disabled: Updates.checking || root.busy
                 text: Updates.count > 0 ? "Instalar todas" : "Buscar actualizaciones"
-                onClicked: Updates.count > 0 ? root.install() : Updates.check()
+                onClicked: {
+                    if (Updates.count > 0)
+                        root.install(root.repo.length === 0 ? "aur" : root.aur.length > 0 ? "todo" : "repos");
+                    else
+                        Updates.check();
+                }
             }
         }
+
+        TransactionCard {}
 
         InfoBar {
             visible: Updates.error !== ""
@@ -92,6 +136,15 @@ PageBase {
             label: root.repo.length === 1 ? "1 paquete de los repositorios" : `${root.repo.length} paquetes de los repositorios`
             subtext: "Oficiales de Arch y CachyOS"
             open: root.repo.length <= 12
+            trailing: [
+                TextButton {
+                    visible: root.aur.length > 0
+                    type: TextButton.Tonal
+                    disabled: root.busy
+                    text: "Instalar solo estos"
+                    onClicked: root.install("repos")
+                }
+            ]
 
             Repeater {
                 model: root.repo
@@ -105,12 +158,28 @@ PageBase {
             label: root.aur.length === 1 ? "1 paquete del AUR" : `${root.aur.length} paquetes del AUR`
             subtext: "Los mantiene la comunidad; revísalos antes de instalar"
             open: root.aur.length <= 12
+            trailing: [
+                TextButton {
+                    visible: root.repo.length > 0
+                    type: TextButton.Tonal
+                    disabled: root.busy
+                    text: "Instalar solo estos"
+                    onClicked: root.install("aur")
+                }
+            ]
 
             Repeater {
                 model: root.aur
 
                 UpdateRow {}
             }
+        }
+
+        InfoBar {
+            visible: Updates.waiting.length > 0
+            severity: "warning"
+            title: Updates.waiting.length === 1 ? "1 paquete retenido" : `${Updates.waiting.length} paquetes retenidos`
+            message: `${Updates.waiting.map(u => u.name).join(", ")}. La versión nueva del shell cambia piezas de las que dependen tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal hasta adaptar los dots.`
         }
 
         SectionHeader {
@@ -124,7 +193,7 @@ PageBase {
 
             TextButton {
                 type: TextButton.Tonal
-                disabled: Updates.checking
+                disabled: Updates.checking || root.busy
                 text: "Buscar actualizaciones"
                 onClicked: Updates.check()
             }
@@ -143,21 +212,33 @@ PageBase {
         }
     }
 
-    function install(): void {
-        Terminal.run("if command -v paru >/dev/null; then paru -Syu; elif command -v yay >/dev/null; then yay -Syu; else sudo pacman -Syu; fi", "Linux Update");
-    }
-
     component UpdateRow: Card {
+        id: row
+
         required property var modelData
+        readonly property bool now: Paquetes.running && Paquetes.current === modelData.name
+        readonly property bool done: Paquetes.active && !!Paquetes.done[modelData.name]
 
         inner: true
         implicitHeight: 46
         label: modelData.name
 
         StyledText {
-            text: `${modelData.old}  →  ${modelData.new}`
-            color: Fluent.text2
+            text: row.done ? "Instalado" : row.now ? "Instalando…" : `${row.modelData.old}  →  ${row.modelData.new === "latest-commit" ? "última versión" : row.modelData.new}`
+            color: row.done ? Fluent.success : Fluent.text2
             font: Fluent.font(12)
+        }
+
+        MaterialIcon {
+            visible: row.done
+            text: "check"
+            size: 16
+            color: Fluent.success
+        }
+
+        LoadingIndicator {
+            visible: row.now && !row.done
+            implicitSize: 16
         }
     }
 }

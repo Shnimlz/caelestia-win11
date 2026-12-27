@@ -43,6 +43,10 @@ PageBase {
     PageColumn {
         page: root
 
+        TransactionCard {
+            kinds: ["cache"]
+        }
+
         ConnectedRect {
             Layout.fillWidth: true
             Layout.bottomMargin: 12
@@ -128,7 +132,8 @@ PageBase {
                     visible: part.modelData.id === "paquetes"
                     type: TextButton.Tonal
                     text: "Limpiar"
-                    onClicked: Terminal.run("sudo paccache -rk2", "Se conservarán las 2 últimas versiones de cada paquete")
+                    disabled: Paquetes.running
+                    onClicked: Paquetes.start("cache")
                 }
                 TextButton {
                     visible: part.modelData.id === "papelera"

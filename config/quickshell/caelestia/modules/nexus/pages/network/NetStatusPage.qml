@@ -68,7 +68,13 @@ PageBase {
             label: "Servidores DNS"
             value: (data.value?.dns ?? []).join("\n") || "—"
         }
+        InfoRow {
+            icon: "settings_ethernet"
+            label: "Gestor de red"
+            value: data.value?.gestor || "—"
+        }
         RowButton {
+            visible: data.value?.gestor === "NetworkManager"
             icon: "terminal"
             text: "Editar conexiones"
             subtext: "Abre nmtui, el editor de NetworkManager, en la terminal"

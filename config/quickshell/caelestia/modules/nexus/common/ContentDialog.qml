@@ -65,7 +65,10 @@ Item {
 
             Keys.onEscapePressed: root.cancel()
             Keys.onReturnPressed: {
-                if (root.acceptAllowed)
+                // Intro pulsa el botón destacado, que es «Cancelar» cuando la acción no se puede deshacer
+                if (root.accentCancel)
+                    root.cancel();
+                else if (root.acceptAllowed && root.acceptLabel)
                     root.accept();
             }
         }

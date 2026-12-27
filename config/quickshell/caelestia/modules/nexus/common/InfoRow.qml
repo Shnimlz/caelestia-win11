@@ -12,9 +12,11 @@ Card {
     property bool selectable: true
 
     inner: false
-    implicitHeight: Math.max(inner ? 44 : 52, 52)
+    implicitHeight: Math.max(subtext ? 64 : 52, valueText.implicitHeight + 24)
 
     TextEdit {
+        id: valueText
+
         Layout.maximumWidth: root.width * 0.6
         text: root.value
         readOnly: true

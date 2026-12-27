@@ -30,6 +30,12 @@ fi
 
 [[ -d $paquete ]] || { echo "Falta el shell de Caelestia ($paquete). Prueba con --paquetes."; exit 1; }
 
+# Los archivos de aquí usan piezas que el shell quitó después de 2.5.0.r326
+if [[ ! -e $paquete/services/Colours.qml ]]; then
+    echo "Tu versión del shell es más nueva que la de estos dots y la barra no arrancaría. No se ha tocado nada."
+    exit 1
+fi
+
 # Copia un archivo del repo a su sitio, con $HOME resuelto y guardando el anterior
 pon() {
     local de=$1 a=$2 tmp
@@ -95,4 +101,4 @@ if ((solo_shell)); then
 fi
 ((simular)) && { echo "Simulación: no se ha tocado nada."; exit 0; }
 [[ -d $copia ]] && echo "Lo que había está en ${copia/#$HOME/\~}"
-echo "Hecho. Reinicia el shell:  caelestia shell -k; caelestia shell -d"
+echo "Hecho. Reinicia el shell:  caelestia shell -r -d"
