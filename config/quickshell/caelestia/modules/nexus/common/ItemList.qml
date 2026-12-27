@@ -41,7 +41,7 @@ ConnectedRect {
             MaterialIcon {
                 Layout.alignment: Qt.AlignHCenter
                 text: root.placeholderIcon
-                color: Fluent.palette.m3outline
+                color: Fluent.palette.outline
                 fontStyle: Tokens.font.icon.large
                 animate: true
             }
@@ -49,7 +49,7 @@ ConnectedRect {
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
                 text: root.placeholderText
-                color: Fluent.palette.m3outline
+                color: Fluent.palette.outline
                 font: Fluent.font(14)
                 animate: true
             }

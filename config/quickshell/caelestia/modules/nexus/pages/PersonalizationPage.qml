@@ -16,7 +16,6 @@ PageBase {
     readonly property var extensions: Array.from(Plugins.entryPoints(EntryPointType.PageExtension)).filter(e => (e.properties.page ?? "") === "wallpaper" && (e.properties.subpage ?? "") !== "").sort((a, b) => (a.properties.order ?? 0) - (b.properties.order ?? 0)).slice(0, 4)
 
     title: "Personalización"
-    Component.onCompleted: Schemes.reload() // puede haber cambiado fuera de aquí
 
     PageColumn {
         page: root

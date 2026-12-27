@@ -17,7 +17,6 @@ PageBase {
     id: root
 
     title: "Inicio"
-    Component.onCompleted: Schemes.reload() // puede haber cambiado fuera de aquí
 
     PageColumn {
         id: column

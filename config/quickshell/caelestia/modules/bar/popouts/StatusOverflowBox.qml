@@ -7,6 +7,7 @@ import Quickshell.Bluetooth
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -120,7 +121,7 @@ Item {
                     implicitWidth: 40
                     implicitHeight: 40
                     radius: Tokens.rounding.small
-                    color: trayTileMouse.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.1) : Qt.alpha(Colours.tPalette.m3surfaceContainerHigh, 0.5)
+                    color: trayTileMouse.containsMouse ? Qt.alpha(Colours.palette.onSurface, 0.1) : Qt.alpha(Colours.tPalette.surfaceContainerHigh, 0.5)
 
                     Behavior on color {
                         CAnim {}
@@ -131,7 +132,7 @@ Item {
                         implicitWidth: 20
                         implicitHeight: 20
                         source: Icons.getTrayIcon(trayTile.modelData.id, trayTile.modelData.icon)
-                        colour: Colours.palette.m3secondary
+                        colour: Colours.palette.secondary
                         layer.enabled: Config.bar.tray.recolour
                     }
 
@@ -169,7 +170,7 @@ Item {
             Layout.leftMargin: 4
             Layout.rightMargin: 4
             implicitHeight: 1
-            color: Qt.alpha(Colours.palette.m3outlineVariant, 0.3)
+            color: Qt.alpha(Colours.palette.outlineVariant, 0.3)
         }
 
         // Status Icons Grid inside the Windows 11 "^" Box
@@ -194,10 +195,10 @@ Item {
                     radius: Tokens.rounding.small
                     color: {
                         if (statusTileMouse.containsMouse)
-                            return Qt.alpha(Colours.palette.m3primary, 0.18);
+                            return Qt.alpha(Colours.palette.primary, 0.18);
                         if (modelData.active)
-                            return Qt.alpha(Colours.tPalette.m3surfaceContainerHighest, 0.75);
-                        return Qt.alpha(Colours.tPalette.m3surfaceContainerHigh, 0.45);
+                            return Qt.alpha(Colours.tPalette.surfaceContainerHighest, 0.75);
+                        return Qt.alpha(Colours.tPalette.surfaceContainerHigh, 0.45);
                     }
 
                     Behavior on color {
@@ -214,7 +215,7 @@ Item {
 
                         MaterialIcon {
                             text: statusTile.modelData.icon ?? "info"
-                            color: statusTile.modelData.active ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+                            color: statusTile.modelData.active ? Colours.palette.primary : Colours.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.medium
                             fill: statusTile.modelData.active ? 1 : 0
                         }
@@ -226,7 +227,7 @@ Item {
                         StyledText {
                             width: 36
                             text: statusTile.modelData.textBadge ?? ""
-                            color: Colours.palette.m3secondary
+                            color: Colours.palette.secondary
                             font: Tokens.font.mono.small
                             fontSizeMode: Text.HorizontalFit
                             minimumPixelSize: 8
@@ -260,7 +261,7 @@ Item {
             Layout.maximumWidth: 190
             text: root.hoveredTitle
             font: Tokens.font.label.small
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             elide: Text.ElideRight
         }
     }

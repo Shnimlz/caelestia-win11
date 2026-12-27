@@ -69,7 +69,7 @@ PageBase {
                     Layout.fillWidth: true
                     visible: text
                     text: (root.app?.comment || root.app?.genericName) ?? ""
-                    color: Fluent.palette.m3outline
+                    color: Fluent.palette.outline
                     font: Fluent.font(14)
                     wrapMode: Text.WordWrap
                 }
@@ -165,7 +165,7 @@ PageBase {
 
                 Layout.fillWidth: true
                 Layout.maximumWidth: implicitWidth + 1 // Whyyyyyyyyy
-                color: Fluent.palette.m3onSurfaceVariant
+                color: Fluent.palette.onSurfaceVariant
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             }

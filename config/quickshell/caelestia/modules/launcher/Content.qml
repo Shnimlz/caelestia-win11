@@ -4,7 +4,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
-import Caelestia.Services
+import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services

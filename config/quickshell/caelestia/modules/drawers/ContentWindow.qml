@@ -6,8 +6,9 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
-import Caelestia.Blobs
 import Caelestia.Config
+import Caelestia.Scheme
+import Caelestia.State
 import qs.components
 import qs.components.containers
 import qs.services
@@ -18,6 +19,7 @@ StyledWindow {
 
     readonly property alias bar: bar
     readonly property alias interactionWrapper: interactions
+    readonly property alias panelBlobs: blobs
 
     readonly property ScreenState screenState: ShellState.forScreen(screen)
 
@@ -41,8 +43,9 @@ StyledWindow {
     readonly property real borderRounding: contentItem.Config.border.rounding * (1 - fsTransitionProg)
     readonly property real shadowOpacity: 0.7 * (1 - fsTransitionProg)
     readonly property real borderLayoutThickness: hasFullscreen ? 0 : contentItem.Config.border.thickness
+    readonly property bool panelsAboveToplevels: !hasFullscreen || WlrLayershell.layer === WlrLayer.Overlay
 
-    property color surfaceColour: Colours.tPalette.m3surface
+    property color surfaceColour: Colours.tPalette.surface
 
     readonly property int dragMaskPadding: {
         if (focusGrab.active || panels.popouts.isDetached)
@@ -87,9 +90,13 @@ StyledWindow {
     name: "drawers"
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: (fsTransitionProg > 0 && contentItem.Config.general.showOverFullscreen) || (hasSpecialWorkspace && hasFullscreenOnNormalWs) ? WlrLayer.Overlay : WlrLayer.Top
-    WlrLayershell.keyboardFocus: screenState.launcher || screenState.session ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    // Los plugins con texto dentro de un panel piden el teclado con este gancho
+    readonly property bool pluginKeyboardFocus: Hooks.any("drawers.wantsKeyboard", [root.screenState])
+    // Un plugin que tapa la pantalla (la visita guiada) necesita recibir todos los clics
+    readonly property bool overlayInput: Hooks.value("drawers.overlayInput", false) === true
+    WlrLayershell.keyboardFocus: screenState.launcher || screenState.session || pluginKeyboardFocus ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-    mask: hasFullscreen ? emptyRegion : regions
+    mask: overlayInput ? fullRegion : hasFullscreen ? emptyRegion : regions
 
     anchors.top: true
     anchors.bottom: true
@@ -102,6 +109,13 @@ StyledWindow {
 
     Behavior on surfaceColour {
         CAnim {}
+    }
+
+    Region {
+        id: fullRegion
+
+        width: root.width
+        height: root.height
     }
 
     Region {
@@ -201,8 +215,9 @@ StyledWindow {
 
     StyledRect {
         anchors.fill: parent
-        opacity: (root.screenState.session && Config.session.enabled) || panels.popouts.detachedMode !== "" ? 0.5 : 0
-        color: Colours.palette.m3scrim
+        // A plugin session menu (`session.replaced`) brings its own backdrop
+        opacity: (root.screenState.session && Config.session.enabled && Hooks.value("session.replaced", false) !== true) || panels.popouts.detachedMode !== "" ? 0.5 : 0
+        color: "black"
 
         Behavior on opacity {
             Anim {
@@ -218,102 +233,21 @@ StyledWindow {
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 15
-            shadowColor: Qt.alpha(Colours.palette.m3shadow, Math.max(0, root.shadowOpacity))
+            shadowColor: Qt.alpha("black", Math.max(0, root.shadowOpacity))
         }
 
-        BlobGroup {
-            id: blobGroup
+        PanelBlobs {
+            id: blobs
 
+            anchors.fill: parent
+            panels: panels
+            bar: bar
             color: root.surfaceColour
             smoothing: root.contentItem.Config.border.smoothing
-        }
-
-        BlobInvertedRect {
-            anchors.fill: parent
-            anchors.margins: -50
-            group: blobGroup
-            radius: root.borderRounding
-            borderLeft: root.borderThickness - anchors.margins - root.sdfBorderOffset
-            borderRight: root.borderThickness - anchors.margins - root.sdfBorderOffset
-            borderTop: root.borderThickness - anchors.margins - root.sdfBorderOffset
-            borderBottom: bar.implicitHeight - anchors.margins - root.sdfBorderOffset
-        }
-
-        PanelBg {
-            id: dashBg
-
-            panel: panels.dashboard
-            deformAmount: 0.1
-        }
-
-        PanelBg {
-            id: launcherBg
-
-            // Inicio flota como en Windows 11 y pinta su propio fondo
-            panel: panels.launcher
-            group: null
-            visible: false
-        }
-
-        PanelBg {
-            id: sessionBg
-
-            panel: panels.sessionWrapper
-            deformAmount: 0.2
-            x: panels.sessionWrapper.x + panels.session.x + root.borderThickness
-            implicitWidth: panels.session.width
-        }
-
-        PanelBg {
-            id: sidebarBg
-
-            panel: panels.sidebar
-            group: panel.visible ? blobGroup : null
-            deformAmount: 0.03
-            implicitHeight: panel.height * (1 / rawDeformMatrix.m22) + 2
-            exclude: panels.sidebar.offsetScale > 0.08 ? [] : [utilsBg]
-            bottomLeftRadius: Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius
-        }
-
-        PanelBg {
-            id: osdBg
-
-            panel: panels.osdWrapper
-            deformAmount: 0.25
-            implicitWidth: panels.osdWrapper.width
-        }
-
-        PanelBg {
-            id: notifsBg
-
-            panel: panels.notifications
-        }
-
-        PanelBg {
-            id: utilsBg
-
-            panel: panels.utilities
-            group: panel.visible ? blobGroup : null
-            deformAmount: panels.sidebar.visible ? 0.1 : 0.15
-            exclude: panels.sidebar.offsetScale > 0.08 ? [] : [sidebarBg]
-            topLeftRadius: Math.max(0, Math.min(1, panels.sidebar.offsetScale / 0.3)) * radius
-        }
-
-        PanelBg {
-            id: popoutBg
-
-            property real extraHeight: panels.popouts.isDetached ? 0 : 0.2
-
-            panel: panels.popoutsWrapper
-            deformAmount: panels.popouts.isDetached ? 0.05 : panels.popouts.hasCurrent ? 0.15 : 0.1
-            x: panels.popoutsWrapper.x + root.borderThickness
-            y: panels.popoutsWrapper.y + root.borderThickness
-            implicitWidth: panels.popoutsWrapper.width
-            implicitHeight: panels.popoutsWrapper.height * (1 + extraHeight)
-
-            Behavior on extraHeight {
-                Anim {}
-            }
+            deformScale: Config.appearance.deformScale
+            borderThickness: root.borderThickness
+            borderRounding: root.borderRounding
+            sdfBorderOffset: root.sdfBorderOffset
         }
     }
 
@@ -335,30 +269,31 @@ StyledWindow {
             screenState: root.screenState
             bar: bar
             borderThickness: root.borderThickness
+            fullscreen: root.hasFullscreen
 
-            utilities.horizontalStretch: (sidebarBg.rawDeformMatrix.m11 - 1) / 2 + 1
-            utilities.deformMatrix: utilsBg.rawDeformMatrix
+            utilities.horizontalStretch: (blobs.sidebar.rawDeformMatrix.m11 - 1) / 2 + 1
+            utilities.deformMatrix: blobs.utilities.rawDeformMatrix
 
             dashboard.transform: Matrix4x4 {
-                matrix: dashBg.deformMatrix
+                matrix: blobs.dashboard.deformMatrix
             }
             session.transform: Matrix4x4 {
-                matrix: sessionBg.deformMatrix
+                matrix: blobs.session.deformMatrix
             }
             sidebar.transform: Matrix4x4 {
-                matrix: sidebarBg.deformMatrix
+                matrix: blobs.sidebar.deformMatrix
             }
             osd.transform: Matrix4x4 {
-                matrix: osdBg.deformMatrix
+                matrix: blobs.osd.deformMatrix
             }
             notifications.transform: Matrix4x4 {
-                matrix: notifsBg.deformMatrix
+                matrix: blobs.notifications.deformMatrix
             }
             utilities.transform: Matrix4x4 {
-                matrix: utilsBg.deformMatrix
+                matrix: blobs.utilities.deformMatrix
             }
             popouts.transform: Matrix4x4 {
-                matrix: popoutBg.deformMatrix
+                matrix: blobs.popouts.deformMatrix
             }
         }
 
@@ -374,6 +309,32 @@ StyledWindow {
             popouts: panels.popouts
 
             fullscreen: root.hasFullscreen
+        }
+    }
+
+    // Plugin overlay host. `Hooks.inject("drawers.overlay", …)` instantiates a component inside
+    // this drawer window, above the panels and the interaction layer, so a plugin can dim,
+    // highlight and block input in the same scene (the welcome/tour overlay). The component must
+    // declare `screen` and `screenState`; visibility and input masking are the plugin's decision.
+    // The overlay must also register `drawers.holdOpen` while it blocks input, otherwise the
+    // drawers close as soon as the pointer leaves them.
+    Repeater {
+        model: Hooks.slot("drawers.overlay")
+
+        delegate: Loader {
+            required property var modelData
+
+            anchors.fill: parent
+            z: 10000
+
+            sourceComponent: modelData.component
+
+            onLoaded: {
+                for (const key in modelData.properties)
+                    item[key] = modelData.properties[key];
+                item.screen = root.screen;
+                item.screenState = root.screenState;
+            }
         }
     }
 
@@ -399,18 +360,5 @@ StyledWindow {
         screen: root.screen
         slot: "panels"
         component: panels
-    }
-
-    component PanelBg: BlobRect {
-        required property Item panel
-        property real deformAmount: 0.15
-
-        group: blobGroup
-        x: panel.x + root.borderThickness
-        y: panel.y + root.borderThickness
-        implicitWidth: panel.width
-        implicitHeight: panel.height
-        radius: Tokens.rounding.extraLarge
-        deformScale: (deformAmount * Config.appearance.deformScale) / 10000
     }
 }

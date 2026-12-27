@@ -1,5 +1,5 @@
 [global]
-last_wallpaper = "29"
+last_wallpaper = "30"
 queue_mode = "sequential"
 rotation_secs = 0
 audio_fade_ms = 500
@@ -70,56 +70,56 @@ angle = 0
 x = 50
 y = 50
 
-[plugin.weweb-renderer]
-remote_debugging_port = "0"
+[plugin.waywallen-image]
 custom_extent = "1080"
-enable_audio = "true"
+fps = "30"
 render_node = ""
 resolution = "-2"
-shared_texture_enabled = "true"
+
+[plugin.waywallen-video]
+enable_audio = "true"
+resolution = "-2"
+loop_file = "inf"
 fps = "30"
+render_node = ""
 volume = "100"
+hwdec = "auto"
+custom_extent = "1080"
 
 [plugin.waywallen-gltf]
 custom_extent = "1080"
 animation = "0"
-fps = "30"
-render_node = ""
-resolution = "-2"
-exposure = "1"
-fxaa = "auto"
 loop = "true"
-
-[plugin.waywallen-video]
-volume = "100"
+exposure = "1"
 resolution = "-2"
-fps = "30"
-loop_file = "inf"
-hwdec = "auto"
-custom_extent = "1080"
-enable_audio = "true"
-render_node = ""
-
-[plugin.waywallen-image]
+fxaa = "auto"
 fps = "30"
 render_node = ""
-resolution = "-2"
-custom_extent = "1080"
 
 [plugin.wescene-renderer]
 fast_refraction = "false"
-render_node = ""
-volume = "100"
+shadow_quality = "medium"
 fps = "30"
-resolution = "-2"
-enable_audio = "false"
-hwdec = "auto"
-msaa = "1"
+render_node = ""
 custom_extent = "1080"
 pcss = "false"
-shadow_quality = "medium"
+hwdec = "auto"
+volume = "100"
+msaa = "1"
+resolution = "-2"
+enable_audio = "false"
+
+[plugin.weweb-renderer]
+custom_extent = "1080"
+enable_audio = "true"
+shared_texture_enabled = "true"
+render_node = ""
+resolution = "-2"
+volume = "100"
+fps = "30"
+remote_debugging_port = "0"
 
 [display.layer-ea022d71a8d3a69c45cc94a6400710ca]
-last_wallpaper = "29"
+last_wallpaper = "30"
 
 [canvas]

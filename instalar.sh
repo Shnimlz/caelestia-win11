@@ -24,15 +24,17 @@ done
 if ((paquetes && !simular)); then
     ayudante=$(command -v paru || command -v yay || true)
     [[ -n $ayudante ]] || { echo "Hace falta paru o yay."; exit 1; }
+    "$ayudante" -S --needed aur/ftxui # el ftxui-git de CachyOS trae las bibliotecas vacías y el cli no enlaza
     "$ayudante" -S --needed hyprland caelestia-shell-plugins-git caelestia-cli-git quickshell-git ttf-selawik \
         jq rsync grim slurp wl-clipboard cliphist pacman-contrib expac xdg-utils polkit-gnome
 fi
 
 [[ -d $paquete ]] || { echo "Falta el shell de Caelestia ($paquete). Prueba con --paquetes."; exit 1; }
 
-# Los archivos de aquí usan piezas que el shell quitó después de 2.5.0.r326
-if [[ ! -e $paquete/services/Colours.qml ]]; then
-    echo "Tu versión del shell es más nueva que la de estos dots y la barra no arrancaría. No se ha tocado nada."
+# Desde la r378 los colores son un módulo en C++ y el cli tiene otra sintaxis
+if [[ -e $paquete/services/Colours.qml ]]; then
+    echo "Tu versión del shell es anterior a la r378 y la barra no arrancaría. Actualiza antes"
+    echo "caelestia-shell-plugins-git y caelestia-cli-git. No se ha tocado nada."
     exit 1
 fi
 
@@ -101,4 +103,4 @@ if ((solo_shell)); then
 fi
 ((simular)) && { echo "Simulación: no se ha tocado nada."; exit 0; }
 [[ -d $copia ]] && echo "Lo que había está en ${copia/#$HOME/\~}"
-echo "Hecho. Reinicia el shell:  caelestia shell -r -d"
+echo "Hecho. Reinicia el shell:  caelestia shell restart -d"

@@ -1,0 +1,10 @@
+[
+    {
+        "from": "ghostty",
+        "to": "~/.local/state/caelestia/theme/ghostty"
+    },
+    {
+        "from": "yazi.toml",
+        "to": "~/.local/state/caelestia/theme/yazi.toml"
+    }
+]

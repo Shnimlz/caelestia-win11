@@ -179,7 +179,7 @@ Scope {
 
     function registerRules(): void {
         root.lua('aero_hide = hl.window_rule({ name = "aero-hide", enabled = false, match = { class = ".*" }, opacity = "0.0 override 0.0 override 0.0 override", opaque = false, no_blur = true, no_shadow = true, border_size = 0 })');
-        root.lua('hl.layer_rule({ name = "aero-blur", match = { namespace = "caelestia-aero-switcher" }, blur = true, ignore_alpha = 0.2, no_anim = true })');
+        root.lua('hl.layer_rule({ name = "aero-blur", match = { namespace = "caelestia-aero-(switcher|emoji)" }, blur = true, ignore_alpha = 0.2, no_anim = true })');
         root.lua('hl.layer_rule({ name = "aero-layers", match = { namespace = "caelestia-aero-(ghosts|peek|saver|welcome)" }, no_anim = true })');
     }
 
@@ -241,6 +241,12 @@ Scope {
         core: root
     }
 
+    Emojis {
+        id: emojis
+
+        core: root
+    }
+
     // Umbral en segundos: la pantalla se bloquea a los 180 en la configuración de Caelestia
     IdleMonitor {
         enabled: root.settings.saverMinutes > 0 && !RuntimeState.inhibitIdle && !RuntimeState.gameMode && !Players.list.some(p => p.isPlaying)
@@ -284,6 +290,12 @@ Scope {
         description: "Elegir la ventana seleccionada al soltar la tecla"
         onPressed: switcher.commit()
         onReleased: switcher.commit()
+    }
+
+    CustomShortcut {
+        name: "aeroEmoji"
+        description: "Panel de emojis"
+        onPressed: emojis.toggle()
     }
 
     CustomShortcut {
@@ -340,6 +352,10 @@ Scope {
 
         function welcome(): void {
             welcome.start();
+        }
+
+        function emojis(): void {
+            emojis.toggle();
         }
 
         function minimized(): string {

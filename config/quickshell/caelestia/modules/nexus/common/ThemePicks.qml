@@ -8,7 +8,7 @@ import qs.modules.launcher.services
 Singleton {
     readonly property var names: ["dynamic", "catppuccin", "tokyonight", "rosepine", "gruvbox", "nord", "dracula", "everforest"]
     readonly property var list: names.map(n => {
-        const all = Schemes.list.filter(s => s.name === n);
-        return all.find(s => /mocha|main|night|medium|default/.test(s.flavour)) ?? all[0];
+        const all = [...Schemes.list].filter(s => s.name === n);
+        return all.find(s => /^(mocha|main|night|medium|default|tonalspot)$/.test(s.flavour)) ?? all[0];
     }).filter(s => s).slice(0, 6)
 }

@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -227,7 +228,7 @@ Item {
                 implicitHeight: 38
                 radius: Tokens.rounding.small
 
-                color: isFocused ? Qt.alpha(Colours.tPalette.m3surfaceContainerHighest, 0.85) : "transparent"
+                color: isFocused ? Qt.alpha(Colours.tPalette.surfaceContainerHighest, 0.85) : "transparent"
 
                 Behavior on color {
                     CAnim {}
@@ -377,7 +378,7 @@ Item {
                         anchors.centerIn: parent
                         visible: !appIcon.visible
                         text: appBtn.modelData.fallbackIcon || "apps"
-                        color: appBtn.isFocused ? Colours.palette.m3primary : Colours.palette.m3onSurface
+                        color: appBtn.isFocused ? Colours.palette.primary : Colours.palette.onSurface
                         fontStyle: Tokens.font.icon.medium
                     }
                 }
@@ -393,7 +394,7 @@ Item {
                         implicitWidth: appBtn.isFocused ? 16 : (appBtn.isRunning ? 6 : 0)
                         implicitHeight: 3
                         radius: 2
-                        color: appBtn.isFocused ? Colours.palette.m3primary : Colours.palette.m3outline
+                        color: appBtn.isFocused ? Colours.palette.primary : Colours.palette.outline
                         visible: appBtn.isRunning
 
                         Behavior on implicitWidth {
@@ -412,7 +413,7 @@ Item {
                         implicitWidth: 3
                         implicitHeight: 3
                         radius: 1.5
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                     }
                 }
             }

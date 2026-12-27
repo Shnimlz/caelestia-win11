@@ -5,6 +5,8 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import Caelestia.Scheme
+import Caelestia.Models
 import qs.components.filedialog
 import qs.services
 import qs.utils
@@ -69,7 +71,7 @@ PageBase {
         }
 
         ConnectedRect {
-            visible: Wallpapers.list.length > 0
+            visible: Wallpapers.model.entries.length > 0
             Layout.fillWidth: true
             implicitHeight: recent.implicitHeight + 62
             opacity: enabled ? 1 : 0.5
@@ -92,7 +94,7 @@ PageBase {
                 spacing: 10
 
                 Repeater {
-                    model: [...Wallpapers.list].slice(0, 5)
+                    model: [...Wallpapers.model.entries].slice(0, 5)
 
                     WallItem {
                         required property var modelData
@@ -110,7 +112,7 @@ PageBase {
         Card {
             icon: "photo_library"
             label: "Elegir una foto"
-            subtext: `Tu carpeta: ${Paths.shortenHome(Paths.wallsdir)}`
+            subtext: `Tu carpeta: ${Paths.shortenHome(LibConfig.wallpapersDir)}`
             disabled: !Config.background.wallpaperEnabled
 
             TextButton {
@@ -130,9 +132,15 @@ PageBase {
         ToggleRow {
             icon: "palette"
             text: "Colores a juego con el fondo"
-            subtext: "Elige el modo claro u oscuro y la variante según la imagen"
-            checked: GlobalConfig.services.smartScheme
-            onToggled: GlobalConfig.services.smartScheme = checked
+            subtext: "Elige el estilo de color según la imagen"
+            checked: LibConfig.smartFlavour
+            onToggled: LibConfig.smartFlavour = checked
+        }
+        ToggleRow {
+            icon: "contrast"
+            text: "Modo claro u oscuro según el fondo"
+            checked: LibConfig.smartMode
+            onToggled: LibConfig.smartMode = checked
         }
 
         SectionHeader {
@@ -157,9 +165,8 @@ PageBase {
     FileDialog {
         id: browse
 
-        title: "Elige una imagen"
-        filterLabel: "Imágenes"
-        filters: Images.validImageExtensions
+        title: "Elige una imagen o un vídeo"
+        filters: FileSystemModel.Images | FileSystemModel.Videos
         onAccepted: path => Wallpapers.setWallpaper(path)
     }
 }

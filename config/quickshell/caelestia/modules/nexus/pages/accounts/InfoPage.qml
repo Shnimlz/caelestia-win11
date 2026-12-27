@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
+import Caelestia.Models
 import qs.components.filedialog
 import qs.utils
 import qs.modules.nexus.common
@@ -65,8 +66,7 @@ PageBase {
         id: browse
 
         title: "Elige una foto"
-        filterLabel: "Imágenes"
-        filters: Images.validImageExtensions
+        filters: FileSystemModel.Images
         onAccepted: path => {
             // Guarda la anterior por si te arrepientes
             copy.command = ["sh", "-c", '[ -e "$2" ] && cp "$2" "$2.anterior"; cp "$1" "$2"', "_", path, `${Paths.home}/.face`];

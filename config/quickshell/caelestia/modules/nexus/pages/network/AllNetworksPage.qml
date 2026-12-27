@@ -165,7 +165,7 @@ PageBase {
         spacing: Tokens.spacing.extraSmall
 
         icon: ["check_indeterminate_small", "check", "close"][filterState]
-        inactiveColour: [Fluent.palette.m3secondaryContainer, Fluent.palette.m3secondary, Fluent.palette.m3tertiary][filterState]
-        inactiveOnColour: [Fluent.palette.m3onSecondaryContainer, Fluent.palette.m3onSecondary, Fluent.palette.m3onTertiary][filterState]
+        inactiveColour: [Fluent.palette.secondaryContainer, Fluent.palette.secondary, Fluent.palette.tertiary][filterState]
+        inactiveOnColour: [Fluent.palette.onSecondaryContainer, Fluent.palette.onSecondary, Fluent.palette.onTertiary][filterState]
     }
 }

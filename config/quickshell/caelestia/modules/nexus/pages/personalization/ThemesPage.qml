@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Caelestia.Scheme
 import qs.modules.launcher.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -11,7 +12,6 @@ PageBase {
     id: root
 
     title: "Temas"
-    Component.onCompleted: Schemes.reload() // puede haber cambiado fuera de aquí
 
     PageColumn {
         page: root
@@ -19,7 +19,7 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             Layout.bottomMargin: 12
-            text: `Tema actual: ${Schemes.currentScheme.replace(" default", "").replace("dynamic", "del fondo de pantalla")}`
+            text: `Tema actual: ${Colours.scheme === "dynamic" ? "del fondo de pantalla" : ["default", "main"].includes(Colours.flavour) ? Colours.scheme : `${Colours.scheme} ${Colours.flavour}`}`
             color: Fluent.text2
         }
 
@@ -31,7 +31,8 @@ PageBase {
             uniformCellWidths: true
 
             Repeater {
-                model: Schemes.list
+                // El del fondo sale una vez; sus variantes se eligen en Colores
+                model: [...ThemePicks.list.filter(s => s.name === "dynamic"), ...[...Schemes.list].filter(s => !s.name.startsWith("dynamic"))]
 
                 ColumnLayout {
                     id: cell

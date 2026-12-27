@@ -1,6 +1,5 @@
 import QtQuick
-import Quickshell
-import qs.modules.launcher.services
+import Caelestia.Scheme
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -9,20 +8,30 @@ Item {
     id: root
 
     required property var modelData
-    readonly property bool selected: Schemes.currentScheme === `${modelData.name} ${modelData.flavour}`
+    readonly property bool selected: Colours.scheme === modelData.name && (modelData.name === "dynamic" || Colours.flavour === modelData.flavour)
     readonly property string label: {
-        const n = modelData.name === "dynamic" ? "Del fondo" : modelData.name[0].toUpperCase() + modelData.name.slice(1);
+        if (modelData.name === "dynamic")
+            return "Del fondo";
+        const n = modelData.name[0].toUpperCase() + modelData.name.slice(1);
         return ["default", "main"].includes(modelData.flavour) ? n : `${n} ${modelData.flavour}`;
     }
 
     implicitWidth: 120
     implicitHeight: 72
 
+    SchemeOpener {
+        id: opener
+
+        name: root.modelData.name
+        flavour: root.modelData.flavour
+        mode: [...root.modelData.modes].includes(Colours.mode) ? Colours.mode : root.modelData.modes[0]
+    }
+
     DesktopThumb {
         anchors.fill: parent
         wallpaper: ""
-        window: `#${root.modelData.colours.surfaceContainer ?? root.modelData.colours.surface}`
-        accent: `#${root.modelData.colours.primary}`
+        window: opener.palette.surfaceContainer
+        accent: opener.palette.primary
     }
 
     Rectangle {
@@ -39,10 +48,7 @@ Item {
 
         anchors.fill: parent
         hoverEnabled: true
-        onClicked: {
-            Quickshell.execDetached(["caelestia", "scheme", "set", "-n", root.modelData.name, "-f", root.modelData.flavour]);
-            Schemes.currentScheme = `${root.modelData.name} ${root.modelData.flavour}`;
-        }
+        onClicked: Colours.setScheme(root.modelData.name, root.modelData.flavour)
     }
 
     Rectangle {

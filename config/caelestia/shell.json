@@ -66,30 +66,26 @@
                 "extraLarge": {
                     "italic": false,
                     "size": 36,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 },
                 "family": "Material Symbols Rounded",
                 "large": {
                     "italic": false,
                     "size": 24,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 },
                 "medium": {
                     "italic": false,
                     "size": 18,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 },
                 "small": {
                     "italic": false,
                     "size": 15,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 }
             },
@@ -125,22 +121,19 @@
                 "large": {
                     "italic": false,
                     "size": 16,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 },
                 "medium": {
                     "italic": false,
                     "size": 14,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 },
                 "small": {
                     "italic": false,
                     "size": 12,
-                    "vaxes": {
-                    },
+                    "vaxes": {},
                     "weight": 400
                 }
             },
@@ -228,8 +221,7 @@
             "showIcon": true
         },
         "dragThreshold": 20,
-        "excludedScreens": [
-        ],
+        "excludedScreens": [],
         "persistent": true,
         "popouts": {
             "activeWindow": true,
@@ -245,10 +237,8 @@
         "tray": {
             "background": false,
             "compact": false,
-            "hiddenIcons": [
-            ],
-            "iconSubs": [
-            ],
+            "hiddenIcons": [],
+            "iconSubs": [],
             "recolour": true
         },
         "workspaces": {
@@ -437,9 +427,9 @@
             },
             {
                 "command": [
-                    "caelestia",
+                    "ipc",
                     "wallpaper",
-                    "-r"
+                    "random"
                 ],
                 "dangerous": false,
                 "description": "Switch to a random wallpaper",
@@ -522,8 +512,7 @@
             },
             {
                 "command": [
-                    "caelestia",
-                    "shell",
+                    "ipc",
                     "nexus",
                     "open"
                 ],
@@ -555,8 +544,7 @@
             "Project Zomboid",
             "codex-desktop"
         ],
-        "hiddenApps": [
-        ],
+        "hiddenApps": [],
         "maxShown": 7,
         "maxWallpapers": 9,
         "showOnHover": false,
@@ -565,7 +553,6 @@
             "actions": false,
             "apps": false,
             "schemes": false,
-            "variants": false,
             "wallpapers": false
         },
         "vimKeybinds": false
@@ -604,8 +591,7 @@
         "lyricsDir": "~/Music/lyrics/",
         "mediaGif": "root:/assets/bongocat.gif",
         "noNotifsPic": "root:/assets/dino.png",
-        "sessionGif": "root:/assets/kurukuru.gif",
-        "wallpaperDir": "~/Pictures/Wallpapers"
+        "sessionGif": "root:/assets/kurukuru.gif"
     },
     "services": {
         "audioIncrement": 0.1,
@@ -621,7 +607,6 @@
                 "to": "YT Music"
             }
         ],
-        "smartScheme": true,
         "visualiserBars": 60,
         "weatherLocation": "",
         "weatherUnits": "Celsius"
@@ -716,10 +701,8 @@
             "enabled": false,
             "provider": [
                 {
-                    "connectCmd": [
-                    ],
-                    "disconnectCmd": [
-                    ],
+                    "connectCmd": [],
+                    "disconnectCmd": [],
                     "displayName": "Wireguard (Your VPN)",
                     "id": "vpn-mtcaf4zz-9e2ji",
                     "interface": "your-connection-name",

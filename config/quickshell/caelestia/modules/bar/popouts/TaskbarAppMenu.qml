@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -95,7 +96,7 @@ Item {
                 Layout.fillWidth: true
                 text: root.itemData?.name ?? "Aplicación"
                 font: Tokens.font.label.large
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 elide: Text.ElideRight
             }
         }
@@ -104,7 +105,7 @@ Item {
             Layout.fillWidth: true
             Layout.bottomMargin: 2
             height: 1
-            color: Qt.alpha(Colours.palette.m3outlineVariant, 0.45)
+            color: Qt.alpha(Colours.palette.outlineVariant, 0.45)
         }
 
         MenuOption {
@@ -147,7 +148,7 @@ Item {
             Layout.topMargin: 2
             Layout.bottomMargin: 2
             height: 1
-            color: Qt.alpha(Colours.palette.m3outlineVariant, 0.35)
+            color: Qt.alpha(Colours.palette.outlineVariant, 0.35)
         }
 
         MenuOption {
@@ -177,10 +178,10 @@ Item {
             if (!optMouse.containsMouse)
                 return "transparent";
             if (opt.danger)
-                return Qt.alpha(Colours.palette.m3error, 0.16);
+                return Qt.alpha(Colours.palette.error, 0.16);
             if (opt.accent)
-                return Qt.alpha(Colours.palette.m3primary, 0.16);
-            return Qt.alpha(Colours.palette.m3onSurface, 0.09);
+                return Qt.alpha(Colours.palette.primary, 0.16);
+            return Qt.alpha(Colours.palette.onSurface, 0.09);
         }
 
         Behavior on color {
@@ -198,10 +199,10 @@ Item {
                 fill: opt.iconFill
                 color: {
                     if (opt.danger)
-                        return Colours.palette.m3error;
+                        return Colours.palette.error;
                     if (opt.accent || optMouse.containsMouse)
-                        return Colours.palette.m3primary;
-                    return Colours.palette.m3onSurfaceVariant;
+                        return Colours.palette.primary;
+                    return Colours.palette.onSurfaceVariant;
                 }
                 fontStyle: Tokens.font.icon.small
                 Layout.alignment: Qt.AlignVCenter
@@ -213,10 +214,10 @@ Item {
                 font: Tokens.font.body.small
                 color: {
                     if (opt.danger)
-                        return Colours.palette.m3error;
+                        return Colours.palette.error;
                     if (opt.accent)
-                        return Colours.palette.m3primary;
-                    return Colours.palette.m3onSurface;
+                        return Colours.palette.primary;
+                    return Colours.palette.onSurface;
                 }
                 elide: Text.ElideRight
                 Layout.alignment: Qt.AlignVCenter

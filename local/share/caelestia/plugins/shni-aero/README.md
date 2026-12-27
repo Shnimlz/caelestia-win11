@@ -11,7 +11,7 @@ Plugin local para Caelestia (fork con plugins). Ajustes: Configuración → Plug
 
 Los atajos están en `~/.config/caelestia/hypr-user.lua`.
 
-Por terminal: `qs -c caelestia ipc call aero <flip|tab|minimize|restore|desktop|welcome>` y
+Por terminal: `qs -c caelestia ipc call aero <flip|tab|minimize|restore|desktop|emojis|welcome>` y
 `qs -c caelestia ipc call aero saver <pipes|mystify|stars|bubbles|random>`.
 
 La barra y el menú Inicio están fuera del plugin, en `~/.config/quickshell/caelestia/modules/`. Con el

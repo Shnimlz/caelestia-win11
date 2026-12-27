@@ -11,6 +11,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.services
@@ -138,11 +139,11 @@ StyledWindow {
         gradient: Gradient {
             GradientStop {
                 position: 0
-                color: Qt.alpha(Colours.palette.m3scrim, root.mode === "flip" ? 0.25 : 0.12)
+                color: Qt.alpha("black", root.mode === "flip" ? 0.25 : 0.12)
             }
             GradientStop {
                 position: 1
-                color: Qt.alpha(Colours.palette.m3scrim, root.mode === "flip" ? 0.6 : 0.12)
+                color: Qt.alpha("black", root.mode === "flip" ? 0.6 : 0.12)
             }
         }
 
@@ -201,7 +202,7 @@ StyledWindow {
         required property var toplevel
         property bool live: true
 
-        color: Colours.palette.m3surfaceContainerLow
+        color: Colours.palette.surfaceContainerLow
 
         IconImage {
             anchors.centerIn: parent
@@ -345,7 +346,7 @@ StyledWindow {
                 anchors.bottomMargin: 72 + 30 * (1 - root.t)
                 opacity: root.t
                 radius: Tokens.rounding.full
-                color: Qt.alpha(Colours.palette.m3surfaceContainer, 0.8)
+                color: Qt.alpha(Colours.palette.surfaceContainer, 0.8)
                 border.width: 1
                 border.color: Qt.alpha("white", 0.12)
                 implicitWidth: label.implicitWidth + Tokens.padding.extraLarge * 2
@@ -380,7 +381,7 @@ StyledWindow {
                     StyledText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.core.isMinimized(root.currentWin) ? "minimizada" : `escritorio ${root.currentWin?.workspace?.name ?? ""}`
-                        color: Colours.palette.m3onSurfaceVariant
+                        color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }
                 }
@@ -447,7 +448,7 @@ StyledWindow {
                 width: grid.layout.width + 56
                 height: grid.layout.height + 56
                 radius: Tokens.rounding.extraLarge
-                color: Qt.alpha(Colours.palette.m3surface, 0.78)
+                color: Qt.alpha(Colours.palette.surface, 0.78)
                 border.width: 1
                 border.color: Qt.alpha("white", 0.1)
                 scale: 0.9 + 0.1 * root.t
@@ -466,9 +467,9 @@ StyledWindow {
                         width: cell.width + 18
                         height: cell.height + 16
                         radius: Tokens.rounding.large
-                        color: Qt.alpha(Colours.palette.m3primary, 0.13)
+                        color: Qt.alpha(Colours.palette.primary, 0.13)
                         border.width: 2.5
-                        border.color: Colours.palette.m3primary
+                        border.color: Colours.palette.primary
 
                         Behavior on x {
                             enabled: root.t > 0.5

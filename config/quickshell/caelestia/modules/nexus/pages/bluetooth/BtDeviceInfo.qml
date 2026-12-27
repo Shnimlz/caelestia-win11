@@ -136,7 +136,7 @@ PageBase {
 
                     StyledText {
                         text: root.device?.batteryAvailable ? Strings.percentOne(root.device.battery) : Es.trCtx("Unavailable", "bluetooth device state")
-                        color: Fluent.palette.m3outline
+                        color: Fluent.palette.outline
                         font: Fluent.font(14)
                     }
                 }
@@ -176,7 +176,7 @@ PageBase {
 
                 StyledText {
                     text: root.device?.address ?? ""
-                    color: Fluent.palette.m3outline
+                    color: Fluent.palette.outline
                     font: Fluent.font(14)
                 }
             }

@@ -81,7 +81,7 @@ def scene_preview(pid):
     return None
 
 def update(source):
-    subprocess.run(["caelestia", "wallpaper", "-f", str(source)], check=True, timeout=30)
+    subprocess.run(["caelestia", "wallpaper", "set", str(source)], check=True, timeout=30)
     scheme = subprocess.check_output(["caelestia", "scheme", "get", "-n"], text=True, timeout=10)
     if scheme.strip() != "dynamic":
         subprocess.run(["caelestia", "scheme", "set", "-n", "dynamic"], check=True, timeout=30)

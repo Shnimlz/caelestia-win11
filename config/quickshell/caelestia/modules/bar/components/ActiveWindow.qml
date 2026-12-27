@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -13,7 +14,7 @@ StyledRect {
 
     required property var bar
     required property Brightness.Monitor monitor
-    property color colour: Colours.palette.m3primary
+    property color colour: Colours.palette.primary
 
     readonly property string windowTitle: {
         const title = Hypr.activeToplevel?.title;
@@ -33,7 +34,7 @@ StyledRect {
     implicitHeight: 34
     implicitWidth: Math.min(maxWidth, row.implicitWidth + 16)
     radius: Tokens.rounding.small
-    color: mouse.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.08) : "transparent"
+    color: mouse.containsMouse ? Qt.alpha(Colours.palette.onSurface, 0.08) : "transparent"
 
     Behavior on color {
         CAnim {}
@@ -88,7 +89,7 @@ StyledRect {
             Layout.alignment: Qt.AlignVCenter
             text: root.windowTitle
             font: Tokens.font.label.medium
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             elide: Text.ElideRight
             maximumLineCount: 1
         }

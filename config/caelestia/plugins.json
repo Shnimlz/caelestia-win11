@@ -1,38 +1,39 @@
 {
-  "autoUpdate": true,
-  "enabled": [
-    "deeadly137/audioplus",
-    "deeadly137/autogamemode",
-    "deeadly137/tailscale",
-    "deeadly137/welcome",
-    "shni/aero"
-  ],
-  "path": [],
-  "settings": {
-    "deeadly137/audioplus": {},
-    "deeadly137/autogamemode": {
-      "autoEnable": true,
-      "gameClasses": "^steam_app_.*$, ^gamescope$, ^Project ?Zomboid.*$, ^zombie.*$, ^Minecraft.*$, ^com.mojang.minecraft.*$, ^[Ff]ortnite.*$",
-      "opaqueWindows": true
-    },
-    "deeadly137/nebulawidgets": {
-      "blur": true,
-      "corner": true,
-      "hideWithWindows": true,
-      "opacity": 0.7,
-      "scale": 1,
-      "surface": "glass"
-    },
-    "deeadly137/tailscale": {
-      "hideWhenStopped": false,
-      "notify": true,
-      "pollSeconds": 15,
-      "showOffline": true
-    },
-    "deeadly137/welcome": {
-      "pluginUpdateNotices": true,
-      "updateNotices": true,
-      "welcome": true
+    "autoUpdate": true,
+    "enabled": [
+        "deeadly137/audioplus",
+        "deeadly137/autogamemode",
+        "deeadly137/tailscale",
+        "deeadly137/welcome",
+        "shni/aero"
+    ],
+    "path": [],
+    "settings": {
+        "deeadly137/audioplus": {},
+        "deeadly137/autogamemode": {
+            "autoEnable": true,
+            "gameClasses": "^steam_app_.*$, ^gamescope$, ^Project ?Zomboid.*$, ^zombie.*$, ^Minecraft.*$, ^com.mojang.minecraft.*$, ^[Ff]ortnite.*$",
+            "opaqueWindows": true
+        },
+        "deeadly137/nebulawidgets": {
+            "blur": true,
+            "corner": true,
+            "hideWithWindows": true,
+            "opacity": 0.7,
+            "scale": 1,
+            "surface": "glass"
+        },
+        "deeadly137/tailscale": {
+            "hideWhenStopped": false,
+            "notify": true,
+            "pollSeconds": 15,
+            "showOffline": true
+        },
+        "deeadly137/welcome": {
+            "pluginUpdateNotices": true,
+            "updateNotices": true,
+            "welcome": true,
+            "dotsNotices": false
+        }
     }
-  }
 }

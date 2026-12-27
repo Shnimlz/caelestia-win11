@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -15,7 +16,7 @@ StyledRect {
     implicitWidth: 38
     implicitHeight: 38
     radius: Tokens.rounding.small
-    color: Qt.alpha(Colours.palette.m3onSurface, isOpen ? 0.12 : mouseArea.containsMouse ? 0.08 : 0)
+    color: Qt.alpha(Colours.palette.onSurface, isOpen ? 0.12 : mouseArea.containsMouse ? 0.08 : 0)
 
     Behavior on color {
         CAnim {}
