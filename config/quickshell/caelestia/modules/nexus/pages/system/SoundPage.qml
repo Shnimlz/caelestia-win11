@@ -8,8 +8,6 @@ import Caelestia.Config
 import qs.services
 import qs.utils
 import qs.modules.nexus.common
-import qs.modules.nexus.controls
-import qs.modules.nexus.fluent
 
 PageBase {
     id: root
@@ -118,25 +116,6 @@ PageBase {
             subtext: L10n.t("Abre %1").arg(GlobalConfig.general.apps.audio[0] ?? "")
             trailingIcon: "open_in_new"
             onClicked: Quickshell.execDetached([...GlobalConfig.general.apps.audio])
-        }
-    }
-
-    component VolumeCard: SliderRow {
-        id: card
-
-        property bool muted
-
-        signal muteClicked
-
-        valueLabel: Math.round(value * 100)
-        subtext: muted ? L10n.t("Silenciado") : ""
-
-        IconButton {
-            parent: card.trailing
-            type: IconButton.Text
-            icon: card.muted ? "volume_off" : "volume_up"
-            iconSize: 18
-            onClicked: card.muteClicked()
         }
     }
 }

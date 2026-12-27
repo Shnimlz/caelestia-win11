@@ -11,6 +11,7 @@ import qs.components.controls
 import qs.services
 import qs.modules.launcher.services
 import qs.modules.nexus
+import qs.modules.win11 as Win
 import "items"
 
 // Menú Inicio de Windows 11. Escribir pasa a la búsqueda; con el prefijo de acciones (`>`) salen las
@@ -33,8 +34,7 @@ Item {
 
     function session(command: var): void {
         root.hide();
-        if (!SessionManager.exec(command))
-            Quickshell.execDetached(command);
+        Win.Sesion.run(command);
     }
 
     function closeMenus(): void {

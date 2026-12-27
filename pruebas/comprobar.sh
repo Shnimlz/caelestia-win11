@@ -13,6 +13,12 @@ for f in sys.stdin.read().split("\n"):
 sintaxis_lua() { local l r=0; l=$(command -v luac || command -v luac5.4); while IFS= read -r f; do "$l" -p "$f" || r=1; done < <(git ls-files -co --exclude-standard '*.lua'); return $r; }
 sintaxis_json() { local r=0; while IFS= read -r f; do jq empty "$f" || { echo "$f"; r=1; }; done < <(git ls-files -co --exclude-standard '*.json'); return $r; }
 sin_terminal() { ! grep -rnE 'apps\.terminal, *"-e"' config/quickshell/caelestia/modules/{nexus,win11,taskmgr}; }
+sesion_qml() {
+    local f
+    while IFS= read -r f; do
+        grep -qx 'import Caelestia.Services' "$f" || { echo "Falta importar SessionManager en $f"; return 1; }
+    done < <(grep -rl --include='*.qml' 'SessionManager\.exec(' config/quickshell/caelestia)
+}
 paso "sintaxis de bash" sintaxis_sh
 command -v shellcheck >/dev/null && paso "shellcheck" cuidado_sh
 paso "sintaxis de Python" sintaxis_py
@@ -20,6 +26,7 @@ paso "sintaxis de Lua" sintaxis_lua
 paso "JSON" sintaxis_json
 paso "paquetes de idioma" python3 -I pruebas/idiomas.py
 paso "nada abre una terminal" sin_terminal
+paso "acciones de sesión sin apagar el equipo" sesion_qml
 paso "sin claves ni datos privados" ./revisar.sh
 paso "instalar, reinstalar, volver y desinstalar" pruebas/instalador.sh
 exit $mal

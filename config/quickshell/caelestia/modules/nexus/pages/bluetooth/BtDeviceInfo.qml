@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Bluetooth
+import Quickshell.Services.Pipewire
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
@@ -20,6 +21,11 @@ PageBase {
     readonly property BluetoothDevice device: nState.selectedBtDevice
     readonly property bool connected: device?.state === BluetoothDeviceState.Connected
     readonly property bool loading: device?.state === BluetoothDeviceState.Connecting || device?.state === BluetoothDeviceState.Disconnecting
+    readonly property PwNode output: connected && device?.address
+        ? Audio.sinks.find(s => s.ready && s.audio && s.properties["api.bluez5.address"]?.toUpperCase() === device.address.toUpperCase()) ?? null
+        : null
+    readonly property bool isDefault: !!output && output === Audio.sink
+    readonly property string codec: output?.properties["api.bluez5.codec"] ?? ""
 
     readonly property string statusText: {
         if (!device)
@@ -76,6 +82,19 @@ PageBase {
                     root.nState.closeSubPage();
                 }
             }
+        }
+
+        VolumeCard {
+            visible: !!root.output
+            Layout.bottomMargin: 12
+            label: root.isDefault ? L10n.t("Volumen del sistema") : L10n.t("Volumen")
+            detail: root.codec ? L10n.t("Códec de audio · %1").arg(root.codec.toUpperCase().replace(/_/g, " ")) : ""
+            icon: Icons.getVolumeIcon(value, muted)
+            value: root.isDefault ? Audio.volume : Audio.getStreamVolume(root.output)
+            valueLabel: Strings.percentOne(value)
+            muted: root.isDefault ? Audio.muted : Audio.getStreamMuted(root.output)
+            onMoved: v => root.isDefault ? Audio.setVolume(v) : Audio.setStreamVolume(root.output, v)
+            onMuteClicked: Audio.setStreamMuted(root.output, !muted)
         }
 
         // Connection group
