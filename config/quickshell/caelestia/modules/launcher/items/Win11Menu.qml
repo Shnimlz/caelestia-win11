@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
+import qs.services
 import qs.modules.launcher
 
 // Menú desplegable de Windows 11. `entries`: { icon, text, run } o { separator: true }

@@ -10,7 +10,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("OSD")
+    title: Tr.tr("OSD")
     isSubPage: true
 
     ColumnLayout {
@@ -22,28 +22,28 @@ PageBase {
         // General
         SectionHeader {
             first: true
-            text: Es.tr("General")
+            text: Tr.tr("General")
         }
 
         ToggleRow {
             first: true
-            text: Es.trCtx("Enabled", "toggle label")
-            subtext: Es.tr("Show the on-screen display panel")
+            text: Tr.trCtx("Enabled", "toggle label")
+            subtext: Tr.tr("Show the on-screen display panel")
             checked: Config.osd.enabled
             onToggled: GlobalConfig.osd.enabled = checked
         }
 
         ToggleRow {
-            text: Es.tr("Show on hover")
-            subtext: Es.tr("Reveal when the cursor reaches the screen edge")
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
             checked: Config.osd.showOnHover
             onToggled: GlobalConfig.osd.showOnHover = checked
         }
 
         StepperRow {
             last: true
-            label: Es.tr("Hide delay")
-            subtext: Es.tr("Time before the OSD closes (ms)")
+            label: Tr.tr("Hide delay")
+            subtext: Tr.tr("Time before the OSD closes (ms)")
             value: Config.osd.hideDelay
             from: 500
             to: 5000
@@ -53,21 +53,21 @@ PageBase {
 
         // Sliders
         SectionHeader {
-            text: Es.tr("Sliders")
+            text: Tr.tr("Sliders")
         }
 
         ToggleRow {
             first: true
-            text: Es.tr("Brightness")
-            subtext: Es.tr("Show the screen brightness slider")
+            text: Tr.tr("Brightness")
+            subtext: Tr.tr("Show the screen brightness slider")
             checked: Config.osd.enableBrightness
             onToggled: GlobalConfig.osd.enableBrightness = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Microphone")
-            subtext: Es.tr("Show the microphone input slider")
+            text: Tr.tr("Microphone")
+            subtext: Tr.tr("Show the microphone input slider")
             checked: Config.osd.enableMicrophone
             onToggled: GlobalConfig.osd.enableMicrophone = checked
         }

@@ -98,7 +98,7 @@ PageBase {
         });
     }
 
-    title: root.device?.connection || root.ifaceName || Es.tr("Ethernet")
+    title: root.device?.connection || root.ifaceName || Tr.tr("Ethernet")
     isSubPage: true
 
     Component.onCompleted: {
@@ -117,12 +117,12 @@ PageBase {
         Card {
             Layout.bottomMargin: 12
             icon: "lan"
-            label: root.connectionName || "Ethernet"
-            subtext: root.device?.connected ? "Conectado" : "No conectado"
+            label: root.connectionName || L10n.t("Ethernet")
+            subtext: root.device?.connected ? L10n.t("Conectado") : L10n.t("No conectado")
 
             TextButton {
                 type: root.device?.connected ? TextButton.Tonal : TextButton.Filled
-                text: root.device?.connected ? "Desconectar" : "Conectar"
+                text: root.device?.connected ? L10n.t("Desconectar") : L10n.t("Conectar")
                 onClicked: {
                     if (root.device?.connected)
                         Nmcli.disconnectEthernet(root.connectionName);
@@ -135,51 +135,51 @@ PageBase {
         // ---- Connection info ------------------------------------------------
         SectionHeader {
             first: true
-            text: Es.tr("Connection")
+            text: Tr.tr("Connection")
         }
 
         InfoRow {
             first: true
             icon: "link"
-            label: Es.tr("Status")
-            value: root.device?.connected ? Es.trCtx("Connected", "ethernet link state") : Es.trCtx("Not connected", "ethernet link state")
+            label: Tr.tr("Status")
+            value: root.device?.connected ? Tr.trCtx("Connected", "ethernet link state") : Tr.trCtx("Not connected", "ethernet link state")
         }
 
         InfoRow {
             icon: "settings_ethernet"
-            label: Es.trCtx("Interface", "network interface")
+            label: Tr.trCtx("Interface", "network interface")
             value: root.ifaceName || "—"
         }
 
         InfoRow {
             icon: "speed"
-            label: Es.tr("Speed")
+            label: Tr.tr("Speed")
             visible: Nmcli.ethernetSpeed.length > 0
             value: Nmcli.ethernetSpeed
         }
 
         InfoRow {
             icon: "lan"
-            label: Es.tr("IP address")
+            label: Tr.tr("IP address")
             value: root.details?.ipAddress || "—"
         }
 
         InfoRow {
             icon: "router"
-            label: Es.tr("Gateway")
+            label: Tr.tr("Gateway")
             value: root.details?.gateway || "—"
         }
 
         InfoRow {
             last: true
             icon: "memory"
-            label: Es.tr("MAC address")
+            label: Tr.tr("MAC address")
             value: root.details?.macAddress || "—"
         }
 
         // ---- IPv4 ------------------------------------------------------------
         SectionHeader {
-            text: Es.tr("IPv4")
+            text: Tr.tr("IPv4")
         }
 
         SelectRow {
@@ -188,8 +188,8 @@ PageBase {
             Layout.fillWidth: true
             first: true
             last: root.ipMethod === "auto"
-            label: Es.tr("IP assignment")
-            fallbackText: Es.tr("Automatic (DHCP)")
+            label: Tr.tr("IP assignment")
+            fallbackText: Tr.tr("Automatic (DHCP)")
             fallbackIcon: "lan"
 
             menuItems: [autoItem, autoDnsItem, manualItem]
@@ -200,21 +200,21 @@ PageBase {
                 id: autoItem
 
                 icon: "lan"
-                text: Es.tr("Automatic (DHCP)")
+                text: Tr.tr("Automatic (DHCP)")
             }
 
             MenuItem {
                 id: autoDnsItem
 
                 icon: "dns"
-                text: Es.tr("Automatic, DNS only")
+                text: Tr.tr("Automatic, DNS only")
             }
 
             MenuItem {
                 id: manualItem
 
                 icon: "edit"
-                text: Es.trCtx("Manual", "ip configuration method")
+                text: Tr.trCtx("Manual", "ip configuration method")
             }
         }
 
@@ -229,10 +229,10 @@ PageBase {
 
                 Layout.fillWidth: true
                 visible: root.ipMethod === "manual"
-                placeholderText: Es.tr("Address (CIDR)")
+                placeholderText: Tr.tr("Address (CIDR)")
                 leadingIcon: "router"
-                supportingText: Es.tr("IP and prefix, e.g. 192.168.1.50/24")
-                errorText: Es.tr("Enter a valid address in CIDR notation")
+                supportingText: Tr.tr("IP and prefix, e.g. 192.168.1.50/24")
+                errorText: Tr.tr("Enter a valid address in CIDR notation")
                 inputMethodHints: Qt.ImhNoPredictiveText
                 validate: /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\/(?:3[0-2]|[12]?\d)$/
             }
@@ -242,9 +242,9 @@ PageBase {
 
                 Layout.fillWidth: true
                 visible: root.ipMethod === "manual"
-                placeholderText: Es.tr("Gateway")
+                placeholderText: Tr.tr("Gateway")
                 leadingIcon: "exit_to_app"
-                errorText: Es.tr("Enter a valid gateway address")
+                errorText: Tr.tr("Enter a valid gateway address")
                 inputMethodHints: Qt.ImhNoPredictiveText
                 validate: /^$|^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/
             }
@@ -253,10 +253,10 @@ PageBase {
                 id: dnsField
 
                 Layout.fillWidth: true
-                placeholderText: Es.tr("DNS servers")
+                placeholderText: Tr.tr("DNS servers")
                 leadingIcon: "dns"
-                supportingText: Es.tr("Comma-separated")
-                errorText: Es.tr("Enter valid DNS server addresses")
+                supportingText: Tr.tr("Comma-separated")
+                errorText: Tr.tr("Enter valid DNS server addresses")
                 inputMethodHints: Qt.ImhNoPredictiveText
                 validate: /^$|^\s*(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\s*,\s*(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d))*\s*$/
             }
@@ -311,7 +311,7 @@ PageBase {
                     id: applyTextComp
 
                     StyledText {
-                        text: Es.tr("Apply")
+                        text: Tr.tr("Apply")
                         color: applyBtn.onColour
                         animate: true
                     }

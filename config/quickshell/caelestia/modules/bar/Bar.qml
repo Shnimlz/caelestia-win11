@@ -7,10 +7,10 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
-import Caelestia.State
 import Caelestia.Scheme
 import qs.components
 import qs.services
+import qs.modules.win11
 
 Item {
     id: root
@@ -33,26 +33,13 @@ Item {
     }
 
     function isInUtilitiesZone(x: real): bool {
-        return itemContainsX(utilitiesBtn, x);
+        return false;
     }
 
     function checkPopout(x: real): void {
         if (!popouts.hasCurrent)
             return;
 
-        // If a status icon popout is already open, allow sliding across the visible status icons
-        const statusPopoutNames = ["network", "bluetooth", "battery", "audio", "kblayout", "lockstatus"];
-        if (itemContainsX(statusIconsWidget, x) && statusPopoutNames.includes(popouts.currentName)) {
-            const items = statusIconsWidget.items;
-            const localX = mapToItem(items, x, 0).x;
-            const icon = statusIconsWidget.iconAtLocalX(localX);
-            if (icon && icon.name) {
-                popouts.currentName = icon.name;
-                popouts.currentCenter = Qt.binding(() => icon.mapToItem(root, icon.implicitWidth / 2, 0).x);
-                popouts.hasCurrent = true;
-            }
-            return;
-        }
     }
 
     function handleWheel(x: real, angleDelta: point): void {
@@ -122,6 +109,14 @@ Item {
         }
     }
 
+    MouseArea {
+        anchors.fill: parent
+        anchors.rightMargin: 12
+        z: -1
+        acceptedButtons: Qt.RightButton
+        onClicked: event => TaskbarMenu.show(root.screen, mapToItem(null, event.x, 0).x)
+    }
+
     // LEFT SECTION: Workspaces + Active Window
     RowLayout {
         id: leftRow
@@ -182,7 +177,7 @@ Item {
         }
     }
 
-    // RIGHT SECTION: System Tray + Status Icons + Utilities/KeepAwake Button + Two-Line Clock + Power
+    // Derecha, como en Windows 11: bandeja, red y volumen (configuración rápida), reloj y campana
     RowLayout {
         id: rightRow
 
@@ -198,7 +193,7 @@ Item {
             Layout.alignment: Qt.AlignVCenter
             bar: root
             popouts: root.popouts
-            activeStatusCount: statusIconsWidget.activeCount
+            activeStatusCount: 0
         }
 
         StatusIcons {
@@ -210,69 +205,6 @@ Item {
             popouts: root.popouts
         }
 
-        // Quick Utilities & Keep Awake (IdleInhibitor) Button
-        StyledRect {
-            id: utilitiesBtn
-
-            objectName: "taskbarUtilitiesButton"
-            Layout.alignment: Qt.AlignVCenter
-            implicitWidth: 34
-            implicitHeight: 34
-            radius: Tokens.rounding.small
-            color: {
-                if (root.screenState.utilities || RuntimeState.inhibitIdle)
-                    return Qt.alpha(Colours.tPalette.surfaceContainerHighest, 0.85);
-                if (utilMouse.containsMouse)
-                    return Qt.alpha(Colours.palette.onSurface, 0.08);
-                return Colours.tPalette.surfaceContainer;
-            }
-
-            Behavior on color {
-                CAnim {}
-            }
-
-            MouseArea {
-                id: utilMouse
-
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onClicked: event => {
-                    root.popouts.hasCurrent = false;
-                    if (event.button === Qt.RightButton)
-                        RuntimeState.inhibitIdle = !RuntimeState.inhibitIdle;
-                    else
-                        root.screenState.utilities = !root.screenState.utilities;
-                }
-            }
-
-            MaterialIcon {
-                anchors.centerIn: parent
-                text: "coffee"
-                fill: RuntimeState.inhibitIdle ? 1 : 0
-                color: RuntimeState.inhibitIdle || root.screenState.utilities ? Colours.palette.primary : Colours.palette.onSurface
-                fontStyle: Tokens.font.icon.medium
-            }
-
-            StyledRect {
-                anchors.bottom: parent.bottom
-                anchors.bottomMargin: 2
-                anchors.horizontalCenter: parent.horizontalCenter
-                implicitWidth: RuntimeState.inhibitIdle ? 14 : (root.screenState.utilities ? 8 : 0)
-                implicitHeight: 3
-                radius: 1.5
-                color: Colours.palette.primary
-                visible: RuntimeState.inhibitIdle || root.screenState.utilities
-
-                Behavior on implicitWidth {
-                    Anim {
-                        type: Anim.FastSpatial
-                    }
-                }
-            }
-        }
-
         Clock {
             id: clockWidget
 
@@ -280,10 +212,8 @@ Item {
             Layout.alignment: Qt.AlignVCenter
         }
 
-        Power {
-            id: powerWidget
-
-            objectName: "taskbarPowerButton"
+        Bell {
+            objectName: "taskbarBell"
             Layout.alignment: Qt.AlignVCenter
             screenState: root.screenState
         }

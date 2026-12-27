@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Scheme
+import qs.services
 import qs.modules.launcher.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -11,7 +12,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Temas"
+    title: L10n.t("Temas")
 
     PageColumn {
         page: root
@@ -19,7 +20,7 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             Layout.bottomMargin: 12
-            text: `Tema actual: ${Colours.scheme === "dynamic" ? "del fondo de pantalla" : ["default", "main"].includes(Colours.flavour) ? Colours.scheme : `${Colours.scheme} ${Colours.flavour}`}`
+            text: L10n.t("Tema actual: %1").arg(Colours.scheme === "dynamic" ? L10n.t("del fondo de pantalla") : ["default", "main"].includes(Colours.flavour) ? Colours.scheme : `${Colours.scheme} ${Colours.flavour}`)
             color: Fluent.text2
         }
 

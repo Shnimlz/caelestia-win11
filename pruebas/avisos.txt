@@ -1,0 +1,4 @@
+caelestia-i18nplugin
+HYPRLAND_INSTANCE_SIGNATURE is unset
+Cannot open: file://.*/\.face
+qt\.svg: Cannot open file '/usr/share/icons

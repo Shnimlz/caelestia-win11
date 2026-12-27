@@ -1,13 +1,14 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.fluent
 
 PageBase {
     id: root
 
-    title: "Cámara"
+    title: L10n.t("Cámara")
 
     Datos {
         id: data
@@ -20,7 +21,7 @@ PageBase {
 
         SectionHeader {
             first: true
-            text: "Cámaras conectadas"
+            text: L10n.t("Cámaras conectadas")
         }
 
         Repeater {
@@ -30,18 +31,18 @@ PageBase {
                 required property var modelData
 
                 icon: "photo_camera"
-                label: modelData.name || "Cámara"
+                label: modelData.name || L10n.t("Cámara")
                 value: modelData.dev
             }
         }
         Card {
             visible: data.value !== null && data.value.camaras.length === 0
             icon: "no_photography"
-            label: "No hay ninguna cámara conectada"
+            label: L10n.t("No hay ninguna cámara conectada")
         }
 
         SectionHeader {
-            text: "Las están usando ahora"
+            text: L10n.t("Las están usando ahora")
         }
 
         Repeater {
@@ -57,7 +58,7 @@ PageBase {
         Card {
             visible: data.value !== null && data.value.usan.length === 0
             icon: "check_circle"
-            label: "Ninguna aplicación está usando la cámara"
+            label: L10n.t("Ninguna aplicación está usando la cámara")
         }
     }
 }

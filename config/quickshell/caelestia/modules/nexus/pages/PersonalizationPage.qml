@@ -15,7 +15,7 @@ PageBase {
     // Subpáginas que añaden los plugins (`page-extension` con `properties.subpage`)
     readonly property var extensions: Array.from(Plugins.entryPoints(EntryPointType.PageExtension)).filter(e => (e.properties.page ?? "") === "wallpaper" && (e.properties.subpage ?? "") !== "").sort((a, b) => (a.properties.order ?? 0) - (b.properties.order ?? 0)).slice(0, 4)
 
-    title: "Personalización"
+    title: L10n.t("Personalización")
 
     PageColumn {
         page: root
@@ -37,7 +37,7 @@ PageBase {
 
                 anchors.left: preview.right
                 anchors.leftMargin: 24
-                text: "Selecciona un tema para aplicarlo"
+                text: L10n.t("Selecciona un tema para aplicarlo")
                 font: Fluent.font(14, Font.DemiBold)
             }
 
@@ -62,68 +62,68 @@ PageBase {
 
         NavRow {
             icon: "wallpaper"
-            text: "Fondo"
-            subtext: "Imagen de fondo del escritorio"
+            text: L10n.t("Fondo")
+            subtext: L10n.t("Imagen de fondo del escritorio")
             onClicked: root.nState.openSubPage("fondo")
         }
         NavRow {
             icon: "palette"
-            text: "Colores"
-            subtext: "Color de énfasis, modo oscuro, efectos de transparencia"
+            text: L10n.t("Colores")
+            subtext: L10n.t("Color de énfasis, modo oscuro, efectos de transparencia")
             onClicked: root.nState.openSubPage("colores")
         }
         NavRow {
             icon: "format_paint"
-            text: "Temas"
-            subtext: "Todos los esquemas de color de Caelestia"
+            text: L10n.t("Temas")
+            subtext: L10n.t("Todos los esquemas de color de Caelestia")
             onClicked: root.nState.openSubPage("temas")
         }
         NavRow {
             icon: "lock"
-            text: "Pantalla de bloqueo"
-            subtext: "Bloqueo y protector de pantalla"
+            text: L10n.t("Pantalla de bloqueo")
+            subtext: L10n.t("Bloqueo y protector de pantalla")
             onClicked: root.nState.openSubPage("bloqueo")
         }
         NavRow {
             icon: "window"
-            text: "Inicio"
-            subtext: "Resultados, búsqueda y acciones del menú"
+            text: L10n.t("Inicio")
+            subtext: L10n.t("Resultados, búsqueda y acciones del menú")
             onClicked: root.nState.openSubPage("panel.inicio")
         }
         NavRow {
             icon: "bottom_panel_open"
-            text: "Barra de tareas"
-            subtext: "Comportamiento, elementos y bandeja del sistema"
+            text: L10n.t("Barra de tareas")
+            subtext: L10n.t("Comportamiento, elementos y bandeja del sistema")
             onClicked: root.nState.openSubPage("panel.barra")
         }
         NavRow {
             icon: "dashboard"
-            text: "Panel superior"
-            subtext: "Reloj, música, clima y rendimiento"
+            text: L10n.t("Panel superior")
+            subtext: L10n.t("Reloj, música, clima y rendimiento")
             onClicked: root.nState.openSubPage("panel.dashboard")
         }
         NavRow {
             icon: "dock_to_left"
-            text: "Barra lateral"
-            subtext: "Centro de notificaciones"
+            text: L10n.t("Barra lateral")
+            subtext: L10n.t("Centro de notificaciones")
             onClicked: root.nState.openSubPage("panel.lateral")
         }
         NavRow {
             icon: "toggle_on"
-            text: "Configuración rápida"
-            subtext: "Tarjetas y botones rápidos"
+            text: L10n.t("Configuración rápida")
+            subtext: L10n.t("Tarjetas y botones rápidos")
             onClicked: root.nState.openSubPage("panel.utilidades")
         }
         NavRow {
             icon: "volume_up"
-            text: "Indicadores en pantalla"
-            subtext: "Lo que aparece al cambiar el volumen o el brillo"
+            text: L10n.t("Indicadores en pantalla")
+            subtext: L10n.t("Lo que aparece al cambiar el volumen o el brillo")
             onClicked: root.nState.openSubPage("panel.osd")
         }
         NavRow {
             icon: "text_fields"
-            text: "Fuentes"
-            subtext: "Tipografía del shell y fuentes instaladas"
+            text: L10n.t("Fuentes")
+            subtext: L10n.t("Tipografía del shell y fuentes instaladas")
             onClicked: root.nState.openSubPage("fuentes")
         }
 
@@ -135,8 +135,8 @@ PageBase {
                 required property int index
 
                 icon: modelData.properties.subpageIcon ?? "extension"
-                text: modelData.properties.subpageTitle ?? "Extensión"
-                subtext: "Añadido por un plugin"
+                text: modelData.properties.subpageTitle ?? L10n.t("Extensión")
+                subtext: L10n.t("Añadido por un plugin")
                 onClicked: root.nState.openSubPage(`ext.${index}`)
             }
         }

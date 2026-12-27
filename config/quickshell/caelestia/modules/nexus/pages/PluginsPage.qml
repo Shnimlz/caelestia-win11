@@ -7,6 +7,7 @@ import Caelestia
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.Plugins
+import Caelestia.I18n
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -45,7 +46,7 @@ PageBase {
         const chips = [
             {
                 id: "all",
-                label: Es.tr("All"),
+                label: Tr.tr("All"),
                 icon: "grid_view",
                 count: found.length
             }
@@ -54,7 +55,7 @@ PageBase {
             if (all.some(entry => root.categoriesOf(entry).includes(category.id)))
                 chips.push(Object.assign({
                     count: found.filter(entry => root.categoriesOf(entry).includes(category.id)).length
-                }, category, { label: Es.tr(category.label) }));
+                }, category, { label: Tr.tr(category.label) }));
         }
         return chips;
     }
@@ -62,22 +63,22 @@ PageBase {
     readonly property var installedFilterChips: [
         {
             id: "all",
-            label: Es.tr("All"),
+            label: Tr.tr("All"),
             count: root.installedPlugins.length
         },
         {
             id: "enabled",
-            label: Es.trCtx("Enabled", "plugins"),
+            label: Tr.trCtx("Enabled", "plugins"),
             count: root.installedPlugins.filter(entry => entry.enabled).length
         },
         {
             id: "disabled",
-            label: Es.trCtx("Disabled", "plugins"),
+            label: Tr.trCtx("Disabled", "plugins"),
             count: root.installedPlugins.filter(entry => !entry.enabled).length
         },
         {
             id: "updates",
-            label: Es.tr("Updates"),
+            label: Tr.tr("Updates"),
             count: root.updates.length
         }
     ]
@@ -90,7 +91,7 @@ PageBase {
     }
 
     function install(entry): void {
-        root.installDialog.ask(Es.tr("Are you sure you want to install %1?").arg(entry.name), () => Plugins.installPlugin(entry.repo, entry.path ?? "", entry.id));
+        root.installDialog.ask(Tr.tr("Are you sure you want to install %1?").arg(entry.name), () => Plugins.installPlugin(entry.repo, entry.path ?? "", entry.id));
     }
 
     // Tapping a tag searches for it
@@ -168,7 +169,7 @@ PageBase {
             dir: plugin.dir,
             id: plugin.id,
             name: name,
-            author: plugin.author || Es.tr("Unknown"),
+            author: plugin.author || Tr.tr("Unknown"),
             description: plugin.description ?? "",
             icon: plugin.icon || "extension",
             version: plugin.version ?? "",
@@ -185,7 +186,7 @@ PageBase {
         };
     }
 
-    title: Es.tr("Plugins")
+    title: Tr.tr("Plugins")
     maxWidth: Tokens.sizes.nexus.maxContentWidth * 2
     horizontalPadding: Tokens.padding.extraLarge
 
@@ -205,11 +206,11 @@ PageBase {
                 if (PluginList.batchAutomatic)
                     return;
                 if (failures.length > 0)
-                    Toaster.toast(PluginList.batchUpdates ? Es.tr("Some plugins failed to update") : Es.tr("Some plugins failed to install"), failures.join("\n"), "error");
+                    Toaster.toast(PluginList.batchUpdates ? Tr.tr("Some plugins failed to update") : Tr.tr("Some plugins failed to install"), failures.join("\n"), "error");
                 else if (PluginList.batchUpdates)
-                    Toaster.toast(Es.tr("Plugins updated"), Es.trN("%n plugin(s) updated","%n plugin(s) updated", installed), "update");
+                    Toaster.toast(Tr.tr("Plugins updated"), Tr.trN("%n plugin(s) updated","%n plugin(s) updated", installed), "update");
                 else
-                    Toaster.toast(Es.tr("Plugins installed"), Es.trN("%n plugin(s) installed - enable them in the list above","%n plugin(s) installed - enable them in the list above", installed), "extension");
+                    Toaster.toast(Tr.tr("Plugins installed"), Tr.trN("%n plugin(s) installed - enable them in the list above","%n plugin(s) installed - enable them in the list above", installed), "extension");
             }
 
             target: PluginList
@@ -222,20 +223,20 @@ PageBase {
                     return;
 
                 if (!success) {
-                    Toaster.toast(update ? Es.tr("Plugin update failed") : Es.tr("Plugin installation failed"), message, "error");
+                    Toaster.toast(update ? Tr.tr("Plugin update failed") : Tr.tr("Plugin installation failed"), message, "error");
                     return;
                 }
 
                 if (update) {
-                    Toaster.toast(Es.tr("Plugin updated"), pluginId, "update");
+                    Toaster.toast(Tr.tr("Plugin updated"), pluginId, "update");
                     return;
                 }
 
                 const plugin = Array.from(Plugins.plugins).find(p => p.id === pluginId);
 
                 // Installed plugins start disabled, since enabling one runs its QML
-                const toastMessage = plugin && !plugin.enabled ? Es.tr("%1 - enable it to use it").arg(pluginId) : pluginId;
-                Toaster.toast(Es.tr("Plugin installed"), toastMessage, "extension");
+                const toastMessage = plugin && !plugin.enabled ? Tr.tr("%1 - enable it to use it").arg(pluginId) : pluginId;
+                Toaster.toast(Tr.tr("Plugin installed"), toastMessage, "extension");
 
                 if (plugin)
                     root.openPlugin(plugin);
@@ -249,7 +250,7 @@ PageBase {
         //     Layout.topMargin: Tokens.spacing.large
         //     Layout.alignment: Qt.AlignHCenter
         //     visible: root.allPlugins.length === 0
-        //     text: Es.tr("No plugins found in %1").arg("~/.config/caelestia/plugins")
+        //     text: Tr.tr("No plugins found in %1").arg("~/.config/caelestia/plugins")
         //     color: Fluent.palette.outline
         //     font: Fluent.font(14)
         // }
@@ -264,7 +265,7 @@ PageBase {
                 id: searchField
 
                 Layout.fillWidth: true
-                placeholderText: Es.tr("Search plugins, authors or tags")
+                placeholderText: Tr.tr("Search plugins, authors or tags")
                 onTextChanged: root.query = text
             }
 
@@ -274,22 +275,22 @@ PageBase {
                 type: SplitButton.Tonal
                 menuItems: [
                     MenuItem {
-                        text: Es.tr("Index order")
+                        text: Tr.tr("Index order")
                         icon: "sort"
                         value: "default"
                     },
                     MenuItem {
-                        text: Es.tr("Name")
+                        text: Tr.tr("Name")
                         icon: "sort_by_alpha"
                         value: "name"
                     },
                     MenuItem {
-                        text: Es.tr("Author")
+                        text: Tr.tr("Author")
                         icon: "person"
                         value: "author"
                     },
                     MenuItem {
-                        text: Es.tr("Newest")
+                        text: Tr.tr("Newest")
                         icon: "schedule"
                         value: "newest"
                     }
@@ -328,13 +329,13 @@ PageBase {
             SectionHeader {
                 Layout.fillWidth: true
                 first: true
-                text: Es.tr("Installed plugins")
+                text: Tr.tr("Installed plugins")
                 color: Fluent.palette.onSurface
                 font: Fluent.font(20, Font.DemiBold)
             }
 
             StyledText {
-                text: Es.tr("Update automatically")
+                text: Tr.tr("Update automatically")
                 color: Fluent.palette.onSurfaceVariant
                 font: Fluent.font(14)
             }
@@ -347,7 +348,7 @@ PageBase {
             TextButton {
                 visible: root.updates.length > 0
                 isRound: true
-                text: PluginList.batchInstalling ? Es.tr("Updating %1/%2").arg(Math.min(PluginList.installDone + 1, PluginList.installTotal)).arg(PluginList.installTotal) : Es.tr("Update all (%1)").arg(root.updates.length)
+                text: PluginList.batchInstalling ? Tr.tr("Updating %1/%2").arg(Math.min(PluginList.installDone + 1, PluginList.installTotal)).arg(PluginList.installTotal) : Tr.tr("Update all (%1)").arg(root.updates.length)
                 disabled: Plugins.installing || PluginList.batchInstalling
                 onClicked: PluginList.updateAll(root.updates)
             }
@@ -379,7 +380,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.small
             visible: root.installedPlugins.length === 0 || root.shownInstalled.length === 0
-            text: root.installedPlugins.length === 0 ? Es.tr("No plugins installed.") : Es.tr("No installed plugins match.")
+            text: root.installedPlugins.length === 0 ? Tr.tr("No plugins installed.") : Tr.tr("No installed plugins match.")
             color: Fluent.palette.outline
             font: Fluent.font(14)
         }
@@ -390,7 +391,7 @@ PageBase {
 
         // Store
         SectionHeader {
-            text: Es.tr("Browse plugins")
+            text: Tr.tr("Browse plugins")
             color: Fluent.palette.onSurface
             font: Fluent.font(20, Font.DemiBold)
         }
@@ -399,7 +400,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.small
             visible: PluginList.loading
-            text: Es.tr("Loading plugins...")
+            text: Tr.tr("Loading plugins...")
             color: Fluent.palette.outline
             font: Fluent.font(14)
         }
@@ -408,7 +409,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.small
             visible: PluginList.error.length > 0
-            text: PluginList.fromCache ? Es.tr("Offline (%1) - showing the list from %2").arg(PluginList.error).arg(new Date(PluginList.fetchedAt).toLocaleString(Qt.locale(), Locale.ShortFormat)) : Es.tr("Could not load plugin list: %1").arg(PluginList.error)
+            text: PluginList.fromCache ? Tr.tr("Offline (%1) - showing the list from %2").arg(PluginList.error).arg(new Date(PluginList.fetchedAt).toLocaleString(Qt.locale(), Locale.ShortFormat)) : Tr.tr("Could not load plugin list: %1").arg(PluginList.error)
             color: Fluent.palette.error
             font: Fluent.font(14)
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -418,7 +419,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.small
             visible: !PluginList.loading && PluginList.error.length === 0 && root.storePlugins.length === 0
-            text: Es.tr("No plugins available.")
+            text: Tr.tr("No plugins available.")
             color: Fluent.palette.outline
             font: Fluent.font(14)
         }
@@ -427,7 +428,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.small
             visible: Plugins.installError.length > 0
-            text: Es.tr("Installation failed: %1").arg(Plugins.installError)
+            text: Tr.tr("Installation failed: %1").arg(Plugins.installError)
             color: Fluent.palette.error
             font: Fluent.font(14)
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -448,7 +449,7 @@ PageBase {
 
             StyledText {
                 Layout.fillWidth: true
-                text: root.query.length > 0 ? Es.tr("No plugins match “%1”.").arg(root.query) : Es.tr("No plugins to install in this category.")
+                text: root.query.length > 0 ? Tr.tr("No plugins match “%1”.").arg(root.query) : Tr.tr("No plugins to install in this category.")
                 color: Fluent.palette.outline
                 font: Fluent.font(14)
                 wrapMode: Text.WordWrap
@@ -457,7 +458,7 @@ PageBase {
             TextButton {
                 isRound: true
                 type: TextButton.Tonal
-                text: Es.tr("Clear filters")
+                text: Tr.tr("Clear filters")
                 onClicked: root.clearFilters()
             }
         }
@@ -477,7 +478,7 @@ PageBase {
         //         last: index === root.enabledList.length - 1
         //         icon: modelData.icon || "extension"
         //         label: modelData.name
-        //         status: Es.tr("%1 · v%2").arg(modelData.author).arg(modelData.version)
+        //         status: Tr.tr("%1 · v%2").arg(modelData.author).arg(modelData.version)
         //         onClicked: root.openPlugin(modelData)
         //     }
         // }
@@ -485,7 +486,7 @@ PageBase {
         // // Available
         // SectionHeader {
         //     visible: root.availableList.length
-        //     text: Es.tr("Available")
+        //     text: Tr.tr("Available")
         // }
 
         // Repeater {
@@ -499,7 +500,7 @@ PageBase {
         //         last: index === root.availableList.length - 1
         //         icon: "extension_off"
         //         label: modelData.name
-        //         status: Es.tr("%1 · v%2").arg(modelData.author).arg(modelData.version)
+        //         status: Tr.tr("%1 · v%2").arg(modelData.author).arg(modelData.version)
         //         onClicked: root.openPlugin(modelData)
         //     }
         // }
@@ -507,7 +508,7 @@ PageBase {
         // // Issues
         // SectionHeader {
         //     visible: root.issueList.length
-        //     text: Es.tr("Issues")
+        //     text: Tr.tr("Issues")
         // }
 
         // Repeater {
@@ -737,7 +738,7 @@ PageBase {
                                 }
 
                                 StyledText {
-                                    text: Es.tr("Featured")
+                                    text: Tr.tr("Featured")
                                     color: Fluent.palette.onPrimaryContainer
                                     font: Fluent.font(14, Font.DemiBold)
                                 }
@@ -766,7 +767,7 @@ PageBase {
 
                             Layout.topMargin: Tokens.spacing.small
                             isRound: true
-                            text: slide.modelData.installed ? Es.tr("Open") : installingThis ? Es.tr("Installing…") : Es.tr("Install")
+                            text: slide.modelData.installed ? Tr.tr("Open") : installingThis ? Tr.tr("Installing…") : Tr.tr("Install")
                             disabled: !slide.modelData.installed && (Plugins.installing || (slide.modelData.compatibility ?? "").length > 0 || !(slide.modelData.repo ?? ""))
                             onClicked: slide.modelData.installed ? root.openPlugin(slide.modelData) : root.install(slide.modelData)
                         }
@@ -945,7 +946,7 @@ PageBase {
                     }
 
                     StyledText {
-                        text: Es.tr("Invalid")
+                        text: Tr.tr("Invalid")
                         color: Fluent.palette.onErrorContainer
                         font: Fluent.font(12)
                     }
@@ -975,7 +976,7 @@ PageBase {
             StyledText {
                 Layout.topMargin: -parent.spacing / 2
                 Layout.fillWidth: true
-                text: Es.tr("By %1").arg(plugin.modelData.author)
+                text: Tr.tr("By %1").arg(plugin.modelData.author)
                 color: Fluent.palette.outline
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -985,7 +986,7 @@ PageBase {
                 Layout.fillWidth: true
                 Layout.topMargin: Tokens.spacing.extraSmall
                 visible: !(plugin.modelData.valid ?? true)
-                text: plugin.modelData.error || Es.tr("Invalid manifest")
+                text: plugin.modelData.error || Tr.tr("Invalid manifest")
                 color: Fluent.palette.error
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -998,7 +999,7 @@ PageBase {
                 Layout.fillWidth: true
                 Layout.topMargin: Tokens.spacing.extraSmall
                 visible: !plugin.isInstalled && (plugin.modelData.compatibility ?? "").length > 0
-                text: Es.tr("Cannot be installed: %1").arg(plugin.modelData.compatibility ?? "")
+                text: Tr.tr("Cannot be installed: %1").arg(plugin.modelData.compatibility ?? "")
                 color: Fluent.palette.error
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -1064,7 +1065,7 @@ PageBase {
                     readonly property bool updatingThis: Plugins.installingPlugin === plugin.modelData.id
 
                     isRound: true
-                    text: updatingThis ? Es.tr("Updating…") : Es.tr("Update to %1").arg(plugin.modelData.update?.version ?? "")
+                    text: updatingThis ? Tr.tr("Updating…") : Tr.tr("Update to %1").arg(plugin.modelData.update?.version ?? "")
                     disabled: Plugins.installing || PluginList.batchInstalling
                     font: Fluent.font(14)
                     onClicked: Plugins.updatePlugin(plugin.modelData.update.repo, plugin.modelData.update.path ?? "", plugin.modelData.id)
@@ -1087,7 +1088,7 @@ PageBase {
                         isRound: true
                         shapeMorph: true
                         fillWidth: true
-                        text: installingThis ? Es.tr("Cancel") : Es.tr("Install")
+                        text: installingThis ? Tr.tr("Cancel") : Tr.tr("Install")
                         disabled: (Plugins.installing && !installingThis) || !(plugin.modelData.repo ?? "") || (!installingThis && (plugin.modelData.compatibility ?? "").length > 0)
                         font: Fluent.font(14)
                         onClicked: {
@@ -1196,7 +1197,7 @@ PageBase {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: Es.tr("Plugins run with your permissions and are not checked by Caelestia. Install only plugins you trust; nothing runs until you enable it.")
+                    text: Tr.tr("Plugins run with your permissions and are not checked by Caelestia. Install only plugins you trust; nothing runs until you enable it.")
                     color: Fluent.palette.onSurfaceVariant
                     font: Fluent.font(14)
                     wrapMode: Text.WordWrap
@@ -1211,7 +1212,7 @@ PageBase {
                         isRound: true
                         horizontalPadding: Tokens.padding.largeIncreased
                         verticalPadding: Tokens.padding.small
-                        text: Es.tr("Install")
+                        text: Tr.tr("Install")
                         onClicked: {
                             const accept = dialog.onAccept;
                             dialog.close();
@@ -1224,7 +1225,7 @@ PageBase {
                         type: TextButton.Tonal
                         horizontalPadding: Tokens.padding.largeIncreased
                         verticalPadding: Tokens.padding.small
-                        text: Es.tr("Cancel")
+                        text: Tr.tr("Cancel")
                         onClicked: dialog.close()
                     }
                 }

@@ -50,7 +50,7 @@ PageBase {
         ToggleRow {
             icon: "wifi"
             first: true
-            text: Es.tr("Wi-Fi")
+            text: Tr.tr("Wi-Fi")
             font: Fluent.font(14)
             horizontalPadding: Tokens.padding.largeIncreased
             checked: Nmcli.wifiEnabled
@@ -76,7 +76,7 @@ PageBase {
 
             icon: "expand_content"
             // TRANSLATORS: %1 = number of networks found
-            text: Es.tr("Show all networks (%1)").arg(Nmcli.networks.length)
+            text: Tr.tr("Show all networks (%1)").arg(Nmcli.networks.length)
             trailingIcon: "chevron_right"
             onClicked: root.nState.openSubPage("red.todas") // All networks sub-page
 
@@ -90,7 +90,7 @@ PageBase {
         // Saved networks button
         RowButton {
             icon: "bookmark"
-            text: Es.tr("Saved networks")
+            text: Tr.tr("Saved networks")
             trailingIcon: "chevron_right"
             onClicked: root.nState.openSubPage("red.guardadas") // Saved networks sub-page
         }
@@ -98,7 +98,7 @@ PageBase {
         RowButton {
             last: true
             icon: "add"
-            text: Es.tr("Add network")
+            text: Tr.tr("Add network")
             disabled: !Nmcli.wifiEnabled
             onClicked: root.nState.openSubPage("red.agregar") // Add network sub-page
         }

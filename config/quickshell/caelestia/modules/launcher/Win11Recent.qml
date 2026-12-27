@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia
+import qs.services
 
 // Archivos recientes del sistema: el mismo registro que usan los diálogos de abrir y guardar.
 Singleton {

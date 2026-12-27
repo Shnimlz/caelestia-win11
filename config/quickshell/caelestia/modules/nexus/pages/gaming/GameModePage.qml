@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Io
 import Caelestia.Plugins
 import Caelestia.State
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.fluent
 
@@ -11,13 +12,13 @@ PageBase {
     readonly property var auto: Array.from(Plugins.plugins).find(p => p.id === "deeadly137/autogamemode") ?? null
     property string daemon: "…"
 
-    title: "Modo de juego"
+    title: L10n.t("Modo de juego")
 
     Process {
         running: true
         command: ["sh", "-c", "command -v gamemoded >/dev/null && gamemoded -s 2>/dev/null || echo falta"]
         stdout: StdioCollector {
-            onStreamFinished: root.daemon = text.includes("falta") ? "No está instalado (paquete gamemode)" : / active/.test(text) ? "En marcha: hay un juego usándolo" : "Listo; se activa cuando un juego lo pide"
+            onStreamFinished: root.daemon = text.includes("falta") ? L10n.t("No está instalado (paquete gamemode)") : / active/.test(text) ? L10n.t("En marcha: hay un juego usándolo") : L10n.t("Listo; se activa cuando un juego lo pide")
         }
     }
 
@@ -26,22 +27,22 @@ PageBase {
 
         ToggleRow {
             icon: "sports_esports"
-            text: "Modo de juego"
-            subtext: "Quita animaciones, desenfoque, sombras y huecos de Hyprland para dejar la gráfica libre"
+            text: L10n.t("Modo de juego")
+            subtext: L10n.t("Quita animaciones, desenfoque, sombras y huecos de Hyprland para dejar la gráfica libre")
             checked: RuntimeState.gameMode
             onToggled: RuntimeState.gameMode = checked
         }
 
         SectionHeader {
             visible: root.auto !== null
-            text: "Automático"
+            text: L10n.t("Automático")
         }
 
         NavRow {
             visible: root.auto !== null
             icon: "auto_mode"
-            text: "Activarlo solo al abrir un juego"
-            subtext: root.auto?.enabled ? "Lo hace el plugin Auto Game Mode" : "El plugin Auto Game Mode está apagado"
+            text: L10n.t("Activarlo solo al abrir un juego")
+            subtext: root.auto?.enabled ? L10n.t("Lo hace el plugin Auto Game Mode") : L10n.t("El plugin Auto Game Mode está apagado")
             onClicked: {
                 root.nState.selectedPluginDir = root.auto.dir;
                 root.nState.open("apps/plugins/plugins.detalle");
@@ -49,19 +50,19 @@ PageBase {
         }
 
         SectionHeader {
-            text: "Sistema"
+            text: L10n.t("Sistema")
         }
 
         InfoRow {
             icon: "memory"
-            label: "GameMode de Feral"
-            subtext: "Sube la frecuencia del procesador y la gráfica mientras juegas"
+            label: L10n.t("GameMode de Feral")
+            subtext: L10n.t("Sube la frecuencia del procesador y la gráfica mientras juegas")
             value: root.daemon
         }
         NavRow {
             icon: "speed"
-            text: "Modo de energía"
-            subtext: "Rendimiento, equilibrado o ahorro"
+            text: L10n.t("Modo de energía")
+            subtext: L10n.t("Rendimiento, equilibrado o ahorro")
             onClicked: root.nState.open("system/energia")
         }
     }

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -13,11 +14,13 @@ ContentDialog {
 
     property var chosen: null
     property var filter: () => true
+    property var suggested: [] // identificadores que van arriba, como «Aplicaciones sugeridas»
+    property string current // la que se usa ahora
 
     signal picked(app: DesktopEntry)
 
-    title: "Selecciona una aplicación"
-    acceptLabel: "Establecer como predeterminada"
+    title: L10n.t("Selecciona una aplicación")
+    acceptLabel: L10n.t("Establecer como predeterminada")
     acceptAllowed: chosen !== null
     dialogWidth: 480
     contentHeight: 380
@@ -31,7 +34,7 @@ ContentDialog {
             id: search
 
             Layout.fillWidth: true
-            placeholderText: "Buscar aplicaciones"
+            placeholderText: L10n.t("Buscar aplicaciones")
         }
 
         ListView {
@@ -39,7 +42,7 @@ ContentDialog {
             Layout.fillHeight: true
             clip: true
             boundsBehavior: Flickable.StopAtBounds
-            model: [...DesktopEntries.applications.values].filter(a => !a.noDisplay && root.filter(a) && a.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
+            model: [...DesktopEntries.applications.values].filter(a => !a.noDisplay && root.filter(a) && a.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => root.suggested.includes(b.id) - root.suggested.includes(a.id) || a.name.localeCompare(b.name))
 
             delegate: Item {
                 id: item
@@ -71,10 +74,20 @@ ContentDialog {
                 }
                 StyledText {
                     x: 56
-                    width: parent.width - 66
+                    width: parent.width - 66 - note.width
                     anchors.verticalCenter: parent.verticalCenter
                     text: item.modelData.name
                     elide: Text.ElideRight
+                }
+                StyledText {
+                    id: note
+
+                    anchors.right: parent.right
+                    anchors.rightMargin: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: root.current === `${item.modelData.id}.desktop` ? L10n.t("Predeterminada") : root.suggested.includes(item.modelData.id) ? L10n.t("Sugerida") : ""
+                    color: Fluent.text2
+                    font: Fluent.font(12)
                 }
             }
         }

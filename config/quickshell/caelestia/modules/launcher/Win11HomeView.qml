@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import qs.services
 import qs.components
 import qs.modules.launcher.services
 import qs.utils
@@ -70,7 +71,7 @@ Item {
         y: 8
         height: 32
         verticalAlignment: Text.AlignVCenter
-        text: "Anclado"
+        text: L10n.t("Anclado")
         color: Win11.text
         font: Win11.font(14, Font.DemiBold)
     }
@@ -79,7 +80,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 64
         y: 12
-        text: "Todas las aplicaciones"
+        text: L10n.t("Todas las aplicaciones")
         onClicked: root.openAllApps()
     }
 
@@ -174,7 +175,7 @@ Item {
         y: 324
         height: 32
         verticalAlignment: Text.AlignVCenter
-        text: "Recomendado"
+        text: L10n.t("Recomendado")
         color: Win11.text
         font: Win11.font(14, Font.DemiBold)
     }
@@ -184,7 +185,7 @@ Item {
         anchors.rightMargin: 64
         y: 328
         visible: Win11Recent.files.length > 6
-        text: "Más"
+        text: L10n.t("Más")
         onClicked: root.openRecent()
     }
 

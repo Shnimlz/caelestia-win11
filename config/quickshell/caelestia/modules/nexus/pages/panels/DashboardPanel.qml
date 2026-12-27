@@ -11,7 +11,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("Dashboard")
+    title: Tr.tr("Dashboard")
     isSubPage: true
 
     ColumnLayout {
@@ -23,115 +23,115 @@ PageBase {
         // General
         SectionHeader {
             first: true
-            text: Es.tr("General")
+            text: Tr.tr("General")
         }
 
         ToggleRow {
             first: true
-            text: Es.trCtx("Enabled", "toggle label")
+            text: Tr.trCtx("Enabled", "toggle label")
             checked: Config.dashboard.enabled
             onToggled: GlobalConfig.dashboard.enabled = checked
         }
 
         ToggleRow {
-            text: Es.tr("Show on hover")
-            subtext: Es.tr("Reveal when the cursor reaches the screen edge")
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
             checked: Config.dashboard.showOnHover
             onToggled: GlobalConfig.dashboard.showOnHover = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Show clock seconds")
-            subtext: Es.tr("Display seconds for the clock in the main panel")
+            text: Tr.tr("Show clock seconds")
+            subtext: Tr.tr("Display seconds for the clock in the main panel")
             checked: Config.dashboard.showClockSeconds
             onToggled: GlobalConfig.dashboard.showClockSeconds = checked
         }
 
         // Tabs
         SectionHeader {
-            text: Es.tr("Tabs")
+            text: Tr.tr("Tabs")
         }
 
         ToggleRow {
             first: true
-            text: Es.tr("Dashboard")
+            text: Tr.tr("Dashboard")
             checked: Config.dashboard.showDashboard
             onToggled: GlobalConfig.dashboard.showDashboard = checked
         }
 
         ToggleRow {
-            text: Es.tr("Media")
+            text: Tr.tr("Media")
             checked: Config.dashboard.showMedia
             onToggled: GlobalConfig.dashboard.showMedia = checked
         }
 
         ToggleRow {
-            text: Es.tr("Performance")
+            text: Tr.tr("Performance")
             checked: Config.dashboard.showPerformance
             onToggled: GlobalConfig.dashboard.showPerformance = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Weather")
+            text: Tr.tr("Weather")
             checked: Config.dashboard.showWeather
             onToggled: GlobalConfig.dashboard.showWeather = checked
         }
 
         // Performance widgets
         SectionHeader {
-            text: Es.tr("Performance widgets")
+            text: Tr.tr("Performance widgets")
         }
 
         ToggleRow {
             first: true
-            text: Es.tr("Battery")
+            text: Tr.tr("Battery")
             checked: Config.dashboard.performance.showBattery
             onToggled: GlobalConfig.dashboard.performance.showBattery = checked
         }
 
         ToggleRow {
-            text: Es.tr("GPU")
+            text: Tr.tr("GPU")
             checked: Config.dashboard.performance.showGpu
             onToggled: GlobalConfig.dashboard.performance.showGpu = checked
         }
 
         ToggleRow {
-            text: Es.tr("CPU")
+            text: Tr.tr("CPU")
             checked: Config.dashboard.performance.showCpu
             onToggled: GlobalConfig.dashboard.performance.showCpu = checked
         }
 
         ToggleRow {
-            text: Es.tr("Memory")
+            text: Tr.tr("Memory")
             checked: Config.dashboard.performance.showMemory
             onToggled: GlobalConfig.dashboard.performance.showMemory = checked
         }
 
         ToggleRow {
-            text: Es.tr("Storage")
+            text: Tr.tr("Storage")
             checked: Config.dashboard.performance.showStorage
             onToggled: GlobalConfig.dashboard.performance.showStorage = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Network")
+            text: Tr.tr("Network")
             checked: Config.dashboard.performance.showNetwork
             onToggled: GlobalConfig.dashboard.performance.showNetwork = checked
         }
 
         // Behaviour
         SectionHeader {
-            text: Es.tr("Behaviour")
+            text: Tr.tr("Behaviour")
         }
 
         StepperRow {
             first: true
             last: true
-            label: Es.tr("Drag threshold")
-            subtext: Es.tr("Pixels dragged before the dashboard opens")
+            label: Tr.tr("Drag threshold")
+            subtext: Tr.tr("Pixels dragged before the dashboard opens")
             value: Config.dashboard.dragThreshold
             from: 0
             to: 200

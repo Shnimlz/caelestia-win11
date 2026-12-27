@@ -73,11 +73,11 @@ StyledWindow {
                     found.push({ e: e, rank: rank, i: found.length });
                 }
             found.sort((a, b) => a.rank - b.rank || a.i - b.i);
-            add("Resultados", found.map(f => f.e), -2);
+            add(L10n.t("Resultados"), found.map(f => f.e), -2);
             return out;
         }
         if (tab === 0)
-            add("Usados recientemente", recent, -1);
+            add(L10n.t("Usados recientemente"), recent, -1);
         source.forEach((g, i) => add(g.nombre, g.items, i));
         return out;
     }
@@ -315,7 +315,7 @@ StyledWindow {
             y: 8
             width: 34
             height: 34
-            tip: "Cerrar"
+            tip: L10n.t("Cerrar")
             glyph: "✕"
             glyphSize: 13
             onClicked: root.close()
@@ -328,7 +328,7 @@ StyledWindow {
             width: 34
             height: 34
             visible: root.tab === 0
-            tip: "Tono de piel"
+            tip: L10n.t("Tono de piel")
             glyph: `✋${root.tones[root.tone]}`
             glyphSize: 17
             onClicked: root.tonePicker = !root.tonePicker
@@ -412,7 +412,7 @@ StyledWindow {
                     anchors.fill: parent
                     verticalAlignment: Text.AlignVCenter
                     visible: !input.text
-                    text: root.tab === 0 ? "Buscar emojis" : root.tab === 1 ? "Buscar kaomojis" : "Buscar símbolos"
+                    text: root.tab === 0 ? L10n.t("Buscar emojis") : root.tab === 1 ? L10n.t("Buscar kaomojis") : L10n.t("Buscar símbolos")
                     color: Win11.text2
                     font: Win11.font(14)
                 }
@@ -474,7 +474,7 @@ StyledWindow {
             Text {
                 anchors.centerIn: parent
                 visible: root.search && root.rows.length === 0
-                text: "No hay resultados"
+                text: L10n.t("No hay resultados")
                 color: Win11.text2
                 font: Win11.font(14)
             }
@@ -510,7 +510,7 @@ StyledWindow {
                 anchors.centerIn: parent
 
                 Repeater {
-                    model: [{ icono: "🕒", nombre: "Usados recientemente", group: -1 }, ...root.groups.map((g, i) => ({ icono: g.icono, nombre: g.nombre, group: i }))]
+                    model: [{ icono: "🕒", nombre: L10n.t("Usados recientemente"), group: -1 }, ...root.groups.map((g, i) => ({ icono: g.icono, nombre: g.nombre, group: i }))]
 
                     Tile {
                         id: groupTile
@@ -560,7 +560,7 @@ StyledWindow {
                 anchors.centerIn: parent
                 width: Math.min(implicitWidth, panel.width - 64)
                 elide: Text.ElideLeft
-                text: `Copiado: ${root.picked}`
+                text: L10n.t("Copiado: %1").arg(root.picked)
                 color: Win11.text
                 font: Win11.font(13)
             }
@@ -586,7 +586,7 @@ StyledWindow {
                 y: 4
 
                 Repeater {
-                    model: ["Sin tono", "Claro", "Medio claro", "Medio", "Medio oscuro", "Oscuro"]
+                    model: [L10n.t("Sin tono"), L10n.t("Claro"), L10n.t("Medio claro"), L10n.t("Medio"), L10n.t("Medio oscuro"), L10n.t("Oscuro")]
 
                     Tile {
                         required property string modelData

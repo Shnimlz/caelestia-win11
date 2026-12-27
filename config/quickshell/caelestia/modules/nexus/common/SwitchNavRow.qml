@@ -1,4 +1,5 @@
 import QtQuick
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -14,7 +15,7 @@ Card {
     clickable: true
 
     StyledText {
-        text: root.checked ? "Activado" : "Desactivado"
+        text: root.checked ? L10n.t("Activado") : L10n.t("Desactivado")
         color: root.switchDisabled ? Fluent.textDisabled : Fluent.text
     }
 

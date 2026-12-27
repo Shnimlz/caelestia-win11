@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import Caelestia.Models
+import qs.services
 import qs.components.filedialog
 import qs.utils
 import qs.modules.nexus.common
@@ -11,7 +12,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Tu información"
+    title: L10n.t("Tu información")
 
     Process {
         id: copy
@@ -44,19 +45,19 @@ PageBase {
             }
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                text: "Cuenta local"
+                text: L10n.t("Cuenta local")
                 color: Fluent.text2
             }
         }
 
         Card {
             icon: "photo_camera"
-            label: "Ajusta tu foto"
-            subtext: "Se guarda en ~/.face; la usan también el menú Inicio y la pantalla de bloqueo"
+            label: L10n.t("Ajusta tu foto")
+            subtext: L10n.t("Se guarda en ~/.face; la usan también el menú Inicio y la pantalla de bloqueo")
 
             TextButton {
                 type: TextButton.Tonal
-                text: "Examinar archivos"
+                text: L10n.t("Examinar archivos")
                 onClicked: browse.open()
             }
         }
@@ -65,7 +66,7 @@ PageBase {
     FileDialog {
         id: browse
 
-        title: "Elige una foto"
+        title: L10n.t("Elige una foto")
         filters: FileSystemModel.Images
         onAccepted: path => {
             // Guarda la anterior por si te arrepientes

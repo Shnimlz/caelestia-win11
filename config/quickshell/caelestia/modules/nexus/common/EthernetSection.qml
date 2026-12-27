@@ -53,7 +53,7 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                text: Es.tr("Ethernet")
+                text: Tr.tr("Ethernet")
                 font: Fluent.font(14)
             }
 
@@ -63,7 +63,7 @@ ColumnLayout {
 
                 StyledText {
                     Layout.alignment: Qt.AlignRight
-                    text: Nmcli.activeEthernet ? Es.trCtx("Connected", "ethernet link state") : Es.trCtx("Not connected", "ethernet link state")
+                    text: Nmcli.activeEthernet ? Tr.trCtx("Connected", "ethernet link state") : Tr.trCtx("Not connected", "ethernet link state")
                     color: Nmcli.activeEthernet ? Fluent.palette.primary : Fluent.palette.outline
                     font: Fluent.font(12)
                 }
@@ -72,7 +72,7 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignRight
                     visible: Nmcli.activeEthernet && Nmcli.ethernetDataUsage.length > 0
                     // TRANSLATORS: %1 = data transferred, already formatted with a unit
-                    text: Es.tr("Data usage: %1").arg(Nmcli.ethernetDataUsage)
+                    text: Tr.tr("Data usage: %1").arg(Nmcli.ethernetDataUsage)
                     color: Fluent.palette.outline
                     font: Fluent.font(12)
                 }
@@ -144,7 +144,7 @@ ColumnLayout {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: ethRow.modelData.connection || ethRow.modelData.iface || Es.tr("Wired connection")
+                        text: ethRow.modelData.connection || ethRow.modelData.iface || Tr.tr("Wired connection")
                         font: Fluent.font(14)
                         elide: Text.ElideRight
                         animate: true
@@ -152,7 +152,7 @@ ColumnLayout {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: ethRow.isConnected ? ethRow.modelData.iface : Es.trCtx("Not connected • %1", "ethernet link state with interface name").arg(ethRow.modelData.iface)
+                        text: ethRow.isConnected ? ethRow.modelData.iface : Tr.trCtx("Not connected • %1", "ethernet link state with interface name").arg(ethRow.modelData.iface)
                         color: ethRow.isConnected ? Fluent.palette.primary : Fluent.palette.onSurfaceVariant
                         font: Fluent.font(12)
                         elide: Text.ElideRight
@@ -196,13 +196,13 @@ ColumnLayout {
                         EthDetail {
                             id: ethIpAddr
 
-                            label: Es.tr("Local IP Address")
+                            label: Tr.tr("Local IP Address")
                         }
 
                         EthDetail {
                             id: ethDns
 
-                            label: Es.tr("Primary DNS")
+                            label: Tr.tr("Primary DNS")
                         }
                     }
                 }

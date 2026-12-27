@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -27,7 +28,7 @@ Card {
     }
 
     StyledText {
-        text: root.checked ? "Activado" : "Desactivado"
+        text: root.checked ? L10n.t("Activado") : L10n.t("Desactivado")
         color: root.disabled || !root.enabled ? Fluent.textDisabled : Fluent.text
     }
 

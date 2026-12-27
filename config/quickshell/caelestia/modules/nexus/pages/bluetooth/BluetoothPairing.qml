@@ -25,7 +25,7 @@ PageBase {
             adapter.discovering = on;
     }
 
-    title: Es.tr("Pair new device")
+    title: Tr.tr("Pair new device")
     isSubPage: true
 
     Component.onCompleted: setScan(true)
@@ -69,7 +69,7 @@ PageBase {
                 anchors.leftMargin: Tokens.padding.large
                 anchors.verticalCenterOffset: Math.round(fontInfo.pointSize * 0.2)
 
-                text: Es.tr("Available devices")
+                text: Tr.tr("Available devices")
                 color: Fluent.palette.onSurfaceVariant
                 font: Fluent.font(14)
             }
@@ -83,7 +83,7 @@ PageBase {
             extraHeight: scanIndicator.implicitHeight
             last: true
             placeholderIcon: "bluetooth_searching"
-            placeholderText: Es.tr("Searching for devices…")
+            placeholderText: Tr.tr("Searching for devices…")
             list.anchors.top: scanIndicator.bottom
 
             model: ScriptModel {
@@ -142,14 +142,14 @@ PageBase {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: newDevice.modelData?.name || Es.tr("Unknown device")
+                            text: newDevice.modelData?.name || Tr.tr("Unknown device")
                             font: Fluent.font(14)
                             elide: Text.ElideRight
                         }
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: newDevice.modelData?.pairing ? Es.tr("Pairing...") : (newDevice.modelData?.address ?? "")
+                            text: newDevice.modelData?.pairing ? Tr.tr("Pairing...") : (newDevice.modelData?.address ?? "")
                             color: Fluent.palette.outline
                             font: Fluent.font(12)
                             elide: Text.ElideRight

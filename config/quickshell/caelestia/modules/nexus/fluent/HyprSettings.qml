@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.utils
 
 // Ajustes de Hyprland que cambia Configuración. Se aplican al momento con `hyprctl eval` y se guardan en

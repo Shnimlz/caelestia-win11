@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
+import qs.services
 import qs.utils
 import qs.modules.nexus
 import qs.modules.nexus.controls
@@ -53,7 +54,7 @@ Item {
 
             StyledText {
                 width: parent.width
-                text: "Cuenta local"
+                text: L10n.t("Cuenta local")
                 font: Fluent.font(12)
                 elide: Text.ElideRight
             }
@@ -67,7 +68,7 @@ Item {
         anchors.topMargin: 12
         x: 16
         width: parent.width - 32
-        placeholderText: "Buscar una configuración"
+        placeholderText: L10n.t("Buscar una configuración")
 
         property int marked: 0
 
@@ -217,7 +218,7 @@ Item {
             x: 14
             anchors.verticalCenter: parent.verticalCenter
             visible: search.results.length === 0
-            text: "No hay resultados"
+            text: L10n.t("No hay resultados")
             color: Fluent.text2
         }
 

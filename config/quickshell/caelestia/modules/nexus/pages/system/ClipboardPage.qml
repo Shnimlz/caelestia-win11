@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -13,7 +14,7 @@ PageBase {
 
     property var items: []
 
-    title: "Portapapeles"
+    title: L10n.t("Portapapeles")
 
     Process {
         id: list
@@ -37,32 +38,32 @@ PageBase {
 
         Card {
             icon: "history"
-            label: "Historial del portapapeles"
-            subtext: "Guarda lo que copias (texto e imágenes) para volver a usarlo. Lo lleva cliphist."
+            label: L10n.t("Historial del portapapeles")
+            subtext: L10n.t("Guarda lo que copias (texto e imágenes) para volver a usarlo. Lo lleva cliphist.")
         }
 
         Card {
             icon: "delete_sweep"
-            label: "Borrar los datos del portapapeles"
-            subtext: "Borra todo el historial guardado en este equipo"
+            label: L10n.t("Borrar los datos del portapapeles")
+            subtext: L10n.t("Borra todo el historial guardado en este equipo")
 
             TextButton {
                 type: TextButton.Tonal
                 disabled: root.items.length === 0
-                text: "Borrar"
+                text: L10n.t("Borrar")
                 onClicked: confirm.open = true
             }
         }
 
         SectionHeader {
-            text: "Lo último que has copiado"
+            text: L10n.t("Lo último que has copiado")
         }
 
         // Tapado hasta pedirlo: aquí suele haber contraseñas
         Expander {
             icon: "visibility"
-            label: root.items.length === 0 ? "No hay nada guardado" : `Mostrar ${root.items.length} elementos`
-            subtext: "Haz clic en uno para volver a copiarlo"
+            label: root.items.length === 0 ? L10n.t("No hay nada guardado") : L10n.t("Mostrar %1 elementos").arg(root.items.length)
+            subtext: L10n.t("Haz clic en uno para volver a copiarlo")
 
             Repeater {
                 model: root.items
@@ -84,9 +85,9 @@ PageBase {
     ContentDialog {
         id: confirm
 
-        title: "¿Borrar el historial del portapapeles?"
-        message: "Se borrará todo lo guardado. No se puede deshacer."
-        acceptLabel: "Borrar"
+        title: L10n.t("¿Borrar el historial del portapapeles?")
+        message: L10n.t("Se borrará todo lo guardado. No se puede deshacer.")
+        acceptLabel: L10n.t("Borrar")
         accentCancel: true
         onAccepted: wipe.running = true
     }

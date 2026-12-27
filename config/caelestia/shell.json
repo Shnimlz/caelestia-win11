@@ -207,7 +207,7 @@
             "rounding": 1,
             "spacing": 1
         },
-        "wallpaperEnabled": false
+        "wallpaperEnabled": true
     },
     "bar": {
         "activeWindow": {
@@ -302,9 +302,8 @@
                 "pwvucontrol"
             ],
             "explorer": [
-                "ghostty",
-                "-e",
-                "yazi"
+                "xdg-open",
+                "$HOME"
             ],
             "playback": [
                 "mpv"
@@ -376,7 +375,8 @@
         "logo": "",
         "mediaGifSpeedAdjustment": 300,
         "sessionGifSpeed": 0.7,
-        "showOverFullscreen": false
+        "showOverFullscreen": false,
+        "language": ""
     },
     "launcher": {
         "actionPrefix": ">",

@@ -1,0 +1,82 @@
+# Cada commit se comprueba entero. Si pasa y es de main, se publica solo y aparece en Linux Update.
+name: Comprobar y publicar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  revisar:
+    name: Sintaxis, idiomas e instalador
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck lua5.4 jq rsync
+      - run: pruebas/comprobar.sh
+
+  arrancar:
+    name: Arrancar el shell y abrir todas las páginas
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 45
+    steps:
+      - name: Paquetes
+        run: pacman -Syu --noconfirm --needed --quiet git && git config --global --add safe.directory '*'
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pacman -S --noconfirm --needed --quiet $(cat pruebas/paquetes.txt)
+      # El shell enlaza con partes privadas de Qt: si cambia Qt, se vuelve a compilar
+      - id: qt
+        run: echo "v=$(pacman -Q qt6-base quickshell | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/shell
+          key: shell-${{ steps.qt.outputs.v }}-${{ hashFiles('pruebas/shell.txt', 'pruebas/compila.sh') }}
+      - name: Compilar el shell
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: pruebas/compila.sh /opt/shell
+      - run: cp -a /opt/shell/. / && ldconfig
+      - name: Arrancar
+        run: |
+          useradd -m prueba && chown -R prueba .
+          su prueba -c 'SALIDA=$PWD/salida pruebas/arranca.sh'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arranque
+          path: salida
+
+  publicar:
+    name: Publicar la versión
+    needs: [revisar, arrancar]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preparar los archivos
+        run: pruebas/empaqueta.sh salida
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(jq -r .version salida/version.json)
+          gh release view "$v" >/dev/null 2>&1 && { echo "Ya está publicada"; exit 0; }
+          gh release create "$v" --target "$GITHUB_SHA" --title "$v" --notes-file salida/notas.md --latest \
+            salida/*.tar.gz salida/*.sha256 salida/version.json salida/idiomas.json salida/idioma-*.json salida/caelestia-win11

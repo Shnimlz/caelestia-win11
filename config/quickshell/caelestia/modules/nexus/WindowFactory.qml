@@ -13,6 +13,7 @@ Singleton {
     id: root
 
     property var current: null
+    property string eventUnit // servicio con el que se abre el Visor de eventos
 
     // `page`: ruta de `PageRegistry` («system/sonido») o un identificador del Nexus original («audio»).
     // `from`: estado que continúa (al sacar a una ventana la versión incrustada).
@@ -63,7 +64,7 @@ Singleton {
             readonly property ShellScreen shownScreen: win.screen ?? Quickshell.screens.find(s => s.name === Hypr.focusedMonitor?.name) ?? Quickshell.screens[0] ?? null
 
             color: Fluent.mica
-            title: "Configuración"
+            title: L10n.t("Configuración")
 
             onVisibleChanged: {
                 if (!visible)

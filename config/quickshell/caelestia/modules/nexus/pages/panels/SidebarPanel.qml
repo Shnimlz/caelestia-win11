@@ -11,7 +11,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("Sidebar")
+    title: Tr.tr("Sidebar")
     isSubPage: true
 
     ColumnLayout {
@@ -22,27 +22,27 @@ PageBase {
 
         SectionHeader {
             first: true
-            text: Es.tr("General")
+            text: Tr.tr("General")
         }
 
         ToggleRow {
             first: true
-            text: Es.trCtx("Enabled", "toggle label")
+            text: Tr.trCtx("Enabled", "toggle label")
             checked: Config.sidebar.enabled
             onToggled: GlobalConfig.sidebar.enabled = checked
         }
 
         ToggleRow {
-            text: Es.tr("Show on hover")
-            subtext: Es.tr("Reveal when the cursor reaches the screen edge")
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
             checked: Config.sidebar.showOnHover
             onToggled: GlobalConfig.sidebar.showOnHover = checked
         }
 
         StepperRow {
             last: true
-            label: Es.tr("Drag threshold")
-            subtext: Es.tr("Pixels dragged before the sidebar opens")
+            label: Tr.tr("Drag threshold")
+            subtext: Tr.tr("Pixels dragged before the sidebar opens")
             value: Config.sidebar.dragThreshold
             from: 0
             to: 200

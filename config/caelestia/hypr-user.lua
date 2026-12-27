@@ -1,30 +1,26 @@
 local bin = os.getenv("HOME") .. "/.local/bin/"
 
-hl.monitor({
-    output = "HDMI-A-1",
-    mode = "1920x1080@74.97",
-    position = "0x0",
-    scale = 1,
-})
+local function existe(ruta)
+    local f = io.open(ruta)
+    if f then f:close() end
+    return f ~= nil
+end
 
-hl.config({
-    input = {
-        kb_layout = "latam",
-        numlock_by_default = true,
-    },
-})
+-- Distribución del teclado: la que se eligió al instalar el sistema. Se cambia en Configuración > Hora e idioma
+local teclado = "us"
+pcall(function()
+    for linea in io.lines("/etc/vconsole.conf") do
+        teclado = linea:match('^XKBLAYOUT="?([%w,]+)') or teclado
+    end
+end)
+hl.config({ input = { kb_layout = teclado, numlock_by_default = true } })
 
-hl.device({
-    name = "usb-gaming-mouse",
-    accel_profile = "flat",
-    sensitivity = 0.0,
-    natural_scroll = false,
-    scroll_factor = 1.0,
-})
-
+-- Fondos animados, si se instaló Waywallen
 hl.on("hyprland.start", function()
-    hl.exec_cmd(bin .. "waywallen --no-ui")
-    hl.exec_cmd("systemd-cat -t waywallen-colores-caelestia " .. bin .. "waywallen-colores-caelestia")
+    if existe(bin .. "waywallen") then
+        hl.exec_cmd(bin .. "waywallen --no-ui")
+        hl.exec_cmd("systemd-cat -t waywallen-colores-caelestia " .. bin .. "waywallen-colores-caelestia")
+    end
 end)
 
 -- Suavizar la entrada de ventanas y de la terminal (Ghostty / Yazi)
@@ -48,43 +44,13 @@ for _, shortcut in ipairs({
     hl.bind(shortcut[1], hl.dsp.exec_cmd(bin .. "captura-hyprland " .. shortcut[2]))
 end
 
--- Aero: Flip 3D, Alt+Tab con miniaturas, minimizar y mostrar escritorio (plugin shni/aero del shell)
-local function aero(keys, action, flags)
-    hl.unbind(keys)
-    hl.bind(keys, hl.dsp.global("caelestia:" .. action), flags)
+-- Atajos de Windows 11, Aero y sus efectos (win11.lua se actualiza con los dots; los cambios tuyos, debajo)
+local ok, err = pcall(require, "win11")
+if not ok then
+    hl.notification.create({ text = "win11.lua: " .. tostring(err), timeout = 10000, icon = "error" })
 end
 
-aero("ALT + TAB", "aeroTab", { repeating = true })
-aero("SHIFT + ALT + TAB", "aeroTabPrev", { repeating = true })
-aero("SUPER + TAB", "aeroFlip", { repeating = true })
-aero("SHIFT + SUPER + TAB", "aeroFlipPrev", { repeating = true })
-aero("SUPER + H", "aeroMinimize")
-aero("SUPER + SHIFT + H", "aeroRestore")
-aero("SUPER + ALT + D", "aeroDesktop")
-aero("SUPER + Period", "aeroEmoji") -- panel de emojis de Windows en vez de la lista de fuzzel
-
--- Soltar la tecla elige la ventana. `transparent` hace falta porque Hyprland silencia los atajos de
--- soltar SUPER en cuanto se usa otro atajo con esa tecla.
-for _, key in ipairs({ "SUPER_L", "ALT_L" }) do
-    hl.bind(key, hl.dsp.global("caelestia:aeroCommit"), {
-        release = true, non_consuming = true, transparent = true, ignore_mods = true,
-    })
-end
-
--- Ventanas gelatinosas (como Compiz) y resorte al recolocar el mosaico; nativo de Hyprland 0.57
-hl.config({ decoration = { wobble = { enabled = true, stiffness = 260, damping = 15, intensity = 0.16 } } })
-hl.curve("aeroSpring", { type = "spring", mass = 1, stiffness = 210, damping = 21 })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, spring = "aeroSpring" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "emphasizedAccel", style = "popin 82%" })
-
--- Juegos (ver ~/ai_changes_report.md)
--- allow_tearing, direct_scanout y vrr vuelven a su valor original: con tearing, la RX 5500 XT rechazaba
--- los cambios de pagina asincronos (miles de errores EINVAL) y el raton iba a tirones.
-hl.config({
-    general = { allow_tearing = false },
-    render  = { direct_scanout = 0 },
-    misc    = { vrr = 0 },
-})
+-- Juegos: sin transparencias ni desenfoque, y sin que se apague la pantalla
 for _, match in ipairs({
     { class = "^(steam_app_.*|gamescope)$" },
     { class = "^(Project ?Zomboid.*|zombie.*)$" },
@@ -95,8 +61,10 @@ for _, match in ipairs({
     hl.window_rule({ match = match, content = "game", opaque = true, no_blur = true, no_shadow = true, idle_inhibit = "always" })
 end
 
--- Configuración (modules/nexus del shell): esquinas de 8 px como las ventanas de Windows 11
-hl.window_rule({ name = "configuracion-win11", match = { class = "^org\\.quickshell$", title = "^Configuración$" }, rounding = 8 })
+-- Lo propio de un equipo (monitor, ratón, tarjeta gráfica): solo si existe hypr-equipo.lua
+if existe(os.getenv("HOME") .. "/.config/caelestia/hypr-equipo.lua") then
+    require("hypr-equipo")
+end
 
 -- Lo que se cambia desde Configuración (pantalla, mouse, teclado, luz nocturna…). Va lo último para que mande.
 pcall(require, "hypr-settings")

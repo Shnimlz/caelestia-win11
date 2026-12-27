@@ -16,7 +16,7 @@ PageBase {
     readonly property var wifi: Nmcli.active
     readonly property bool airplane: Net.managed && !Nmcli.wifiEnabled && !(Bluetooth.defaultAdapter?.enabled ?? false)
 
-    title: "Red e Internet"
+    title: L10n.t("Red e Internet")
 
     Timer {
         running: root.visible
@@ -58,7 +58,7 @@ PageBase {
                 }
                 StyledText {
                     width: parent.width
-                    text: Net.online ? Net.managed ? "Conectado" : `Conectado por ${Net.iface}` : "No estás conectado a ninguna red"
+                    text: Net.online ? Net.managed ? L10n.t("Conectado") : L10n.t("Conectado por %1").arg(Net.iface) : L10n.t("No estás conectado a ninguna red")
                     color: Fluent.text2
                 }
             }
@@ -70,7 +70,7 @@ PageBase {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: Net.online
                 type: TextButton.Tonal
-                text: "Propiedades"
+                text: L10n.t("Propiedades")
                 onClicked: {
                     if (!Net.managed) {
                         root.nState.openSubPage("red.estado");
@@ -89,8 +89,8 @@ PageBase {
         InfoBar {
             Layout.bottomMargin: 8
             visible: !Net.managed
-            title: Net.manager ? `Tu red la lleva ${Net.manager}` : "NetworkManager no está en marcha"
-            message: "Desde aquí puedes ver la conexión, pero el Wi-Fi, la configuración de Ethernet y el modo avión necesitan NetworkManager."
+            title: Net.manager ? L10n.t("Tu red la lleva %1").arg(Net.manager) : L10n.t("NetworkManager no está en marcha")
+            message: L10n.t("Desde aquí puedes ver la conexión, pero el Wi-Fi, la configuración de Ethernet y el modo avión necesitan NetworkManager.")
         }
 
         SwitchNavRow {
@@ -98,7 +98,7 @@ PageBase {
             label: "Wi-Fi"
             disabled: !Net.managed
             switchDisabled: !Net.managed
-            subtext: !Net.managed ? "Necesita NetworkManager" : Nmcli.wifiEnabled ? root.wifi ? `Conectado a ${root.wifi.ssid}` : "Conectarse, administrar redes conocidas" : "Desactivado"
+            subtext: !Net.managed ? L10n.t("Necesita NetworkManager") : Nmcli.wifiEnabled ? root.wifi ? L10n.t("Conectado a %1").arg(root.wifi.ssid) : L10n.t("Conectarse, administrar redes conocidas") : L10n.t("Desactivado")
             checked: Net.managed && Nmcli.wifiEnabled
             onToggled: v => Nmcli.enableWifi(v)
             onClicked: root.nState.openSubPage("red.wifi")
@@ -107,8 +107,8 @@ PageBase {
         NavRow {
             visible: Nmcli.hasAvailableEthernet || (!Net.managed && Net.wired)
             icon: "lan"
-            text: "Ethernet"
-            subtext: !Net.managed ? `Conectado por ${Net.iface}. Dirección IP y DNS` : root.wired ? "Conectado. Dirección IP, DNS y uso de datos" : "Cable desconectado"
+            text: L10n.t("Ethernet")
+            subtext: !Net.managed ? L10n.t("Conectado por %1. Dirección IP y DNS").arg(Net.iface) : root.wired ? L10n.t("Conectado. Dirección IP, DNS y uso de datos") : L10n.t("Cable desconectado")
             onClicked: {
                 if (!Net.managed) {
                     root.nState.openSubPage("red.estado");
@@ -123,7 +123,7 @@ PageBase {
         SwitchNavRow {
             icon: "vpn_key"
             label: "VPN"
-            subtext: VPN.connected ? `Conectada: ${VPN.providerName}` : VPN.providers.length > 0 ? "Agregar, conectar y administrar" : "No hay ninguna configurada"
+            subtext: VPN.connected ? L10n.t("Conectada: %1").arg(VPN.providerName) : VPN.providers.length > 0 ? L10n.t("Agregar, conectar y administrar") : L10n.t("No hay ninguna configurada")
             checked: VPN.connected
             switchDisabled: VPN.providers.length === 0 || VPN.connecting || VPN.disconnecting
             onToggled: VPN.toggle()
@@ -132,9 +132,9 @@ PageBase {
 
         ToggleRow {
             icon: "flight"
-            text: "Modo avión"
+            text: L10n.t("Modo avión")
             disabled: !Net.managed
-            subtext: "Apaga el Wi-Fi y el Bluetooth. El cable sigue funcionando."
+            subtext: L10n.t("Apaga el Wi-Fi y el Bluetooth. El cable sigue funcionando.")
             checked: root.airplane
             onToggled: {
                 Nmcli.enableWifi(!checked);
@@ -145,8 +145,8 @@ PageBase {
 
         NavRow {
             icon: "settings_ethernet"
-            text: "Configuración de red avanzada"
-            subtext: "Adaptadores, direcciones y servidores DNS"
+            text: L10n.t("Configuración de red avanzada")
+            subtext: L10n.t("Adaptadores, direcciones y servidores DNS")
             onClicked: root.nState.openSubPage("red.estado")
         }
     }

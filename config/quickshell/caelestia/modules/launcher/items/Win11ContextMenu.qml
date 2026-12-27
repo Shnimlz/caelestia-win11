@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import qs.services
 import qs.components
 import qs.modules.bar.components
 import qs.modules.launcher.services
@@ -60,7 +61,7 @@ Item {
             if (!app)
                 return [];
             const i = root.pinnedIndex;
-            const list = [{ icon: "open_in_new", text: "Abrir", run: () => {
+            const list = [{ icon: "open_in_new", text: L10n.t("Abrir"), run: () => {
                         Apps.launch(app);
                         root.screenState.launcher = false;
                     } }];
@@ -72,16 +73,16 @@ Item {
                     } });
             list.push({ separator: true });
             if (i > 0) {
-                list.push({ icon: "vertical_align_top", text: "Mover al principio", run: () => root.movePin(0) });
-                list.push({ icon: "arrow_back", text: "Mover a la izquierda", run: () => root.movePin(i - 1) });
+                list.push({ icon: "vertical_align_top", text: L10n.t("Mover al principio"), run: () => root.movePin(0) });
+                list.push({ icon: "arrow_back", text: L10n.t("Mover a la izquierda"), run: () => root.movePin(i - 1) });
             }
             if (i >= 0 && i < root.favs.length - 1)
-                list.push({ icon: "arrow_forward", text: "Mover a la derecha", run: () => root.movePin(i + 1) });
-            list.push({ icon: i >= 0 ? "keep_off" : "keep", text: i >= 0 ? "Desanclar de Inicio" : "Anclar a Inicio", run: () => {
+                list.push({ icon: "arrow_forward", text: L10n.t("Mover a la derecha"), run: () => root.movePin(i + 1) });
+            list.push({ icon: i >= 0 ? "keep_off" : "keep", text: i >= 0 ? L10n.t("Desanclar de Inicio") : L10n.t("Anclar a Inicio"), run: () => {
                     GlobalConfig.launcher.favouriteApps = i >= 0 ? root.favs.filter((_, k) => k !== i) : [...root.favs, app.id];
                 } });
             void TaskbarPins.apps;
-            list.push({ icon: "bottom_panel_open", text: TaskbarPins.isPinned(app.id) ? "Desanclar de la barra de tareas" : "Anclar a la barra de tareas", run: () => TaskbarPins.toggle(app.id) });
+            list.push({ icon: "bottom_panel_open", text: TaskbarPins.isPinned(app.id) ? L10n.t("Desanclar de la barra de tareas") : L10n.t("Anclar a la barra de tareas"), run: () => TaskbarPins.toggle(app.id) });
             return list;
         }
     }

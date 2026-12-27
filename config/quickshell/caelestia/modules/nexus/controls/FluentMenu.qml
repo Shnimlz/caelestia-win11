@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell
 import Caelestia
+import qs.services
 import qs.components.controls as Stock
 import qs.modules.nexus.fluent
 

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Caelestia
+import qs.services
 
 // Instalar, actualizar y quitar paquetes sin salir de Configuración. El trabajo lo hace `paquetes.sh` por su
 // cuenta; aquí solo se lee su registro, así que cerrar la ventana o reiniciar el shell no lo interrumpe.
@@ -35,12 +36,12 @@ Singleton {
     readonly property bool active: running || finished
     readonly property string title: {
         if (running)
-            return ({ quitar: "Desinstalando", huerfanos: "Quitando paquetes huérfanos", cache: "Limpiando paquetes descargados", espejos: "Midiendo servidores" })[kind] ?? "Instalando actualizaciones";
+            return ({ instalar: L10n.t("Instalando"), quitar: L10n.t("Desinstalando"), huerfanos: L10n.t("Quitando paquetes huérfanos"), cache: L10n.t("Limpiando paquetes descargados"), espejos: L10n.t("Midiendo servidores") })[kind] ?? L10n.t("Instalando actualizaciones");
         if (denied)
-            return "No se instaló nada";
+            return L10n.t("No se instaló nada");
         if (!ok)
-            return "No se pudo terminar";
-        return ({ quitar: "Desinstalado", huerfanos: "Paquetes huérfanos quitados", cache: "Limpieza terminada", espejos: "Servidores ordenados" })[kind] ?? "Actualizaciones instaladas";
+            return L10n.t("No se pudo terminar");
+        return ({ instalar: L10n.t("Instalado"), quitar: L10n.t("Desinstalado"), huerfanos: L10n.t("Paquetes huérfanos quitados"), cache: L10n.t("Limpieza terminada"), espejos: L10n.t("Servidores ordenados") })[kind] ?? L10n.t("Actualizaciones instaladas");
     }
 
     signal ended(kind: string, ok: bool)
@@ -53,7 +54,7 @@ Singleton {
         root.targets = targets;
         running = true;
         stage = "espera";
-        detail = "Esperando tu contraseña…";
+        detail = L10n.t("Esperando tu contraseña…");
         launcher.command = [script, "lanzar", kind, ...targets];
         launcher.running = true;
     }
@@ -96,7 +97,7 @@ Singleton {
             targets = m[2] ? m[2].split(" ") : [];
             running = true;
             stage = "espera";
-            detail = "Esperando tu contraseña…";
+            detail = L10n.t("Esperando tu contraseña…");
             return;
         }
         if ((m = line.match(/^@@FIN (\d+)@@$/))) {
@@ -105,7 +106,7 @@ Singleton {
         }
         if (line === "@@AUR@@") {
             stage = "compilar";
-            detail = "Buscando cambios en el AUR…";
+            detail = L10n.t("Buscando cambios en el AUR…");
             progress = -1;
             return;
         }
@@ -126,22 +127,22 @@ Singleton {
             const i = Number(m[1]);
             const n = Number(m[2]);
             const pct = m[5] === undefined ? 100 : Number(m[5]);
-            const verb = ({ upgrading: "Actualizando", installing: "Instalando", reinstalling: "Reinstalando", downgrading: "Volviendo atrás", removing: "Quitando" })[m[3]];
+            const verb = ({ upgrading: L10n.t("Actualizando"), installing: L10n.t("Instalando"), reinstalling: L10n.t("Reinstalando"), downgrading: L10n.t("Volviendo atrás"), removing: L10n.t("Quitando") })[m[3]];
             if (verb) {
                 stage = "instalar";
                 current = m[4].trim();
-                detail = `${verb} ${current} (${i} de ${n})`;
+                detail = L10n.t("%1 %2 (%3 de %4)").arg(verb).arg(current).arg(i).arg(n);
                 progress = span(0.55, 0.92, (i - 1 + pct / 100) / n);
                 if (pct === 100)
                     mark(current);
             } else if (m[5] !== undefined) {
                 stage = "comprobar";
-                detail = "Comprobando los paquetes…";
+                detail = L10n.t("Comprobando los paquetes…");
                 progress = span(0.5, 0.55, (i - 1 + pct / 100) / n);
             } else {
                 stage = "retoques";
                 current = "";
-                detail = `Últimos retoques (${i} de ${n})`;
+                detail = L10n.t("Últimos retoques (%1 de %2)").arg(i).arg(n);
                 progress = span(0.92, 1, i / n);
             }
             speed = eta = "";
@@ -155,12 +156,12 @@ Singleton {
             size = m[1];
         else if (/^:: Synchronizing/.test(line)) {
             stage = "descargar";
-            detail = "Consultando los repositorios…";
+            detail = L10n.t("Consultando los repositorios…");
             progress = -1;
         } else if ((m = line.match(/^==> Making package: (\S+)/))) {
             stage = "compilar";
             current = m[1];
-            detail = `Compilando ${m[1]}; puede tardar varios minutos`;
+            detail = L10n.t("Compilando %1; puede tardar varios minutos").arg(m[1]);
             progress = -1;
         } else if (/not authorized|dismissed|Error executing command as another user/i.test(line)) {
             denied = true;
@@ -177,7 +178,7 @@ Singleton {
         size = got;
         speed = rate;
         eta = /^\d/.test(left) ? left : "";
-        detail = n > 1 ? `Descargando ${n} paquetes` : "Descargando";
+        detail = n > 1 ? L10n.t("Descargando %1 paquetes").arg(n) : L10n.t("Descargando");
         progress = span(0, 0.5, pct / 100);
     }
 
@@ -203,13 +204,13 @@ Singleton {
         current = speed = eta = "";
         denied = denied && !ok;
         if (ok)
-            detail = ({ cache: "Se conservan las 2 últimas versiones de cada paquete.", espejos: "Las próximas descargas usarán los más rápidos." })[kind] ?? "";
+            detail = ({ cache: L10n.t("Se conservan las 2 últimas versiones de cada paquete."), espejos: L10n.t("Las próximas descargas usarán los más rápidos.") })[kind] ?? "";
         else if (denied)
-            detail = "No escribiste la contraseña, así que no se ha tocado nada.";
+            detail = L10n.t("No escribiste la contraseña, así que no se ha tocado nada.");
         else if (errors.some(e => /lock database/.test(e)))
-            detail = "Otro programa está usando pacman. Espera a que termine y vuelve a intentarlo.";
+            detail = L10n.t("Otro programa está usando pacman. Espera a que termine y vuelve a intentarlo.");
         else
-            detail = errors.length > 0 ? errors.join("\n") : `Terminó con el código ${code}. Mira los detalles.`;
+            detail = errors.length > 0 ? errors.join("\n") : L10n.t("Terminó con el código %1. Mira los detalles.").arg(code);
         ended(kind, ok);
         if (ok)
             Toaster.toast(title, detail, "check_circle", Toast.Success);
@@ -226,7 +227,7 @@ Singleton {
                 if (out.startsWith("/")) {
                     root.follow(out);
                 } else {
-                    root.errors = ["Ya hay otra operación en marcha"];
+                    root.errors = [L10n.t("Ya hay otra operación en marcha")];
                     root.finish(3);
                 }
             }

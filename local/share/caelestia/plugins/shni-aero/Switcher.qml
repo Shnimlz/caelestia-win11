@@ -380,7 +380,7 @@ StyledWindow {
 
                     StyledText {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: root.core.isMinimized(root.currentWin) ? "minimizada" : `escritorio ${root.currentWin?.workspace?.name ?? ""}`
+                        text: root.core.isMinimized(root.currentWin) ? L10n.t("minimizada") : L10n.t("escritorio %1").arg(root.currentWin?.workspace?.name ?? "")
                         color: Colours.palette.onSurfaceVariant
                         font: Tokens.font.label.medium
                     }

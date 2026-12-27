@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 import qs.utils
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -9,7 +10,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Activación"
+    title: L10n.t("Activación")
 
     PageColumn {
         page: root
@@ -47,7 +48,7 @@ PageBase {
                         font: Fluent.font(20, Font.DemiBold)
                     }
                     StyledText {
-                        text: "Activado para siempre, en todos los equipos que quieras"
+                        text: L10n.t("Activado para siempre, en todos los equipos que quieras")
                         color: Fluent.text2
                     }
                 }
@@ -56,41 +57,41 @@ PageBase {
 
         Expander {
             icon: "verified"
-            label: "Estado de activación"
-            subtext: "Activo"
+            label: L10n.t("Estado de activación")
+            subtext: L10n.t("Activo")
             open: true
 
             InfoRow {
                 inner: true
-                label: "Licencia"
-                value: "GPL y otras licencias libres"
+                label: L10n.t("Licencia")
+                value: L10n.t("GPL y otras licencias libres")
             }
             InfoRow {
                 inner: true
-                label: "Clave del producto"
-                value: "No hace falta"
+                label: L10n.t("Clave del producto")
+                value: L10n.t("No hace falta")
             }
             InfoRow {
                 inner: true
-                label: "Caduca"
-                value: "Nunca"
+                label: L10n.t("Caduca")
+                value: L10n.t("Nunca")
             }
             InfoRow {
                 inner: true
-                label: "Kernel"
+                label: L10n.t("Kernel")
                 value: `Linux ${SysInfo.kernel}`
             }
         }
 
         Card {
             icon: "key"
-            label: "Cambiar la clave de producto"
-            subtext: "Aquí no hay nada que comprar"
+            label: L10n.t("Cambiar la clave de producto")
+            subtext: L10n.t("Aquí no hay nada que comprar")
 
             TextButton {
                 type: TextButton.Tonal
                 disabled: true
-                text: "Cambiar"
+                text: L10n.t("Cambiar")
             }
         }
     }

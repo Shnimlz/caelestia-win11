@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -18,9 +19,9 @@ PageBase {
         }
         return out.slice(0, 15);
     }
-    readonly property var verbs: ({ upgraded: "Actualizado", installed: "Instalado", removed: "Quitado", downgraded: "Versión anterior" })
+    readonly property var verbs: ({ upgraded: L10n.t("Actualizado"), installed: L10n.t("Instalado"), removed: L10n.t("Quitado"), downgraded: L10n.t("Versión anterior") })
 
-    title: "Historial de actualizaciones"
+    title: L10n.t("Historial de actualizaciones")
 
     Datos {
         id: data

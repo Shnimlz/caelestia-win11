@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Caelestia.Config
+import qs.services
 import qs.utils
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -24,7 +25,7 @@ PageBase {
         return list.sort((a, b) => sort === "size" ? size(b) - size(a) : sort === "date" ? date(b) - date(a) : a.name.localeCompare(b.name));
     }
 
-    title: "Aplicaciones instaladas"
+    title: L10n.t("Aplicaciones instaladas")
 
     Datos {
         id: data
@@ -55,14 +56,14 @@ PageBase {
 
             SearchBar {
                 Layout.preferredWidth: 300
-                placeholderText: "Buscar aplicaciones"
+                placeholderText: L10n.t("Buscar aplicaciones")
                 onTextChanged: root.query = text
             }
             Item {
                 Layout.fillWidth: true
             }
             StyledText {
-                text: `${root.apps.length} aplicaciones`
+                text: L10n.t("%1 aplicaciones").arg(root.apps.length)
                 color: Fluent.text2
             }
             Sorter {}
@@ -103,7 +104,7 @@ PageBase {
     }
 
     component Sorter: ChoiceBox {
-        options: [{ text: "Nombre (A a Z)", value: "name" }, { text: "Tamaño (de grande a pequeño)", value: "size" }, { text: "Fecha de instalación", value: "date" }]
+        options: [{ text: L10n.t("Nombre (A a Z)"), value: "name" }, { text: L10n.t("Tamaño (de grande a pequeño)"), value: "size" }, { text: L10n.t("Fecha de instalación"), value: "date" }]
         current: root.sort
         onChosen: v => root.sort = v
     }
@@ -118,7 +119,7 @@ PageBase {
         image: Quickshell.iconPath(app?.icon ?? "", "application-x-executable")
         label: app?.name ?? ""
         labelLines: 1
-        subtext: pkg ? `${pkg.pkg} · ${pkg.version ?? ""}${pkg.fecha ? ` · ${Medidas.date(pkg.fecha * 1000)}` : ""}` : "Instalada fuera de pacman"
+        subtext: pkg ? `${pkg.pkg} · ${pkg.version ?? ""}${pkg.fecha ? ` · ${Medidas.date(pkg.fecha * 1000)}` : ""}` : L10n.t("Instalada fuera de pacman")
         clickable: true
         onClicked: {
             root.nState.selectedApp = app;
@@ -133,7 +134,7 @@ PageBase {
             visible: !!row.pkg
             type: TextButton.Tonal
             disabled: Paquetes.running
-            text: Paquetes.running && Paquetes.targets.includes(row.pkg?.pkg) ? "Quitando…" : "Desinstalar"
+            text: Paquetes.running && Paquetes.targets.includes(row.pkg?.pkg) ? L10n.t("Quitando…") : L10n.t("Desinstalar")
             onClicked: {
                 ask.check(row.app, row.pkg.pkg);
             }
@@ -158,9 +159,9 @@ PageBase {
             lookup.running = true;
         }
 
-        title: preview?.error ? `No se puede desinstalar ${app?.name ?? ""}` : `¿Desinstalar ${app?.name ?? ""}?`
-        message: preview === null ? "Mirando qué más se quitaría…" : preview.error ? `Otros programas lo necesitan:\n\n${preview.error.split("\n").slice(1, 6).join("\n") || preview.error}` : `Se liberarán ${Medidas.bytes(freed)}. ${others.length === 0 ? `Solo se quita «${pkg}».` : `Con «${pkg}» se van ${others.length === 1 ? "una dependencia que ya no usaría nadie" : `${others.length} dependencias que ya no usaría nadie`}: ${others.slice(0, 12).join(", ")}${others.length > 12 ? "…" : ""}.`} Tus archivos y ajustes en tu carpeta personal se conservan.`
-        acceptLabel: "Desinstalar"
+        title: preview?.error ? L10n.t("No se puede desinstalar %1").arg(app?.name ?? "") : L10n.t("¿Desinstalar %1?").arg(app?.name ?? "")
+        message: preview === null ? L10n.t("Mirando qué más se quitaría…") : preview.error ? L10n.t("Otros programas lo necesitan:\n\n%1").arg(preview.error.split("\n").slice(1, 6).join("\n") || preview.error) : L10n.t("Se liberarán %1. %2 Tus archivos y ajustes en tu carpeta personal se conservan.").arg(Medidas.bytes(freed)).arg(others.length === 0 ? L10n.t("Solo se quita «%1».").arg(pkg) : L10n.t("Con «%1» se van %2: %3%4.").arg(pkg).arg(others.length === 1 ? L10n.t("una dependencia que ya no usaría nadie") : L10n.t("%1 dependencias que ya no usaría nadie").arg(others.length)).arg(others.slice(0, 12).join(", ")).arg(others.length > 12 ? "…" : ""))
+        acceptLabel: L10n.t("Desinstalar")
         acceptAllowed: preview !== null && !preview.error && !Paquetes.running
         accentCancel: true
         onAccepted: Paquetes.start("quitar", [pkg])
@@ -174,7 +175,7 @@ PageBase {
                     try {
                         ask.preview = JSON.parse(text);
                     } catch (e) {
-                        ask.preview = { error: "No se pudo consultar a pacman", lista: [] };
+                        ask.preview = { error: L10n.t("No se pudo consultar a pacman"), lista: [] };
                     }
                 }
             }

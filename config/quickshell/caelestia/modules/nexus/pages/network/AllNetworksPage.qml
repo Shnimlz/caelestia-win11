@@ -14,7 +14,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("All networks")
+    title: Tr.tr("All networks")
     isSubPage: true
     flickable.bottomMargin: Tokens.padding.extraExtraLarge * 2 // Extra scrolling space at the bottom
 
@@ -50,7 +50,7 @@ PageBase {
                 spacing: 4
 
                 StyledText {
-                    text: Es.trCtx("Filters", "network filter heading")
+                    text: Tr.trCtx("Filters", "network filter heading")
                     font: Fluent.font(14, Font.DemiBold)
                 }
 
@@ -65,7 +65,7 @@ PageBase {
                         return Nmcli.hasSavedProfile(ap.ssid);
                     }
 
-                    text: Es.trCtx("Saved", "network filter")
+                    text: Tr.trCtx("Saved", "network filter")
                     topLeftRadius: pressed ? pressedRadius : implicitHeight / 2
                     bottomLeftRadius: pressed ? pressedRadius : implicitHeight / 2
 
@@ -89,7 +89,7 @@ PageBase {
                         return ap.security !== "none";
                     }
 
-                    text: Es.trCtx("Secured", "network filter")
+                    text: Tr.trCtx("Secured", "network filter")
                 }
 
                 FilterButton {
@@ -99,7 +99,7 @@ PageBase {
                         return ap.frequency >= 4900 && ap.frequency <= 5900;
                     }
 
-                    text: Es.trCtx("5 GHz", "network filter")
+                    text: Tr.trCtx("5 GHz", "network filter")
                 }
 
                 FilterButton {
@@ -109,7 +109,7 @@ PageBase {
                         return ap.frequency >= 2400 && ap.frequency <= 2500;
                     }
 
-                    text: Es.trCtx("2.4 GHz", "network filter")
+                    text: Tr.trCtx("2.4 GHz", "network filter")
                     topRightRadius: pressed ? pressedRadius : implicitHeight / 2
                     bottomRightRadius: pressed ? pressedRadius : implicitHeight / 2
 

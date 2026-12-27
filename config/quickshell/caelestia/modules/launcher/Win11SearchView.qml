@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
+import qs.services
 import qs.components
 import qs.modules.bar.components
 import qs.modules.nexus
@@ -38,9 +39,9 @@ Item {
         root.results.forEach((r, i) => {
             const kind = root.kindOf(r);
             if (i === 0)
-                out.push({ title: "Mejor coincidencia" });
+                out.push({ title: L10n.t("Mejor coincidencia") });
             else if (i === 1 || kind !== root.kindOf(root.results[i - 1]))
-                out.push({ title: ({ app: "Aplicaciones", setting: "Configuración", file: "Documentos" })[kind] });
+                out.push({ title: ({ app: L10n.t("Aplicaciones"), setting: L10n.t("Configuración"), file: L10n.t("Documentos") })[kind] });
             out.push({ result: r, at: i, best: i === 0 });
         });
         return out;
@@ -88,7 +89,7 @@ Item {
         spacing: 4
 
         Repeater {
-            model: ["Todo", "Aplicaciones", "Documentos", "Configuración"]
+            model: [L10n.t("Todo"), L10n.t("Aplicaciones"), L10n.t("Documentos"), L10n.t("Configuración")]
 
             Win11Surface {
                 id: tab
@@ -131,7 +132,7 @@ Item {
     Text {
         anchors.centerIn: parent
         visible: root.results.length === 0
-        text: `No hay resultados para «${root.query}»`
+        text: L10n.t("No hay resultados para «%1»").arg(root.query)
         color: Win11.text2
         font: Win11.font(14)
     }
@@ -221,7 +222,7 @@ Item {
 
                             Text {
                                 visible: row.modelData.best
-                                text: ({ app: "Aplicación", setting: "Configuración del sistema", file: "Documento" })[root.kindOf(row.modelData.result)]
+                                text: ({ app: L10n.t("Aplicación"), setting: L10n.t("Configuración del sistema"), file: L10n.t("Documento") })[root.kindOf(row.modelData.result)]
                                 color: Win11.text2
                                 font: Win11.font(12)
                             }
@@ -281,7 +282,7 @@ Item {
                 width: parent.width
                 topPadding: 4
                 horizontalAlignment: Text.AlignHCenter
-                text: root.chosen?.file ? `Documento · ${Win11.ago(root.chosen.file.date)}` : root.chosen?.setting ? "Configuración del sistema" : "Aplicación"
+                text: root.chosen?.file ? L10n.t("Documento · %1").arg(Win11.ago(root.chosen.file.date)) : root.chosen?.setting ? L10n.t("Configuración del sistema") : L10n.t("Aplicación")
                 color: Win11.text2
                 font: Win11.font(12)
             }
@@ -307,11 +308,11 @@ Item {
                     const r = root.chosen;
                     if (!r)
                         return [];
-                    const list = [{ icon: "open_in_new", text: "Abrir", run: () => root.open(r) }];
+                    const list = [{ icon: "open_in_new", text: L10n.t("Abrir"), run: () => root.open(r) }];
                     if (r.setting)
                         return list;
                     if (r.file) {
-                        list.push({ icon: "folder_open", text: "Abrir ubicación de archivos", run: () => {
+                        list.push({ icon: "folder_open", text: L10n.t("Abrir ubicación de archivos"), run: () => {
                                 Win11Recent.openFolder(r.file);
                                 root.screenState.launcher = false;
                             } });
@@ -319,11 +320,11 @@ Item {
                     }
                     const favs = [...(GlobalConfig.launcher.favouriteApps ?? [])];
                     const pinned = favs.findIndex(f => f === r.app.id || Strings.testRegexList([f], r.app.id));
-                    list.push({ icon: pinned >= 0 ? "keep_off" : "keep", text: pinned >= 0 ? "Desanclar de Inicio" : "Anclar a Inicio", run: () => {
+                    list.push({ icon: pinned >= 0 ? "keep_off" : "keep", text: pinned >= 0 ? L10n.t("Desanclar de Inicio") : L10n.t("Anclar a Inicio"), run: () => {
                             GlobalConfig.launcher.favouriteApps = pinned >= 0 ? favs.filter((_, i) => i !== pinned) : [...favs, r.app.id];
                         } });
                     void TaskbarPins.apps;
-                    list.push({ icon: "bottom_panel_open", text: TaskbarPins.isPinned(r.app.id) ? "Desanclar de la barra de tareas" : "Anclar a la barra de tareas", run: () => TaskbarPins.toggle(r.app.id) });
+                    list.push({ icon: "bottom_panel_open", text: TaskbarPins.isPinned(r.app.id) ? L10n.t("Desanclar de la barra de tareas") : L10n.t("Anclar a la barra de tareas"), run: () => TaskbarPins.toggle(r.app.id) });
                     for (const action of [...(r.app.actions ?? [])].slice(0, 4))
                         list.push({ icon: "arrow_outward", text: action.name, run: () => {
                                 action.execute();

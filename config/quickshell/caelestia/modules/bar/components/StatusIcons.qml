@@ -1,288 +1,124 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
+import Quickshell.Bluetooth
+import Quickshell.Services.UPower
 import Caelestia.Config
-import Caelestia.Plugins
 import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
-import qs.modules.bar.components.status
+import qs.modules.nexus.fluent
+import qs.modules.win11
 
+// Red, volumen y batería en un solo botón, como en Windows 11: abre la configuración rápida (Win+A).
+// Qué iconos salen y en qué orden se elige en Configuración > Personalización > Barra de tareas.
 StyledRect {
     id: root
 
     required property Item bar
     required property var popouts
 
-    property color colour: Colours.palette.secondary
-    readonly property alias items: iconRow
+    readonly property color colour: Colours.palette.onSurface
+    readonly property UPowerDevice battery: UPower.displayDevice
+    readonly property var shown: {
+        const list = root.Config.bar.statusIcons.values.filter(e => e.enabled).map(e => String(e.id));
+        return ["network", ...(list.includes("audio") ? [] : ["audio"]), ...list].filter((id, i, all) => all.indexOf(id) === i && look(id).icon + look(id).text !== "");
+    }
 
-    readonly property int spacing: Tokens.spacing.small
-
-    readonly property int activeCount: {
-        const values = model.values;
-        let count = 0;
-        for (let i = 0; i < values.length; i++) {
-            if (!rawCollapsed(values[i]))
-                count++;
+    function look(id: string): var {
+        const none = { icon: "", text: "" };
+        switch (id) {
+        case "network":
+            return { icon: Net.icon, text: "" };
+        case "audio":
+            return { icon: Icons.getVolumeIcon(Audio.volume, Audio.muted), text: "" };
+        case "microphone":
+            return { icon: Icons.getMicVolumeIcon(Audio.sourceVolume, Audio.sourceMuted), text: "" };
+        case "bluetooth":
+            return { icon: !Bluetooth.defaultAdapter?.enabled ? "bluetooth_disabled" : Bluetooth.devices.values.some(d => d.connected) ? "bluetooth_connected" : "bluetooth", text: "" };
+        case "kbLayout":
+            return { icon: "", text: (Hypr.kbLayout ?? "").toUpperCase() };
+        case "battery": // en un equipo de mesa no hay nada que enseñar
+            return !battery?.isLaptopBattery ? none : { icon: Icons.getBatteryIcon(battery.percentage, [UPowerDeviceState.Charging, UPowerDeviceState.FullyCharged, UPowerDeviceState.PendingCharge].includes(battery.state)), text: "" };
+        case "lockStatus":
+            return Hypr.capsLock ? { icon: "keyboard_capslock_badge", text: "" } : none;
         }
-        return count;
+        return none;
     }
 
-    readonly property int firstPresent: {
-        const values = model.values;
-        for (let i = 0; i < values.length; i++)
-            if (!collapsedAt(i))
-                return i;
-        return -1;
-    }
-    readonly property int lastPresent: {
-        const values = model.values;
-        for (let i = values.length - 1; i >= 0; i--)
-            if (!collapsedAt(i))
-                return i;
-        return -1;
+    function tip(): string {
+        const net = Net.online ? `${Net.name}: ${L10n.t("con acceso a Internet")}` : L10n.t("Sin conexión");
+        const vol = Audio.muted ? L10n.t("silenciado") : `${Math.round(Audio.volume * 100)}%`;
+        return `${net}\n${Audio.sink?.description ?? L10n.t("Altavoces")}: ${vol}`;
     }
 
-    function rawCollapsed(entry: var): bool {
-        if (!entry)
-            return true;
-        if (entry.id === "lockStatus")
-            return !Hypr.capsLock && !Hypr.numLock;
-        return false;
-    }
-
-    function collapsedAt(index: int): bool {
-        const values = model.values;
-        if (index < 0 || index >= values.length)
-            return true;
-        if (rawCollapsed(values[index]))
-            return true;
-        // Always keep volume (audio) visible outside on the taskbar
-        if (values[index].id === "audio")
-            return false;
-        // Count how many non-collapsed items exist at or after `index`
-        let remainingActive = 0;
-        for (let i = index; i < values.length; i++) {
-            if (!rawCollapsed(values[i]))
-                remainingActive++;
-        }
-        // Show the last 4 active icons (e.g. network, bluetooth, audio, battery) in normal bar state
-        return remainingActive > 4;
-    }
-
-    function iconAtLocalX(localX: real): Item {
-        const direct = iconRow.childAt(localX, iconRow.height / 2);
-        if (direct && direct.visible && direct.name)
-            return direct;
-
-        let best = null;
-        let bestDist = Infinity;
-        for (let i = 0; i < iconRow.children.length; i++) {
-            const c = iconRow.children[i];
-            if (!c || !c.visible || !c.name || c.width <= 0)
-                continue;
-            const center = c.x + c.width / 2;
-            const d = Math.abs(localX - center);
-            if (d < bestDist) {
-                bestDist = d;
-                best = c;
-            }
-        }
-        return best;
-    }
-
-    color: mouse.containsMouse ? Colours.tPalette.surfaceContainerHigh : Colours.tPalette.surfaceContainer
+    implicitWidth: row.implicitWidth + 20
+    implicitHeight: 36
     radius: Tokens.rounding.small
+    color: Qt.alpha(Colours.palette.onSurface, QuickSettings.open ? 0.12 : mouse.pressed ? 0.05 : mouse.containsMouse ? 0.08 : 0)
 
     Behavior on color {
         CAnim {}
     }
 
-    clip: true
-    implicitWidth: iconRow.implicitWidth + Tokens.padding.medium * 2
-    implicitHeight: 36
+    Row {
+        id: row
+
+        anchors.centerIn: parent
+        spacing: 9
+
+        Repeater {
+            model: root.shown
+
+            Item {
+                id: cell
+
+                required property string modelData
+                readonly property var face: root.look(modelData)
+
+                width: face.icon ? icon.implicitWidth : label.implicitWidth
+                height: 20
+
+                MaterialIcon {
+                    id: icon
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: cell.face.icon !== ""
+                    text: cell.face.icon
+                    color: root.colour
+                    fontStyle: Tokens.font.icon.medium
+                }
+
+                StyledText {
+                    id: label
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: !icon.visible
+                    text: cell.face.text
+                    color: root.colour
+                    font: Tokens.font.label.medium
+                }
+            }
+        }
+    }
 
     MouseArea {
         id: mouse
 
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+        acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onClicked: event => {
-            if (!root.popouts || !root.bar)
-                return;
-            const st = ShellState.forActive();
-            if (st)
-                st.utilities = false;
-
-            const localX = mapToItem(iconRow, event.x, 0).x;
-            const icon = root.iconAtLocalX(localX);
-            if (icon && icon.name) {
-                if (event.button === Qt.MiddleButton && icon.name === "audio") {
-                    Audio.muted = !Audio.muted;
-                    return;
-                }
-                if (root.popouts.hasCurrent && root.popouts.currentName === icon.name) {
-                    root.popouts.hasCurrent = false;
-                } else {
-                    root.popouts.currentName = icon.name;
-                    root.popouts.currentCenter = Qt.binding(() => icon.mapToItem(root.bar, icon.implicitWidth / 2, 0).x);
-                    root.popouts.hasCurrent = true;
-                }
-            }
+            root.popouts.hasCurrent = false;
+            if (event.button === Qt.MiddleButton)
+                Audio.toggleMuted();
+            else if (event.button === Qt.RightButton)
+                TaskbarMenu.quick(root);
+            else
+                QuickSettings.toggle();
         }
-    }
-
-    RowLayout {
-        id: iconRow
-
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.leftMargin: Tokens.padding.medium
-
-        spacing: 0
-
-        Repeater {
-            model: ScriptModel {
-                id: model
-
-                values: {
-                    const list = root.Config.bar.statusIcons.values
-                        .filter(e => e.enabled)
-                        .map(e => ({ id: String(e.id), enabled: true }));
-                    const audioIdx = list.findIndex(e => e.id === "audio");
-                    if (audioIdx < 0) {
-                        // Guarantee volume icon is always present right before battery (or at the end)
-                        const battIdx = list.findIndex(e => e.id === "battery");
-                        const entry = { id: "audio", enabled: true };
-                        if (battIdx >= 0)
-                            list.splice(battIdx, 0, entry);
-                        else
-                            list.push(entry);
-                    }
-                    return list;
-                }
-            }
-
-            DelegateChooser {
-                role: "id"
-
-                DelegateChoice {
-                    roleValue: "lockStatus"
-                    delegate: EntryWrapper {
-                        LockStatus {
-                            colour: root.colour
-                            parentSpacing: root.spacing
-                        }
-                    }
-                }
-                DelegateChoice {
-                    roleValue: "audio"
-                    delegate: EntryWrapper {
-                        margin: Tokens.spacing.small
-
-                        MaterialIcon {
-                            animate: true
-                            text: Icons.getVolumeIcon(Audio.volume, Audio.muted)
-                            color: root.colour
-                            fontStyle: Tokens.font.icon.medium
-                            fill: 1
-                        }
-                    }
-                }
-                DelegateChoice {
-                    roleValue: "microphone"
-                    delegate: EntryWrapper {
-                        margin: Tokens.spacing.small
-                        name: "audio"
-
-                        MaterialIcon {
-                            animate: true
-                            text: Icons.getMicVolumeIcon(Audio.sourceVolume, Audio.sourceMuted)
-                            color: root.colour
-                            fontStyle: Tokens.font.icon.medium
-                            fill: 1
-                        }
-                    }
-                }
-                DelegateChoice {
-                    roleValue: "kbLayout"
-                    delegate: EntryWrapper {
-                        StyledText {
-                            animate: true
-                            text: Hypr.kbLayout
-                            color: root.colour
-                            font: Tokens.font.mono.medium
-                        }
-                    }
-                }
-                DelegateChoice {
-                    roleValue: "network"
-                    delegate: EntryWrapper {
-                        MaterialIcon {
-                            animate: true
-                            text: Nmcli.activeEthernet ? "cable" : Nmcli.active ? Icons.getNetworkIcon(Nmcli.active.strength ?? 0) : "wifi_off"
-                            color: root.colour
-                            fontStyle: Tokens.font.icon.medium
-                        }
-                    }
-                }
-                DelegateChoice {
-                    roleValue: "bluetooth"
-                    delegate: EntryWrapper {
-                        BluetoothStatus {
-                            colour: root.colour
-                        }
-                    }
-                }
-                DelegateChoice {
-                    roleValue: "battery"
-                    delegate: EntryWrapper {
-                        BatteryStatus {
-                            colour: root.colour
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    component EntryWrapper: Item {
-        required property var modelData
-        required property int index
-        property int margin: root.spacing
-        readonly property bool present: !root.collapsedAt(index)
-        property real leftGap: present && index !== root.firstPresent ? margin : 0
-        property real rightGap: present && index !== root.lastPresent ? margin : 0
-        default property Item item
-        property string name: modelData.id.toLowerCase()
-
-        visible: present
-        Layout.leftMargin: Math.round(leftGap)
-        Layout.rightMargin: Math.round(rightGap)
-        Layout.alignment: Qt.AlignVCenter
-
-        implicitWidth: present ? (item?.implicitWidth ?? 0) : 0
-        implicitHeight: present ? (item?.implicitHeight ?? 0) : 0
-
-        children: item
-
-        Behavior on leftGap {
-            Anim {
-                type: Anim.SlowEffects
-            }
-        }
-
-        Behavior on rightGap {
-            Anim {
-                type: Anim.SlowEffects
-            }
-        }
+        onContainsMouseChanged: BarTip.set(containsMouse ? root : null, () => root.tip())
     }
 }

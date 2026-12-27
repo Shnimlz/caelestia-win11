@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 import qs.utils
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -8,7 +9,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Cuentas"
+    title: L10n.t("Cuentas")
 
     PageColumn {
         page: root
@@ -28,7 +29,7 @@ PageBase {
                     font: Fluent.font(20, Font.DemiBold)
                 }
                 StyledText {
-                    text: "Cuenta local"
+                    text: L10n.t("Cuenta local")
                 }
                 StyledText {
                     text: SysInfo.hostname
@@ -39,20 +40,20 @@ PageBase {
 
         NavRow {
             icon: "badge"
-            text: "Tu información"
-            subtext: "Foto de perfil"
+            text: L10n.t("Tu información")
+            subtext: L10n.t("Foto de perfil")
             onClicked: root.nState.openSubPage("cuenta.info")
         }
         NavRow {
             icon: "key"
-            text: "Opciones de inicio de sesión"
-            subtext: "Contraseña, huella, bloqueo"
+            text: L10n.t("Opciones de inicio de sesión")
+            subtext: L10n.t("Contraseña, huella, bloqueo")
             onClicked: root.nState.openSubPage("cuenta.acceso")
         }
         NavRow {
             icon: "group"
-            text: "Otros usuarios"
-            subtext: "Cuentas de este equipo"
+            text: L10n.t("Otros usuarios")
+            subtext: L10n.t("Cuentas de este equipo")
             onClicked: root.nState.openSubPage("cuenta.usuarios")
         }
     }

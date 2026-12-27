@@ -55,9 +55,12 @@ Singleton {
             "portapapeles": c_portapapeles,
             "servicios": c_servicios,
             "acerca": c_acerca,
+            "eventos": c_eventos,
             "bt.info": c_bt_info,
             "bt.vincular": c_bt_vincular,
             "raton": c_raton,
+            "dispositivos": c_dispositivos,
+            "impresoras": c_impresoras,
             "red.wifi": c_red_wifi,
             "red.ethernet": c_red_ethernet,
             "red.agregar": c_red_agregar,
@@ -67,12 +70,16 @@ Singleton {
             "red.vpn": c_red_vpn,
             "red.vpn.editar": c_red_vpn_editar,
             "red.estado": c_red_estado,
+            "red.proxy": c_red_proxy,
+            "red.conexiones": c_red_conexiones,
+            "red.diagnostico": c_red_diagnostico,
             "fondo": c_fondo,
             "fondos": c_fondos,
             "fondos.categoria": c_fondos_categoria,
             "colores": c_colores,
             "temas": c_temas,
             "fuentes": c_fuentes,
+            "fuentes.detalle": c_fuentes_detalle,
             "bloqueo": c_bloqueo,
             "panel.dashboard": c_panel_dashboard,
             "panel.barra": c_panel_barra,
@@ -108,6 +115,12 @@ Singleton {
             "seg.camara": c_seg_camara,
             "act.historial": c_act_historial,
             "act.avanzadas": c_act_avanzadas,
+            "act.firmware": c_act_firmware,
+            "act.pacnew": c_act_pacnew,
+            "act.puntos": c_act_puntos,
+            "act.versiones": c_act_versiones,
+            "apps.windows": c_apps_windows,
+            "apps.recomendadas": c_apps_recomendadas,
             "ext.0": c_ext_0,
             "ext.1": c_ext_1,
             "ext.2": c_ext_2,
@@ -224,6 +237,27 @@ Singleton {
     }
     readonly property Component c_red_vpn_editar: Component {
         AddVpnPage {}
+    }
+    readonly property Component c_red_diagnostico: Component {
+        DiagnosePage {}
+    }
+    readonly property Component c_red_conexiones: Component {
+        ConnectionsPage {}
+    }
+    readonly property Component c_red_proxy: Component {
+        ProxyPage {}
+    }
+    readonly property Component c_impresoras: Component {
+        PrintersPage {}
+    }
+    readonly property Component c_dispositivos: Component {
+        HardwarePage {}
+    }
+    readonly property Component c_fuentes_detalle: Component {
+        FontPage {}
+    }
+    readonly property Component c_eventos: Component {
+        EventsPage {}
     }
     readonly property Component c_red_estado: Component {
         NetStatusPage {}
@@ -350,6 +384,24 @@ Singleton {
     }
     readonly property Component c_act_avanzadas: Component {
         AdvancedPage {}
+    }
+    readonly property Component c_act_firmware: Component {
+        FirmwarePage {}
+    }
+    readonly property Component c_act_pacnew: Component {
+        PacnewPage {}
+    }
+    readonly property Component c_act_puntos: Component {
+        RestorePage {}
+    }
+    readonly property Component c_act_versiones: Component {
+        VersionsPage {}
+    }
+    readonly property Component c_apps_windows: Component {
+        WindowsPage {}
+    }
+    readonly property Component c_apps_recomendadas: Component {
+        RecommendedPage {}
     }
     readonly property Component c_ext_0: Component {
         PluginSubPage {

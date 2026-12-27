@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -20,6 +21,8 @@ PageBase {
     Component.onCompleted: {
         if (!Paquetes.running)
             Updates.refreshIfStale();
+        if (!Dots.known && !Dots.running)
+            Dots.check();
     }
 
     // Del AUR se compila código que no ha revisado nadie más: se avisa una vez y con nombres
@@ -46,9 +49,9 @@ PageBase {
 
         property string kind
 
-        title: root.aur.length === 1 ? "¿Instalar 1 paquete del AUR?" : `¿Instalar ${root.aur.length} paquetes del AUR?`
-        message: `${root.aur.map(u => u.name).join(", ")}.\n\nLos publica la comunidad y se compilan en tu equipo con tu usuario, sin que nadie los revise antes. Puede tardar varios minutos.`
-        acceptLabel: kind === "todo" ? "Instalar todas" : "Instalar"
+        title: root.aur.length === 1 ? L10n.t("¿Instalar 1 paquete del AUR?") : L10n.t("¿Instalar %1 paquetes del AUR?").arg(root.aur.length)
+        message: L10n.t("%1.\n\nLos publica la comunidad y se compilan en tu equipo con tu usuario, sin que nadie los revise antes. Puede tardar varios minutos.").arg(root.aur.map(u => u.name).join(", "))
+        acceptLabel: kind === "todo" ? L10n.t("Instalar todas") : L10n.t("Instalar")
         onAccepted: Paquetes.start(kind)
     }
 
@@ -87,13 +90,13 @@ PageBase {
 
                 StyledText {
                     width: parent.width
-                    text: root.busy && root.kinds.includes(Paquetes.kind) ? "Instalando actualizaciones" : Updates.checking ? "Buscando actualizaciones…" : !Updates.checked ? "Todavía no se ha comprobado" : Updates.count > 0 ? "Hay actualizaciones disponibles" : "Está todo actualizado"
+                    text: root.busy && root.kinds.includes(Paquetes.kind) ? L10n.t("Instalando actualizaciones") : Updates.checking ? L10n.t("Buscando actualizaciones…") : !Updates.checked ? L10n.t("Todavía no se ha comprobado") : Updates.count > 0 ? L10n.t("Hay actualizaciones disponibles") : L10n.t("Está todo actualizado")
                     font: Fluent.font(20, Font.DemiBold)
                     elide: Text.ElideRight
                 }
                 StyledText {
                     width: parent.width
-                    text: Updates.checked ? `Última comprobación: ${Medidas.dateTime(Updates.checkedAt)}` : "Consulta los repositorios de pacman y el AUR"
+                    text: Updates.checked ? L10n.t("Última comprobación: %1").arg(Medidas.dateTime(Updates.checkedAt)) : L10n.t("Consulta los repositorios de pacman y el AUR")
                     color: Fluent.text2
                     elide: Text.ElideRight
                 }
@@ -105,12 +108,14 @@ PageBase {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 disabled: Updates.checking || root.busy
-                text: Updates.count > 0 ? "Instalar todas" : "Buscar actualizaciones"
+                text: Updates.count > 0 ? L10n.t("Instalar todas") : L10n.t("Buscar actualizaciones")
                 onClicked: {
                     if (Updates.count > 0)
                         root.install(root.repo.length === 0 ? "aur" : root.aur.length > 0 ? "todo" : "repos");
-                    else
+                    else {
                         Updates.check();
+                        Dots.check();
+                    }
                 }
             }
         }
@@ -120,28 +125,28 @@ PageBase {
         InfoBar {
             visible: Updates.error !== ""
             severity: "error"
-            title: "No se pudo comprobar"
+            title: L10n.t("No se pudo comprobar")
             message: Updates.error
         }
         InfoBar {
             visible: Updates.needsReboot
             severity: "warning"
-            title: "Reinicio pendiente"
-            message: "El kernel se ha actualizado y sigues usando el anterior. Hasta que reinicies, puede que no carguen algunos dispositivos nuevos."
+            title: L10n.t("Reinicio pendiente")
+            message: L10n.t("El kernel se ha actualizado y sigues usando el anterior. Hasta que reinicies, puede que no carguen algunos dispositivos nuevos.")
         }
 
         Expander {
             visible: root.repo.length > 0
             icon: "deployed_code"
-            label: root.repo.length === 1 ? "1 paquete de los repositorios" : `${root.repo.length} paquetes de los repositorios`
-            subtext: "Oficiales de Arch y CachyOS"
+            label: root.repo.length === 1 ? L10n.t("1 paquete de los repositorios") : L10n.t("%1 paquetes de los repositorios").arg(root.repo.length)
+            subtext: L10n.t("Oficiales de Arch y CachyOS")
             open: root.repo.length <= 12
             trailing: [
                 TextButton {
                     visible: root.aur.length > 0
                     type: TextButton.Tonal
                     disabled: root.busy
-                    text: "Instalar solo estos"
+                    text: L10n.t("Instalar solo estos")
                     onClicked: root.install("repos")
                 }
             ]
@@ -155,15 +160,15 @@ PageBase {
         Expander {
             visible: root.aur.length > 0
             icon: "group_work"
-            label: root.aur.length === 1 ? "1 paquete del AUR" : `${root.aur.length} paquetes del AUR`
-            subtext: "Los mantiene la comunidad; revísalos antes de instalar"
+            label: root.aur.length === 1 ? L10n.t("1 paquete del AUR") : L10n.t("%1 paquetes del AUR").arg(root.aur.length)
+            subtext: L10n.t("Los mantiene la comunidad; revísalos antes de instalar")
             open: root.aur.length <= 12
             trailing: [
                 TextButton {
                     visible: root.repo.length > 0
                     type: TextButton.Tonal
                     disabled: root.busy
-                    text: "Instalar solo estos"
+                    text: L10n.t("Instalar solo estos")
                     onClicked: root.install("aur")
                 }
             ]
@@ -178,36 +183,42 @@ PageBase {
         InfoBar {
             visible: Updates.waiting.length > 0
             severity: "warning"
-            title: Updates.waiting.length === 1 ? "1 paquete retenido" : `${Updates.waiting.length} paquetes retenidos`
-            message: `${Updates.waiting.map(u => u.name).join(", ")}. Una versión más nueva puede quitar piezas que usan tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal: espera a que los dots la admitan.`
+            title: Updates.waiting.length === 1 ? L10n.t("1 paquete retenido") : L10n.t("%1 paquetes retenidos").arg(Updates.waiting.length)
+            message: L10n.t("%1. Una versión más nueva puede quitar piezas que usan tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal: espera a que los dots la admitan.").arg(Updates.waiting.map(u => u.name).join(", "))
         }
 
         SectionHeader {
-            text: "Más opciones"
+            text: L10n.t("Apariencia y shell")
+        }
+
+        DotsCard {}
+
+        SectionHeader {
+            text: L10n.t("Más opciones")
         }
 
         Card {
             visible: Updates.count > 0
             icon: "refresh"
-            label: "Volver a buscar"
+            label: L10n.t("Volver a buscar")
 
             TextButton {
                 type: TextButton.Tonal
                 disabled: Updates.checking || root.busy
-                text: "Buscar actualizaciones"
+                text: L10n.t("Buscar actualizaciones")
                 onClicked: Updates.check()
             }
         }
         NavRow {
             icon: "history"
-            text: "Historial de actualizaciones"
-            subtext: "Lo que ha instalado, actualizado y quitado pacman"
+            text: L10n.t("Historial de actualizaciones")
+            subtext: L10n.t("Lo que ha instalado, actualizado y quitado pacman")
             onClicked: root.nState.openSubPage("act.historial")
         }
         NavRow {
             icon: "tune"
-            text: "Opciones avanzadas"
-            subtext: "Servidores, paquetes huérfanos, extensiones y firmware"
+            text: L10n.t("Opciones avanzadas")
+            subtext: L10n.t("Puntos de restauración, firmware, servidores y paquetes huérfanos")
             onClicked: root.nState.openSubPage("act.avanzadas")
         }
     }
@@ -224,7 +235,7 @@ PageBase {
         label: modelData.name
 
         StyledText {
-            text: row.done ? "Instalado" : row.now ? "Instalando…" : `${row.modelData.old}  →  ${row.modelData.new === "latest-commit" ? "última versión" : row.modelData.new}`
+            text: row.done ? L10n.t("Instalado") : row.now ? L10n.t("Instalando…") : `${row.modelData.old}  →  ${row.modelData.new === "latest-commit" ? L10n.t("última versión") : row.modelData.new}`
             color: row.done ? Fluent.success : Fluent.text2
             font: Fluent.font(12)
         }
