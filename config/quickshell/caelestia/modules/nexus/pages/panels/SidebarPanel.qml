@@ -1,0 +1,53 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick
+import QtQuick.Layouts
+import Caelestia.Config
+import Caelestia.I18n
+import qs.modules.nexus.common
+import qs.modules.nexus.controls
+import qs.modules.nexus.fluent
+
+PageBase {
+    id: root
+
+    title: Es.tr("Sidebar")
+    isSubPage: true
+
+    ColumnLayout {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        width: root.cappedWidth
+        spacing: 4
+
+        SectionHeader {
+            first: true
+            text: Es.tr("General")
+        }
+
+        ToggleRow {
+            first: true
+            text: Es.trCtx("Enabled", "toggle label")
+            checked: Config.sidebar.enabled
+            onToggled: GlobalConfig.sidebar.enabled = checked
+        }
+
+        ToggleRow {
+            text: Es.tr("Show on hover")
+            subtext: Es.tr("Reveal when the cursor reaches the screen edge")
+            checked: Config.sidebar.showOnHover
+            onToggled: GlobalConfig.sidebar.showOnHover = checked
+        }
+
+        StepperRow {
+            last: true
+            label: Es.tr("Drag threshold")
+            subtext: Es.tr("Pixels dragged before the sidebar opens")
+            value: Config.sidebar.dragThreshold
+            from: 0
+            to: 200
+            stepSize: 5
+            onMoved: v => GlobalConfig.sidebar.dragThreshold = v
+        }
+    }
+}

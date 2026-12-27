@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+image="$HOME/.local/opt/waywallen/Waywallen.AppImage"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/waywallen-appimage"
+key=$(stat -Lc '%i-%s-%Y' -- "$image")
+release="$cache/$key"
+mkdir -p -- "$cache"
+if [[ ! -x "$release/squashfs-root/usr/bin/waywallen-switch" ]]; then
+    exec 9>"$cache/extract.lock"
+    flock 9
+    if [[ ! -x "$release/squashfs-root/usr/bin/waywallen-switch" ]]; then
+        stage=$(mktemp -d "$cache/extract.XXXXXXXX")
+        (
+            cd "$stage"
+            "$image" --appimage-extract >/dev/null
+        )
+        mv -T -- "$stage" "$release"
+    fi
+    flock -u 9
+    exec 9>&-
+fi
+appdir="$release/squashfs-root/usr"
+export LD_LIBRARY_PATH="$appdir/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$appdir/bin/waywallen-switch" "$@"

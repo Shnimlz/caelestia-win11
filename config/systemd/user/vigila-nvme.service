@@ -1,0 +1,8 @@
+[Unit]
+Description=Revisa la salud de la NVMe y de Btrfs
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/vigila-nvme
+Nice=19
+IOSchedulingClass=idle

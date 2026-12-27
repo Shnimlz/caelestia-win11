@@ -1,0 +1,20 @@
+{
+    "name": "aero",
+    "displayName": "Aero",
+    "author": "shni",
+    "version": "1.0.0",
+    "api": 1,
+    "icon": "window",
+    "description": "Nostalgia de Windows con miniaturas vivas: Flip 3D, Alt+Tab, Peek, minimizar con lámpara mágica, salvapantallas clásicos y pantalla de bienvenida.",
+    "license": "GPL-3.0-only",
+    "permissions": ["hyprland", "processes"],
+    "categories": ["desktop", "appearance"],
+    "tags": ["windows", "aero", "flip3d", "alt-tab", "screensaver"],
+    "settings": "settings.qml",
+    "entryPoints": [
+        {
+            "type": "custom",
+            "source": "Aero.qml"
+        }
+    ]
+}

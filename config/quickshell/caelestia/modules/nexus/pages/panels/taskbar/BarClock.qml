@@ -1,0 +1,48 @@
+pragma ComponentBehavior: Bound
+
+import QtQuick.Layouts
+import Caelestia.Config
+import Caelestia.I18n
+import qs.modules.nexus.common
+import qs.modules.nexus.controls
+import qs.modules.nexus.fluent
+
+PageBase {
+    id: root
+
+    title: Es.tr("Clock")
+    isSubPage: true
+
+    ColumnLayout {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        width: root.cappedWidth
+        spacing: 4
+
+        ToggleRow {
+            first: true
+            text: Es.trCtx("Background", "taskbar clock: draw a background behind the clock")
+            checked: Config.bar.clock.background
+            onToggled: GlobalConfig.bar.clock.background = checked
+        }
+
+        ToggleRow {
+            text: Es.tr("Show date")
+            checked: Config.bar.clock.showDate
+            onToggled: GlobalConfig.bar.clock.showDate = checked
+        }
+
+        ToggleRow {
+            text: Es.tr("Show icon")
+            checked: Config.bar.clock.showIcon
+            onToggled: GlobalConfig.bar.clock.showIcon = checked
+        }
+
+        ToggleRow {
+            last: true
+            text: Es.tr("Show seconds")
+            checked: Config.bar.clock.showSeconds
+            onToggled: GlobalConfig.bar.clock.showSeconds = checked
+        }
+    }
+}

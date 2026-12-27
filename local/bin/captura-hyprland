@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-region}" in
+    region)
+        geometry=$(slurp) || exit 0
+        [[ -n "$geometry" ]] || exit 0
+        args=(-g "$geometry")
+        ;;
+    ventana)
+        geometry=$(hyprctl -j activewindow | jq -er '
+            select(.at and .size and (.size[0] > 0) and (.size[1] > 0))
+            | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"') || exit 0
+        args=(-g "$geometry")
+        ;;
+    pantalla)
+        output=$(hyprctl -j monitors | jq -er '.[] | select(.focused) | .name') || exit 0
+        args=(-o "$output")
+        ;;
+    *)
+        printf 'Uso: %s [region|ventana|pantalla]\n' "$0" >&2
+        exit 2
+        ;;
+esac
+
+capture=$(mktemp --suffix=.png)
+trap 'unlink -- "$capture"' EXIT
+grim "${args[@]}" "$capture"
+wl-copy --type image/png < "$capture"

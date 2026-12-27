@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -e
+image="$HOME/.local/opt/waywallen/Waywallen.AppImage"
+if [[ ! -e /usr/lib/libfuse.so.2 ]]; then
+    export APPIMAGE_EXTRACT_AND_RUN=1
+fi
+exec "$image" "$@"

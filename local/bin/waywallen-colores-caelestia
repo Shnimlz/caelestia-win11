@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Use the active Waywallen wallpaper as Caelestia's palette source."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import tomllib
+from urllib.parse import unquote, urlparse
+
+home = Path.home()
+config = Path(os.environ.get("XDG_CONFIG_HOME", home / ".config")) / "waywallen/config.toml"
+switcher = home / ".local/bin/waywallen-switch"
+daemon = "org.waywallen.waywallen.Daemon"
+data = Path(os.environ.get("XDG_DATA_HOME", home / ".local/share"))
+scene_renderer = data / "waywallen/plugins/org.waywallen.open-wallpaper-engine/bin/owe-scene"
+
+def switch(*args):
+    output = subprocess.check_output([switcher, "--timeout", "3", "--json", *args],
+                                     stderr=subprocess.PIPE, timeout=10)
+    return json.loads(output)
+
+def wallpaper_id(settings, displays):
+    display = next((entry for entry in displays if entry["name"] == "HDMI-A-1"),
+                   next(iter(displays), {}))
+    canvas = settings.get("canvas", {}).get(display.get("canvas_id"), {})
+    local = settings.get("display", {}).get(display.get("settings_key"), {})
+    return (canvas.get("last_wallpaper") or local.get("last_wallpaper")
+            or settings.get("global", {}).get("last_wallpaper"))
+
+def local_file(value):
+    if not value:
+        return None
+    uri = urlparse(value)
+    if uri.scheme == "file" and uri.netloc in ("", "localhost"):
+        value = unquote(uri.path)
+    elif uri.scheme:
+        return None
+    file = Path(value)
+    return file if file.is_absolute() and file.is_file() else None
+
+def catalog_source(wallpaper):
+    entry = switch("wallpaper", "get", wallpaper)["wallpaper"]
+    preview = local_file(entry.get("preview"))
+    resource = local_file(entry.get("resource"))
+    source = (resource or preview) if entry.get("type") == "image" else (preview or resource)
+    if source is None:
+        raise ValueError(f"Waywallen no devolvió una imagen, video o miniatura local para {wallpaper}")
+    return source
+
+def scene_processes():
+    owner = subprocess.check_output(
+        ["busctl", "--user", "--json=short", "call", "org.freedesktop.DBus",
+         "/org/freedesktop/DBus", "org.freedesktop.DBus", "GetConnectionUnixProcessID", "s", daemon],
+        stderr=subprocess.PIPE, timeout=3,
+    )
+    pid = str(json.loads(owner)["data"][0])
+    children = subprocess.run(["ps", "--ppid", pid, "-o", "pid=,comm="],
+                              capture_output=True, text=True, timeout=3, check=False)
+    return [pid for pid, name in (line.split() for line in children.stdout.splitlines())
+            if name == "owe-scene"]
+
+def scene_preview(pid):
+    try:
+        proc = Path("/proc") / pid
+        args = [os.fsdecode(arg) for arg in (proc / "cmdline").read_bytes().split(b"\0")]
+        if Path(args[0]).resolve() != scene_renderer.resolve() or "--path" not in args:
+            return None
+        resource = local_file(args[args.index("--path") + 1])
+        if resource is None:
+            return None
+        project = resource.parent.resolve()
+        metadata = json.loads((project / "project.json").read_bytes())
+        preview = (project / metadata.get("preview", "")).resolve()
+        if preview.is_relative_to(project) and preview.is_file():
+            return preview
+    except (OSError, ValueError, IndexError, AttributeError, TypeError):
+        return None
+    return None
+
+def update(source):
+    subprocess.run(["caelestia", "wallpaper", "-f", str(source)], check=True, timeout=30)
+    scheme = subprocess.check_output(["caelestia", "scheme", "get", "-n"], text=True, timeout=10)
+    if scheme.strip() != "dynamic":
+        subprocess.run(["caelestia", "scheme", "set", "-n", "dynamic"], check=True, timeout=30)
+    print(f"Paleta de Caelestia actualizada desde {source}", flush=True)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--once", action="store_true")
+    args = parser.parse_args()
+    signature = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
+    runtime = os.environ.get("XDG_RUNTIME_DIR")
+    socket = Path(runtime) / "hypr" / signature / ".socket.sock" if signature and runtime else None
+    if not args.once:
+        if socket is None:
+            sys.exit("Ejecuta el monitor desde la sesión de Hyprland o usa --once.")
+        for _ in range(15):
+            if socket.is_socket():
+                break
+            time.sleep(1)
+
+    applied = None
+    checked = None
+    active = None
+    displays = []
+    known_wallpaper = None
+    saved_source = None
+    last_error = None
+    while args.once or socket.exists():
+        try:
+            changed = config.stat().st_mtime_ns
+            if changed != checked:
+                with config.open("rb") as stream:
+                    settings = tomllib.load(stream)
+                displays = switch("display", "list").get("displays", [])
+                active = wallpaper_id(settings, displays)
+                checked = changed
+
+            # The GUI can close before Waywallen saves the ID of a running scene.
+            scenes = scene_processes() if len(displays) == 1 else []
+            if len(scenes) <= 1:
+                source = scene_preview(scenes[0]) if scenes else None
+                if source is None:
+                    if active != known_wallpaper:
+                        saved_source = catalog_source(active) if active else None
+                        known_wallpaper = active
+                    source = saved_source
+                source = source.resolve() if source is not None else None
+                if source is not None and source != applied:
+                    update(source)
+                    applied = source
+            if args.once:
+                sys.exit(0 if applied else "Waywallen no tiene un wallpaper activo.")
+            last_error = None
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+            message = getattr(error, "stderr", None) or str(error)
+            if isinstance(message, bytes):
+                message = message.decode(errors="replace").strip()
+            if message != last_error:
+                print(message, file=sys.stderr, flush=True)
+                last_error = message
+            if args.once:
+                sys.exit(1)
+        time.sleep(5)
+
+if __name__ == "__main__":
+    main()
