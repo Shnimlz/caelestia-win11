@@ -74,8 +74,8 @@ actualizaciones)
     kernel=$([ -d "/usr/lib/modules/$(uname -r)" ] && echo false || echo true)
     { printf '%s\n' "$a" | sed 's/$/\trepo/'; printf '%s\n' "$b" | sed 's/$/\taur/'; } |
         jq -Rn --arg err "$err" --argjson kernel "$kernel" '{error:$err,reiniciar:$kernel,lista:[inputs|split("\t")|select(.[0]!="")|(.[0]|split(" ")) as $p|{name:$p[0],old:$p[1],new:$p[3],aur:(.[1]=="aur")}]}' ;;
-reinicio)
-    jq -n --argjson r "$([ -d "/usr/lib/modules/$(uname -r)" ] && echo false || echo true)" '{reiniciar:$r}' ;;
+reinicio) # y cuándo cambió por última vez lo que hay instalado
+    jq -n --argjson r "$([ -d "/usr/lib/modules/$(uname -r)" ] && echo false || echo true)" --argjson c "$(stat -c %Y /var/lib/pacman/local 2>/dev/null || echo 0)" '{reiniciar:$r,cambio:$c}' ;;
 historial)
     tail -n 6000 /var/log/pacman.log 2>/dev/null | sed -nE 's/^\[([^]]+)\] \[ALPM\] (upgraded|installed|removed|downgraded) ([^ ]+) \((.*)\)$/\1\t\2\t\3\t\4/p' | tail -n 400 |
         jq -Rn '[inputs|split("\t")|{fecha:.[0],tipo:.[1],name:.[2],version:.[3]}]|reverse' ;;
@@ -84,8 +84,11 @@ hora)
 zonas) timedatectl list-timezones 2>/dev/null | jq -Rn '[inputs]' ;;
 fuentes) fc-list : family 2>/dev/null | sed 's/,.*//' | sort -u | jq -Rn '[inputs|select(.!="" and (startswith(".")|not))]' ;;
 red)
-    ip -j addr 2>/dev/null | jq --arg gw "$(ip route show default 2>/dev/null | awk '{print $3; exit}')" --arg dns "$(awk '/^nameserver/{print $2}' /etc/resolv.conf 2>/dev/null | paste -sd' ')" \
-        '{gw:$gw,dns:($dns|split(" ")),lista:[.[]|select(.ifname!="lo")|{name:.ifname,estado:.operstate,mac:.address,mtu:.mtu,ip:[.addr_info[]?|select(.scope=="global")|"\(.local)/\(.prefixlen)"]}]}' ;;
+    r=/etc/resolv.conf; [ -r /run/systemd/resolve/resolv.conf ] && r=/run/systemd/resolve/resolv.conf
+    gestor=""; for g in NetworkManager systemd-networkd iwd dhcpcd connman; do [ "$(activo $g)" = true ] && gestor=$g && break; done
+    ip -j addr 2>/dev/null | jq --arg gw "$(ip route show default 2>/dev/null | awk '{print $3; exit}')" --arg dns "$(awk '/^nameserver/{print $2}' "$r" 2>/dev/null | paste -sd' ')" \
+        --arg def "$(ip route show default 2>/dev/null | awk '{for(i=1;i<NF;i++) if($i=="dev"){print $(i+1); exit}}')" --arg gestor "$gestor" \
+        '{gw:$gw,def:$def,gestor:$gestor,dns:($dns|split(" ")|map(select(.!=""))),lista:[.[]|select(.ifname!="lo")|{name:.ifname,estado:.operstate,mac:.address,mtu:.mtu,ip:[.addr_info[]?|select(.scope=="global")|"\(.local)/\(.prefixlen)"]}]}' ;;
 camara)
     d=$(for v in /dev/video*; do [ -e "$v" ] && printf '%s\t%s\n' "$v" "$(cat /sys/class/video4linux/"${v##*/}"/name 2>/dev/null)"; done | jq -Rn '[inputs|split("\t")|{dev:.[0],name:.[1]}]')
     u=$(for p in /proc/[0-9]*; do ls -l "$p/fd" 2>/dev/null | grep -q '/dev/video' && cat "$p/comm"; done | sort -u | jq -Rn '[inputs]')

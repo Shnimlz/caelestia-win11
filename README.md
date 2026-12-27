@@ -28,8 +28,11 @@ La ventana de ajustes de Windows 11, pero con cosas de Linux que funcionan de ve
 | Privacidad y seguridad | Cortafuegos, arranque seguro, cifrado, SSH, y quién usa el micrófono o la cámara |
 | Linux Update | Repositorios y AUR, historial, huérfanos, firmware |
 
-Lo que necesita permisos (instalar, desinstalar, cambiar la contraseña…) se abre en tu terminal, a la vista.
-La ventana nunca pide ni guarda contraseñas de administrador.
+Actualizar y desinstalar se hace en la propia ventana, con su progreso. La contraseña la pide el cuadro del
+sistema (polkit): la ventana nunca la ve. Si reinicias el shell a mitad, `pacman` sigue y el panel vuelve a
+engancharse.
+
+<a href="media/actualizar.mp4"><img src="media/actualizar.webp" alt="Linux Update instalando paquetes con su progreso" width="100%"></a>
 
 | | |
 |---|---|
@@ -73,8 +76,13 @@ El resto son los de [Caelestia](https://github.com/caelestia-dots/caelestia), en
 ## Instalar
 
 Probado en CachyOS con Hyprland 0.57 (configuración en Lua), Quickshell 0.3.2 y
-`caelestia-shell-plugins-git` 2.5.0.r326. Con otra versión del shell puede fallar: los archivos de
-`config/quickshell` sustituyen a los del paquete.
+`caelestia-shell-plugins-git` 2.5.0.r326.
+
+> [!WARNING]
+> **No funciona con versiones posteriores del shell.** Después de r326, Caelestia movió los colores a otro
+> módulo (`Colours` ya no está en `qs.services`) y los archivos de `config/quickshell`, que sustituyen a los del
+> paquete, no cargarían. Linux Update retiene esos paquetes (`modules/nexus/retenidos`); no los actualices tampoco
+> desde la terminal.
 
 ```bash
 git clone <este repositorio> ~/Github/caelestia-win11
@@ -111,6 +119,7 @@ config/quickshell/caelestia/   lo que cambia del shell (el resto se enlaza al pa
     controls/  common/         controles y tarjetas
     pages/                     una por sección
     datos.sh                   lee el sistema; no cambia nada
+    paquetes.sh                instala y quita paquetes, con pkexec
   modules/launcher/            menú Inicio
   modules/bar/                 barra de tareas y vistas previas
 config/caelestia/              ajustes del shell y de Hyprland propios
@@ -125,6 +134,9 @@ claves y correos antes de publicar.
 
 ## Límites conocidos
 
+- Wi-Fi, Ethernet y modo avión necesitan NetworkManager. Con systemd-networkd o iwd solo se ve la conexión.
+- Al instalar, `pacman` responde solo con sus opciones por defecto. Si hay un conflicto que exige elegir, se
+  detiene sin cambiar nada y hay que resolverlo en la terminal.
 - Los textos están en español; el resto del shell sigue en inglés porque aún no trae traducciones.
 - La luz nocturna y los filtros de color usan un sombreador de pantalla: apágalos para jugar.
 - Hyprland no ejecuta los programas de `autostart` por sí solo; la página de Inicio de sesión lo avisa.

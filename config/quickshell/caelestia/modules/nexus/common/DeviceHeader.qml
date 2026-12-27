@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
+import Quickshell
 import Caelestia.Config
 import qs.services
 import qs.utils
@@ -16,6 +17,8 @@ Item {
 
     required property NexusState nState
     property bool showActions: true
+
+    Component.onCompleted: Net.refresh()
 
     Layout.fillWidth: true
     Layout.bottomMargin: 20
@@ -70,8 +73,8 @@ Item {
 
         Badge {
             icon: "network"
-            title: Nmcli.activeEthernet ? "Ethernet" : Nmcli.active?.ssid ?? "Red"
-            line: Nmcli.activeEthernet || Nmcli.active ? "Conectado" : "Sin conexión"
+            title: Net.wired ? "Ethernet" : Nmcli.active?.ssid ?? Net.kind
+            line: Net.online ? "Conectado" : "Sin conexión"
             onClicked: root.nState.open("network")
         }
 
@@ -89,10 +92,10 @@ Item {
         property string value
 
         title: "Cambiar el nombre de este equipo"
-        message: "Puedes usar letras, números y guiones. Hyprland te pedirá la contraseña para guardarlo."
+        message: "Puedes usar letras, números y guiones. El sistema te pedirá la contraseña."
         acceptLabel: "Cambiar"
         acceptAllowed: /^[A-Za-z0-9]([A-Za-z0-9-]{0,62}[A-Za-z0-9])?$/.test(value) && value !== SysInfo.hostname
-        onAccepted: Terminal.run(`hostnamectl hostname '${value}'`, `Nuevo nombre: ${value}`)
+        onAccepted: Quickshell.execDetached(["hostnamectl", "hostname", value])
         content: StyledTextField {
             text: SysInfo.hostname
             onTextChanged: rename.value = text

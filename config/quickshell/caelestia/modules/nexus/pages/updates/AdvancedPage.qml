@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Io
 import Caelestia.Plugins
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
@@ -9,6 +10,35 @@ PageBase {
     id: root
 
     title: "Opciones avanzadas"
+
+    Process {
+        id: orphans
+
+        function reload(): void {
+            running = true;
+        }
+
+        command: [Paquetes.script, "huerfanos"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                ask.list = JSON.parse(text).lista;
+                ask.open = true;
+            }
+        }
+    }
+
+    ContentDialog {
+        id: ask
+
+        property var list: []
+
+        title: list.length === 0 ? "No hay paquetes huérfanos" : list.length === 1 ? "¿Quitar 1 paquete huérfano?" : `¿Quitar ${list.length} paquetes huérfanos?`
+        message: list.length === 0 ? "Todas las dependencias instaladas las usa alguien." : `${list.map(p => p.name).join(", ")}.\n\nSe liberarán ${Medidas.bytes(list.reduce((a, p) => a + p.size, 0))}.`
+        acceptLabel: list.length > 0 ? "Quitar" : ""
+        cancelLabel: list.length > 0 ? "Cancelar" : "Cerrar"
+        accentCancel: true
+        onAccepted: Paquetes.start("huerfanos")
+    }
 
     PageColumn {
         page: root
@@ -21,6 +51,11 @@ PageBase {
             onToggled: Plugins.autoUpdate = checked
         }
 
+        TransactionCard {
+            Layout.topMargin: 16
+            kinds: ["huerfanos", "espejos"]
+        }
+
         SectionHeader {
             text: "Mantenimiento"
         }
@@ -30,14 +65,14 @@ PageBase {
             label: "Elegir los servidores más rápidos"
             subtext: "Mide los espejos de Arch y CachyOS y los ordena"
             action: "Medir"
-            command: "if command -v cachyos-rate-mirrors >/dev/null; then sudo cachyos-rate-mirrors; else echo 'Hace falta cachyos-rate-mirrors'; fi"
+            onRun: Paquetes.start("espejos")
         }
         Task {
             icon: "cleaning_services"
             label: "Quitar paquetes huérfanos"
             subtext: "Dependencias que ya no usa nadie. Verás la lista antes de confirmar."
             action: "Revisar"
-            command: "o=$(pacman -Qdtq); if [ -n \"$o\" ]; then sudo pacman -Rns $o; else echo 'No hay paquetes huérfanos.'; fi"
+            onRun: orphans.reload()
         }
         Task {
             icon: "difference"
@@ -61,10 +96,13 @@ PageBase {
         property string action
         property string command
 
+        signal run
+
         TextButton {
             type: TextButton.Tonal
+            disabled: Paquetes.running
             text: task.action
-            onClicked: Terminal.run(task.command, task.label)
+            onClicked: task.command ? Terminal.run(task.command, task.label) : task.run()
         }
     }
 }

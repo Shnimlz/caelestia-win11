@@ -14,10 +14,17 @@ PageBase {
 
     readonly property var wired: Nmcli.activeEthernet
     readonly property var wifi: Nmcli.active
-    readonly property bool online: !!wired || !!wifi
-    readonly property bool airplane: !Nmcli.wifiEnabled && !(Bluetooth.defaultAdapter?.enabled ?? false)
+    readonly property bool airplane: Net.managed && !Nmcli.wifiEnabled && !(Bluetooth.defaultAdapter?.enabled ?? false)
 
     title: "Red e Internet"
+
+    Timer {
+        running: root.visible
+        interval: 5000
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: Net.refresh()
+    }
 
     PageColumn {
         page: root
@@ -35,7 +42,7 @@ PageBase {
                 height: 72
                 sourceSize: Qt.size(144, 144)
                 source: Qt.resolvedUrl("../icons/network.svg")
-                opacity: root.online ? 1 : 0.35
+                opacity: Net.online ? 1 : 0.35
             }
 
             Column {
@@ -45,13 +52,13 @@ PageBase {
 
                 StyledText {
                     width: parent.width
-                    text: root.wired ? root.wired.connection || "Ethernet" : root.wifi?.ssid ?? "Sin conexión"
+                    text: Net.name
                     font: Fluent.font(20, Font.DemiBold)
                     elide: Text.ElideRight
                 }
                 StyledText {
                     width: parent.width
-                    text: root.online ? "Conectado, seguro" : "No estás conectado a ninguna red"
+                    text: Net.online ? Net.managed ? "Conectado" : `Conectado por ${Net.iface}` : "No estás conectado a ninguna red"
                     color: Fluent.text2
                 }
             }
@@ -61,11 +68,13 @@ PageBase {
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                visible: root.online
+                visible: Net.online
                 type: TextButton.Tonal
                 text: "Propiedades"
                 onClicked: {
-                    if (root.wired) {
+                    if (!Net.managed) {
+                        root.nState.openSubPage("red.estado");
+                    } else if (root.wired) {
                         root.nState.selectedEthernetInterface = root.wired.iface ?? root.wired.interface ?? "";
                         root.nState.openSubPage("red.ethernet");
                     } else {
@@ -77,21 +86,34 @@ PageBase {
             }
         }
 
+        InfoBar {
+            Layout.bottomMargin: 8
+            visible: !Net.managed
+            title: Net.manager ? `Tu red la lleva ${Net.manager}` : "NetworkManager no está en marcha"
+            message: "Desde aquí puedes ver la conexión, pero el Wi-Fi, la configuración de Ethernet y el modo avión necesitan NetworkManager."
+        }
+
         SwitchNavRow {
             icon: "wifi"
             label: "Wi-Fi"
-            subtext: Nmcli.wifiEnabled ? root.wifi ? `Conectado a ${root.wifi.ssid}` : "Conectarse, administrar redes conocidas" : "Desactivado"
-            checked: Nmcli.wifiEnabled
+            disabled: !Net.managed
+            switchDisabled: !Net.managed
+            subtext: !Net.managed ? "Necesita NetworkManager" : Nmcli.wifiEnabled ? root.wifi ? `Conectado a ${root.wifi.ssid}` : "Conectarse, administrar redes conocidas" : "Desactivado"
+            checked: Net.managed && Nmcli.wifiEnabled
             onToggled: v => Nmcli.enableWifi(v)
             onClicked: root.nState.openSubPage("red.wifi")
         }
 
         NavRow {
-            visible: Nmcli.hasAvailableEthernet
+            visible: Nmcli.hasAvailableEthernet || (!Net.managed && Net.wired)
             icon: "lan"
             text: "Ethernet"
-            subtext: root.wired ? "Conectado. Dirección IP, DNS y uso de datos" : "Cable desconectado"
+            subtext: !Net.managed ? `Conectado por ${Net.iface}. Dirección IP y DNS` : root.wired ? "Conectado. Dirección IP, DNS y uso de datos" : "Cable desconectado"
             onClicked: {
+                if (!Net.managed) {
+                    root.nState.openSubPage("red.estado");
+                    return;
+                }
                 const dev = root.wired ?? Nmcli.ethernetDevices.find(d => d.state !== "unavailable");
                 root.nState.selectedEthernetInterface = dev?.iface ?? dev?.interface ?? "";
                 root.nState.openSubPage("red.ethernet");
@@ -111,6 +133,7 @@ PageBase {
         ToggleRow {
             icon: "flight"
             text: "Modo avión"
+            disabled: !Net.managed
             subtext: "Apaga el Wi-Fi y el Bluetooth. El cable sigue funcionando."
             checked: root.airplane
             onToggled: {

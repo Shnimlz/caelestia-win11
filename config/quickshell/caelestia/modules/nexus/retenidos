@@ -1,0 +1,7 @@
+# Paquetes que Configuración no actualiza, uno por línea. Aparte de esto puedes instalarlos a mano.
+#
+# El shell de Caelestia posterior a 2.5.0.r326 quita `Colours` de qs.services (pasa a Caelestia.Scheme). Los
+# archivos de estos dots aún lo usan: con la versión nueva la barra no arrancaría. El cli va a juego con ella.
+caelestia-shell-plugins-git
+caelestia-shell-git
+caelestia-cli-git

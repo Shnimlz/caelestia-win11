@@ -571,7 +571,8 @@
         "vimKeybinds": false
     },
     "lock": {
-        "enableFprint": true,
+        "enableFaceAuth": false,
+        "enableFprint": false,
         "enabled": true,
         "hideNotifs": false,
         "maxFprintTries": 3,

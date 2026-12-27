@@ -69,6 +69,7 @@ PageBase {
         }
 
         ConnectedRect {
+            visible: Wallpapers.list.length > 0
             Layout.fillWidth: true
             implicitHeight: recent.implicitHeight + 62
             opacity: enabled ? 1 : 0.5

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Caelestia.Config
 import qs.utils
 import qs.modules.nexus.common
@@ -31,8 +32,21 @@ PageBase {
         cmd: "apps"
     }
 
+    Connections {
+        function onEnded(kind: string, ok: bool): void {
+            if (ok)
+                data.reload();
+        }
+
+        target: Paquetes
+    }
+
     PageColumn {
         page: root
+
+        TransactionCard {
+            kinds: ["quitar"]
+        }
 
         RowLayout {
             Layout.fillWidth: true
@@ -118,11 +132,10 @@ PageBase {
         TextButton {
             visible: !!row.pkg
             type: TextButton.Tonal
-            text: "Desinstalar"
+            disabled: Paquetes.running
+            text: Paquetes.running && Paquetes.targets.includes(row.pkg?.pkg) ? "Quitando…" : "Desinstalar"
             onClicked: {
-                ask.app = row.app;
-                ask.pkg = row.pkg.pkg;
-                ask.open = true;
+                ask.check(row.app, row.pkg.pkg);
             }
         }
     }
@@ -132,11 +145,39 @@ PageBase {
 
         property var app
         property string pkg
+        property var preview: null
+        readonly property var others: (preview?.lista ?? []).map(p => p.name).filter(n => n !== pkg)
+        readonly property real freed: (preview?.lista ?? []).reduce((a, p) => a + p.size, 0)
 
-        title: `¿Desinstalar ${app?.name ?? ""}?`
-        message: `Se quitará el paquete «${pkg}» y las dependencias que solo use él. La terminal te enseñará la lista y pedirá tu confirmación antes de tocar nada.`
+        function check(app: var, pkg: string): void {
+            ask.app = app;
+            ask.pkg = pkg;
+            preview = null;
+            open = true;
+            lookup.command = [Paquetes.script, "previa", pkg];
+            lookup.running = true;
+        }
+
+        title: preview?.error ? `No se puede desinstalar ${app?.name ?? ""}` : `¿Desinstalar ${app?.name ?? ""}?`
+        message: preview === null ? "Mirando qué más se quitaría…" : preview.error ? `Otros programas lo necesitan:\n\n${preview.error.split("\n").slice(1, 6).join("\n") || preview.error}` : `Se liberarán ${Medidas.bytes(freed)}. ${others.length === 0 ? `Solo se quita «${pkg}».` : `Con «${pkg}» se van ${others.length === 1 ? "una dependencia que ya no usaría nadie" : `${others.length} dependencias que ya no usaría nadie`}: ${others.slice(0, 12).join(", ")}${others.length > 12 ? "…" : ""}.`} Tus archivos y ajustes en tu carpeta personal se conservan.`
         acceptLabel: "Desinstalar"
+        acceptAllowed: preview !== null && !preview.error && !Paquetes.running
         accentCancel: true
-        onAccepted: Terminal.run(`sudo pacman -Rns '${pkg}'`, `Desinstalar ${app.name}`)
+        onAccepted: Paquetes.start("quitar", [pkg])
+
+        // Antes de preguntar se mira qué más se iría, sin tocar nada
+        Process {
+            id: lookup
+
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    try {
+                        ask.preview = JSON.parse(text);
+                    } catch (e) {
+                        ask.preview = { error: "No se pudo consultar a pacman", lista: [] };
+                    }
+                }
+            }
+        }
     }
 }
