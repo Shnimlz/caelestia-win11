@@ -179,7 +179,7 @@ PageBase {
             visible: Updates.waiting.length > 0
             severity: "warning"
             title: Updates.waiting.length === 1 ? "1 paquete retenido" : `${Updates.waiting.length} paquetes retenidos`
-            message: `${Updates.waiting.map(u => u.name).join(", ")}. La versión nueva del shell cambia piezas de las que dependen tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal hasta adaptar los dots.`
+            message: `${Updates.waiting.map(u => u.name).join(", ")}. Una versión más nueva puede quitar piezas que usan tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal: espera a que los dots la admitan.`
         }
 
         SectionHeader {

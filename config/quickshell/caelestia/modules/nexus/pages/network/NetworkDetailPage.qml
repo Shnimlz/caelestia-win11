@@ -383,8 +383,8 @@ PageBase {
 
                 shapeMorph: true
                 isRound: true
-                inactiveColour: Fluent.palette.m3primary
-                inactiveOnColour: Fluent.palette.m3onPrimary
+                inactiveColour: Fluent.palette.primary
+                inactiveOnColour: Fluent.palette.onPrimary
                 stateLayer.disabled: !root.ipLoaded || root.savingIp
 
                 implicitWidth: applyMetrics.width + Tokens.padding.extraLarge * 2

@@ -61,6 +61,7 @@ aero("SHIFT + SUPER + TAB", "aeroFlipPrev", { repeating = true })
 aero("SUPER + H", "aeroMinimize")
 aero("SUPER + SHIFT + H", "aeroRestore")
 aero("SUPER + ALT + D", "aeroDesktop")
+aero("SUPER + Period", "aeroEmoji") -- panel de emojis de Windows en vez de la lista de fuzzel
 
 -- Soltar la tecla elige la ventana. `transparent` hace falta porque Hyprland silencia los atajos de
 -- soltar SUPER en cuanto se usa otro atajo con esa tecla.

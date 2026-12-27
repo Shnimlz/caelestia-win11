@@ -2,6 +2,7 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Caelestia.Scheme
 import qs.services
 
 // Medidas y colores del menú Inicio de Windows 11 (WinUI 2, 100 % de escala). Sigue el modo claro u
@@ -9,7 +10,7 @@ import qs.services
 Singleton {
     id: root
 
-    readonly property bool light: Colours.light
+    readonly property bool light: (Colours.mode === Colours.Light)
 
     // Por encima de 0.82, o la regla de desenfoque de `caelestia-drawers` lo ignora
     readonly property color background: light ? Qt.rgba(0.953, 0.953, 0.953, 0.9) : Qt.rgba(0.141, 0.141, 0.141, 0.9)
@@ -28,7 +29,7 @@ Singleton {
     readonly property color hover: light ? Qt.rgba(0, 0, 0, 0.045) : Qt.rgba(1, 1, 1, 0.075)
     readonly property color pressed: light ? Qt.rgba(0, 0, 0, 0.025) : Qt.rgba(1, 1, 1, 0.042)
 
-    readonly property color accent: Colours.palette.m3primary
+    readonly property color accent: Colours.palette.primary
 
     // Segoe UI no es libre. Si algún día está instalada, o Selawik (su equivalente abierta, de la
     // propia Microsoft), se usa sola.

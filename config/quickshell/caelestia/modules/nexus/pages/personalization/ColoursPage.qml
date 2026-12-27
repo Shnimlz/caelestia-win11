@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.services
 import qs.modules.launcher.services
 import qs.modules.nexus.common
@@ -24,10 +25,11 @@ PageBase {
             neutral: "Neutro",
             monochrome: "Monocromo"
         })
-    readonly property bool dynamic: Schemes.currentScheme.startsWith("dynamic")
+    readonly property bool dynamic: Colours.scheme === "dynamic"
+
+    readonly property var flavours: [...([...Colours.schemes].find(s => s.name === "dynamic")?.flavours ?? [])]
 
     title: "Colores"
-    Component.onCompleted: Schemes.reload() // puede haber cambiado fuera de aquí
 
     PageColumn {
         page: root
@@ -51,12 +53,12 @@ PageBase {
             icon: "blur_on"
             text: "Efectos de transparencia"
             subtext: "Las ventanas y superficies parecen translúcidas"
-            checked: Colours.transparency.enabled
+            checked: GlobalConfig.appearance.transparency.enabled
             onToggled: GlobalConfig.appearance.transparency.enabled = checked
         }
 
         SliderRow {
-            visible: Colours.transparency.enabled
+            visible: GlobalConfig.appearance.transparency.enabled
             icon: "opacity"
             label: "Opacidad de los paneles"
             valueLabel: `${Math.round(value * 100)} %`
@@ -77,8 +79,7 @@ PageBase {
             current: root.dynamic ? "dynamic" : "manual"
             onChosen: v => {
                 if (v === "dynamic") {
-                    Quickshell.execDetached(["caelestia", "scheme", "set", "-n", "dynamic"]);
-                    Schemes.currentScheme = "dynamic default";
+                    Colours.setScheme("dynamic", root.flavours[0]?.flavour ?? "tonalspot");
                 } else {
                     root.nState.openSubPage("temas");
                 }
@@ -105,18 +106,17 @@ PageBase {
                 spacing: 8
 
                 Repeater {
-                    model: Object.keys(root.variants)
+                    model: root.flavours.map(f => f.flavour)
 
                     TextButton {
                         required property string modelData
 
                         type: TextButton.Tonal
                         isToggle: true
-                        checked: Schemes.currentVariant === modelData
-                        text: root.variants[modelData]
+                        checked: Colours.flavour === modelData
+                        text: root.variants[modelData] ?? modelData
                         onClicked: {
-                            Quickshell.execDetached(["caelestia", "scheme", "set", "-v", modelData]);
-                            Schemes.currentVariant = modelData;
+                            Colours.setFlavour(modelData);
                             internalChecked = Qt.binding(() => checked);
                         }
                     }
@@ -141,7 +141,7 @@ PageBase {
                 spacing: 4
 
                 Repeater {
-                    model: ["m3primary", "m3secondary", "m3tertiary", "m3primaryContainer", "m3secondaryContainer", "m3tertiaryContainer", "m3surfaceContainerHighest", "m3error"]
+                    model: ["primary", "secondary", "tertiary", "primaryContainer", "secondaryContainer", "tertiaryContainer", "surfaceContainerHighest", "error"]
 
                     Rectangle {
                         required property string modelData

@@ -64,7 +64,7 @@ ColumnLayout {
                 StyledText {
                     Layout.alignment: Qt.AlignRight
                     text: Nmcli.activeEthernet ? Es.trCtx("Connected", "ethernet link state") : Es.trCtx("Not connected", "ethernet link state")
-                    color: Nmcli.activeEthernet ? Fluent.palette.m3primary : Fluent.palette.m3outline
+                    color: Nmcli.activeEthernet ? Fluent.palette.primary : Fluent.palette.outline
                     font: Fluent.font(12)
                 }
 
@@ -73,7 +73,7 @@ ColumnLayout {
                     visible: Nmcli.activeEthernet && Nmcli.ethernetDataUsage.length > 0
                     // TRANSLATORS: %1 = data transferred, already formatted with a unit
                     text: Es.tr("Data usage: %1").arg(Nmcli.ethernetDataUsage)
-                    color: Fluent.palette.m3outline
+                    color: Fluent.palette.outline
                     font: Fluent.font(12)
                 }
             }
@@ -123,7 +123,7 @@ ColumnLayout {
                     implicitWidth: implicitHeight
                     implicitHeight: ethIcon.implicitHeight + Tokens.padding.small * 2
                     radius: Tokens.rounding.full
-                    color: ethRow.isConnected ? Fluent.palette.m3primaryContainer : Fluent.palette.m3surfaceContainerHighest
+                    color: ethRow.isConnected ? Fluent.palette.primaryContainer : Fluent.palette.surfaceContainerHighest
 
                     MaterialIcon {
                         id: ethIcon
@@ -131,7 +131,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         text: ethRow.isConnected ? "lan" : "settings_ethernet"
                         fill: text === "lan" ? 1 : 0
-                        color: ethRow.isConnected ? Fluent.palette.m3onPrimaryContainer : Fluent.palette.m3onSurfaceVariant
+                        color: ethRow.isConnected ? Fluent.palette.onPrimaryContainer : Fluent.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                         animate: true
                     }
@@ -153,7 +153,7 @@ ColumnLayout {
                     StyledText {
                         Layout.fillWidth: true
                         text: ethRow.isConnected ? ethRow.modelData.iface : Es.trCtx("Not connected • %1", "ethernet link state with interface name").arg(ethRow.modelData.iface)
-                        color: ethRow.isConnected ? Fluent.palette.m3primary : Fluent.palette.m3onSurfaceVariant
+                        color: ethRow.isConnected ? Fluent.palette.primary : Fluent.palette.onSurfaceVariant
                         font: Fluent.font(12)
                         elide: Text.ElideRight
                         animate: true
@@ -224,7 +224,7 @@ ColumnLayout {
 
                 MaterialIcon {
                     text: "chevron_right"
-                    color: Fluent.palette.m3onSurfaceVariant
+                    color: Fluent.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.small
                 }
             }
@@ -243,7 +243,7 @@ ColumnLayout {
         StyledText {
             Layout.alignment: Qt.AlignRight
             text: ethDetail.label
-            color: Fluent.palette.m3onSurfaceVariant
+            color: Fluent.palette.onSurfaceVariant
             font: Fluent.font(12)
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignRight
@@ -252,7 +252,7 @@ ColumnLayout {
         StyledText {
             Layout.alignment: Qt.AlignRight
             text: ethDetail.value
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(12)
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignRight

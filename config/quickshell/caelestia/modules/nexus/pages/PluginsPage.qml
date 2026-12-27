@@ -250,7 +250,7 @@ PageBase {
         //     Layout.alignment: Qt.AlignHCenter
         //     visible: root.allPlugins.length === 0
         //     text: Es.tr("No plugins found in %1").arg("~/.config/caelestia/plugins")
-        //     color: Fluent.palette.m3outline
+        //     color: Fluent.palette.outline
         //     font: Fluent.font(14)
         // }
 
@@ -329,13 +329,13 @@ PageBase {
                 Layout.fillWidth: true
                 first: true
                 text: Es.tr("Installed plugins")
-                color: Fluent.palette.m3onSurface
+                color: Fluent.palette.onSurface
                 font: Fluent.font(20, Font.DemiBold)
             }
 
             StyledText {
                 text: Es.tr("Update automatically")
-                color: Fluent.palette.m3onSurfaceVariant
+                color: Fluent.palette.onSurfaceVariant
                 font: Fluent.font(14)
             }
 
@@ -380,7 +380,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             visible: root.installedPlugins.length === 0 || root.shownInstalled.length === 0
             text: root.installedPlugins.length === 0 ? Es.tr("No plugins installed.") : Es.tr("No installed plugins match.")
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(14)
         }
 
@@ -391,7 +391,7 @@ PageBase {
         // Store
         SectionHeader {
             text: Es.tr("Browse plugins")
-            color: Fluent.palette.m3onSurface
+            color: Fluent.palette.onSurface
             font: Fluent.font(20, Font.DemiBold)
         }
 
@@ -400,7 +400,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             visible: PluginList.loading
             text: Es.tr("Loading plugins...")
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(14)
         }
 
@@ -409,7 +409,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             visible: PluginList.error.length > 0
             text: PluginList.fromCache ? Es.tr("Offline (%1) - showing the list from %2").arg(PluginList.error).arg(new Date(PluginList.fetchedAt).toLocaleString(Qt.locale(), Locale.ShortFormat)) : Es.tr("Could not load plugin list: %1").arg(PluginList.error)
-            color: Fluent.palette.m3error
+            color: Fluent.palette.error
             font: Fluent.font(14)
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
         }
@@ -419,7 +419,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             visible: !PluginList.loading && PluginList.error.length === 0 && root.storePlugins.length === 0
             text: Es.tr("No plugins available.")
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(14)
         }
 
@@ -428,7 +428,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             visible: Plugins.installError.length > 0
             text: Es.tr("Installation failed: %1").arg(Plugins.installError)
-            color: Fluent.palette.m3error
+            color: Fluent.palette.error
             font: Fluent.font(14)
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
         }
@@ -449,7 +449,7 @@ PageBase {
             StyledText {
                 Layout.fillWidth: true
                 text: root.query.length > 0 ? Es.tr("No plugins match “%1”.").arg(root.query) : Es.tr("No plugins to install in this category.")
-                color: Fluent.palette.m3outline
+                color: Fluent.palette.outline
                 font: Fluent.font(14)
                 wrapMode: Text.WordWrap
             }
@@ -520,7 +520,7 @@ PageBase {
         //         first: index === 0
         //         last: index === root.issueList.length - 1
         //         icon: "error"
-        //         iconColour: Fluent.palette.m3error
+        //         iconColour: Fluent.palette.error
         //         label: modelData.name || modelData.dir
         //         subtext: modelData.error
         //     }
@@ -533,12 +533,13 @@ PageBase {
         property alias plugins: model.values
 
         Layout.fillWidth: true
-        implicitHeight: animatedContentHeight
+        implicitHeight: contentHeight
 
         cellWidth: 300 // Minimum cell width, elements stretch to fill complete view width
+        fillWidth: true
         rowSpacing: Tokens.spacing.large
         columnSpacing: Tokens.spacing.large
-        estimatedRowHeight: 426 // Height per plugin card with default tokens and 2 line description, at nexus initial size
+        estimatedItemHeight: 426 // Height per plugin card with default tokens and 2 line description, at nexus initial size
 
         asynchronous: true
         cacheBuffer: 400
@@ -548,9 +549,7 @@ PageBase {
         stiffness: 380
         damping: 0.8
 
-        enterDuration: Tokens.anim.durations.expressiveDefaultEffects
         removeDuration: Tokens.anim.durations.expressiveDefaultEffects
-        easing: Tokens.anim.expressiveDefaultEffects
 
         useCustomViewport: true
         viewport: {
@@ -599,10 +598,10 @@ PageBase {
         implicitWidth: chipRow.implicitWidth + Tokens.padding.medium * 2
         implicitHeight: chipRow.implicitHeight + Tokens.padding.extraSmall * 2
         radius: Tokens.rounding.full
-        color: chip.selected ? Fluent.palette.m3secondaryContainer : Fluent.tPalette.m3surfaceContainer
+        color: chip.selected ? Fluent.palette.secondaryContainer : Fluent.tPalette.surfaceContainer
 
         StateLayer {
-            color: chip.selected ? Fluent.palette.m3onSecondaryContainer : Fluent.palette.m3onSurface
+            color: chip.selected ? Fluent.palette.onSecondaryContainer : Fluent.palette.onSurface
             onClicked: chip.clicked()
         }
 
@@ -616,21 +615,21 @@ PageBase {
             MaterialIcon {
                 visible: chip.icon.length > 0
                 text: chip.icon
-                color: chip.selected ? Fluent.palette.m3onSecondaryContainer : Fluent.palette.m3onSurfaceVariant
+                color: chip.selected ? Fluent.palette.onSecondaryContainer : Fluent.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.small
                 fill: chip.selected ? 1 : 0
             }
 
             StyledText {
                 text: chip.text
-                color: chip.selected ? Fluent.palette.m3onSecondaryContainer : Fluent.palette.m3onSurface
+                color: chip.selected ? Fluent.palette.onSecondaryContainer : Fluent.palette.onSurface
                 font: Fluent.font(14, Font.DemiBold)
             }
 
             StyledText {
                 visible: chip.count >= 0
                 text: chip.count
-                color: chip.selected ? Fluent.palette.m3onSecondaryContainer : Fluent.palette.m3outline
+                color: chip.selected ? Fluent.palette.onSecondaryContainer : Fluent.palette.outline
                 font: Fluent.font(12)
                 opacity: 0.8
             }
@@ -659,7 +658,7 @@ PageBase {
             Layout.fillWidth: true
             implicitHeight: Math.round(width * 0.36)
             radius: Tokens.rounding.extraLarge
-            color: Fluent.layer(Fluent.palette.m3surfaceContainerHighest, 2)
+            color: Fluent.layer(Fluent.palette.surfaceContainerHighest, 2)
 
             ListView {
                 id: slides
@@ -698,15 +697,15 @@ PageBase {
 
                             GradientStop {
                                 position: 0
-                                color: Qt.alpha(Fluent.palette.m3surface, 0.94)
+                                color: Qt.alpha(Fluent.palette.surface, 0.94)
                             }
                             GradientStop {
                                 position: 0.45
-                                color: Qt.alpha(Fluent.palette.m3surface, 0.7)
+                                color: Qt.alpha(Fluent.palette.surface, 0.7)
                             }
                             GradientStop {
                                 position: 0.8
-                                color: Qt.alpha(Fluent.palette.m3surface, 0)
+                                color: Qt.alpha(Fluent.palette.surface, 0)
                             }
                         }
                     }
@@ -722,7 +721,7 @@ PageBase {
                             implicitWidth: featuredRow.implicitWidth + Tokens.padding.medium * 2
                             implicitHeight: featuredRow.implicitHeight + Tokens.padding.extraSmall * 2
                             radius: Tokens.rounding.full
-                            color: Fluent.palette.m3primaryContainer
+                            color: Fluent.palette.primaryContainer
 
                             RowLayout {
                                 id: featuredRow
@@ -733,13 +732,13 @@ PageBase {
                                 MaterialIcon {
                                     text: "star"
                                     fill: 1
-                                    color: Fluent.palette.m3onPrimaryContainer
+                                    color: Fluent.palette.onPrimaryContainer
                                     fontStyle: Tokens.font.icon.small
                                 }
 
                                 StyledText {
                                     text: Es.tr("Featured")
-                                    color: Fluent.palette.m3onPrimaryContainer
+                                    color: Fluent.palette.onPrimaryContainer
                                     font: Fluent.font(14, Font.DemiBold)
                                 }
                             }
@@ -755,7 +754,7 @@ PageBase {
                         StyledText {
                             Layout.fillWidth: true
                             text: slide.modelData.description ?? ""
-                            color: Fluent.palette.m3onSurfaceVariant
+                            color: Fluent.palette.onSurfaceVariant
                             font: Fluent.font(14)
                             wrapMode: Text.WordWrap
                             maximumLineCount: 3
@@ -816,7 +815,7 @@ PageBase {
                     implicitWidth: dot.index === carousel.current ? 20 : 8
                     implicitHeight: 8
                     radius: Tokens.rounding.full
-                    color: dot.index === carousel.current ? Fluent.palette.m3primary : Fluent.palette.m3outlineVariant
+                    color: dot.index === carousel.current ? Fluent.palette.primary : Fluent.palette.outlineVariant
 
                     StateLayer {
                         onClicked: carousel.current = dot.index
@@ -847,7 +846,7 @@ PageBase {
         // TODO: it won't have the installed property, it would be more like checking instanceof PluginManifest vs another type
         readonly property bool isInstalled: modelData.installed ?? false
 
-        color: Fluent.tPalette.m3surfaceContainer
+        color: Fluent.tPalette.surfaceContainer
         radius: Tokens.rounding.extraLarge
 
         implicitHeight: heroWrapper.implicitHeight + detailLayout.implicitHeight + detailLayout.anchors.topMargin + detailLayout.anchors.margins
@@ -859,13 +858,13 @@ PageBase {
             anchors.right: parent.right
             implicitHeight: width * 9 / 16
 
-            color: Fluent.layer(Fluent.palette.m3surfaceContainerHighest, 2)
+            color: Fluent.layer(Fluent.palette.surfaceContainerHighest, 2)
             radius: Tokens.rounding.extraLarge
 
             MaterialIcon {
                 anchors.centerIn: parent
                 text: "image"
-                color: Fluent.palette.m3outline
+                color: Fluent.palette.outline
                 fontStyle: Tokens.font.icon.extraLarge
                 opacity: 1 - heroImage.opacity
             }
@@ -898,7 +897,7 @@ PageBase {
                 implicitWidth: badgeSize
                 implicitHeight: badgeSize
                 radius: Tokens.rounding.large
-                color: Fluent.tPalette.m3surfaceContainerHigh
+                color: Fluent.tPalette.surfaceContainerHigh
 
                 Image {
                     id: logoImage
@@ -916,7 +915,7 @@ PageBase {
                     anchors.centerIn: parent
                     visible: !logoImage.visible
                     text: plugin.modelData.icon || "extension" // manifests report "" for a missing icon
-                    color: Fluent.palette.m3primary
+                    color: Fluent.palette.primary
                     fontStyle: Tokens.font.icon.medium
                 }
             }
@@ -931,7 +930,7 @@ PageBase {
                 implicitWidth: invalidRow.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: invalidRow.implicitHeight + Tokens.padding.extraSmall * 2
                 radius: Tokens.rounding.full
-                color: Fluent.palette.m3errorContainer
+                color: Fluent.palette.errorContainer
 
                 RowLayout {
                     id: invalidRow
@@ -941,13 +940,13 @@ PageBase {
 
                     MaterialIcon {
                         text: "error"
-                        color: Fluent.palette.m3onErrorContainer
+                        color: Fluent.palette.onErrorContainer
                         fontStyle: Tokens.font.icon.small
                     }
 
                     StyledText {
                         text: Es.tr("Invalid")
-                        color: Fluent.palette.m3onErrorContainer
+                        color: Fluent.palette.onErrorContainer
                         font: Fluent.font(12)
                     }
                 }
@@ -977,7 +976,7 @@ PageBase {
                 Layout.topMargin: -parent.spacing / 2
                 Layout.fillWidth: true
                 text: Es.tr("By %1").arg(plugin.modelData.author)
-                color: Fluent.palette.m3outline
+                color: Fluent.palette.outline
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             }
@@ -987,7 +986,7 @@ PageBase {
                 Layout.topMargin: Tokens.spacing.extraSmall
                 visible: !(plugin.modelData.valid ?? true)
                 text: plugin.modelData.error || Es.tr("Invalid manifest")
-                color: Fluent.palette.m3error
+                color: Fluent.palette.error
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 maximumLineCount: 3
@@ -1000,7 +999,7 @@ PageBase {
                 Layout.topMargin: Tokens.spacing.extraSmall
                 visible: !plugin.isInstalled && (plugin.modelData.compatibility ?? "").length > 0
                 text: Es.tr("Cannot be installed: %1").arg(plugin.modelData.compatibility ?? "")
-                color: Fluent.palette.m3error
+                color: Fluent.palette.error
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 maximumLineCount: 3
@@ -1012,7 +1011,7 @@ PageBase {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 text: plugin.modelData.description
-                color: Fluent.palette.m3onSurfaceVariant
+                color: Fluent.palette.onSurfaceVariant
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             }
@@ -1030,14 +1029,14 @@ PageBase {
 
                         required property string modelData
 
-                        color: Fluent.palette.m3tertiaryContainer
+                        color: Fluent.palette.tertiaryContainer
                         radius: Tokens.rounding.full
 
                         implicitWidth: tagText.implicitWidth + Tokens.padding.medium * 2
                         implicitHeight: tagText.implicitHeight + Tokens.padding.extraSmall * 2
 
                         StateLayer {
-                            color: Fluent.palette.m3onTertiaryContainer
+                            color: Fluent.palette.onTertiaryContainer
                             onClicked: root.searchFor(tag.modelData)
                         }
 
@@ -1046,7 +1045,7 @@ PageBase {
 
                             anchors.centerIn: parent
                             text: parent.modelData
-                            color: Fluent.palette.m3onTertiaryContainer
+                            color: Fluent.palette.onTertiaryContainer
                             font: Fluent.font(12)
                         }
                     }
@@ -1156,7 +1155,7 @@ PageBase {
 
             Rectangle {
                 anchors.fill: parent
-                color: Qt.alpha(Fluent.palette.m3scrim, 0.4)
+                color: Qt.alpha(Fluent.palette.scrim, 0.4)
             }
         }
 
@@ -1174,7 +1173,7 @@ PageBase {
             width: Math.min(parent.width - Tokens.padding.extraLarge * 2, 440)
             implicitHeight: content.implicitHeight + Tokens.padding.extraLarge * 2
             radius: Tokens.rounding.extraLarge
-            color: Fluent.palette.m3surfaceContainerHigh
+            color: Fluent.palette.surfaceContainerHigh
             scale: dialog.open ? 1 : 0.92
 
             MouseArea {
@@ -1198,7 +1197,7 @@ PageBase {
                 StyledText {
                     Layout.fillWidth: true
                     text: Es.tr("Plugins run with your permissions and are not checked by Caelestia. Install only plugins you trust; nothing runs until you enable it.")
-                    color: Fluent.palette.m3onSurfaceVariant
+                    color: Fluent.palette.onSurfaceVariant
                     font: Fluent.font(14)
                     wrapMode: Text.WordWrap
                 }

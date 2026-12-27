@@ -8,6 +8,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
 import Caelestia.State
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -102,7 +103,7 @@ Item {
             anchors.right: parent.right
             width: parent.containsMouse ? parent.width : 5
             height: parent.height
-            color: Qt.alpha(Colours.palette.m3onSurface, parent.containsMouse ? 0.14 : 0.05)
+            color: Qt.alpha(Colours.palette.onSurface, parent.containsMouse ? 0.14 : 0.05)
 
             Behavior on width {
                 Anim {
@@ -116,7 +117,7 @@ Item {
             Rectangle {
                 width: 1
                 height: parent.height
-                color: Qt.alpha(Colours.palette.m3onSurface, 0.22)
+                color: Qt.alpha(Colours.palette.onSurface, 0.22)
             }
         }
     }
@@ -167,7 +168,7 @@ Item {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: 1
             implicitHeight: 20
-            color: Qt.alpha(Colours.palette.m3outlineVariant, 0.35)
+            color: Qt.alpha(Colours.palette.outlineVariant, 0.35)
         }
 
         TaskbarApps {
@@ -220,10 +221,10 @@ Item {
             radius: Tokens.rounding.small
             color: {
                 if (root.screenState.utilities || RuntimeState.inhibitIdle)
-                    return Qt.alpha(Colours.tPalette.m3surfaceContainerHighest, 0.85);
+                    return Qt.alpha(Colours.tPalette.surfaceContainerHighest, 0.85);
                 if (utilMouse.containsMouse)
-                    return Qt.alpha(Colours.palette.m3onSurface, 0.08);
-                return Colours.tPalette.m3surfaceContainer;
+                    return Qt.alpha(Colours.palette.onSurface, 0.08);
+                return Colours.tPalette.surfaceContainer;
             }
 
             Behavior on color {
@@ -250,7 +251,7 @@ Item {
                 anchors.centerIn: parent
                 text: "coffee"
                 fill: RuntimeState.inhibitIdle ? 1 : 0
-                color: RuntimeState.inhibitIdle || root.screenState.utilities ? Colours.palette.m3primary : Colours.palette.m3onSurface
+                color: RuntimeState.inhibitIdle || root.screenState.utilities ? Colours.palette.primary : Colours.palette.onSurface
                 fontStyle: Tokens.font.icon.medium
             }
 
@@ -261,7 +262,7 @@ Item {
                 implicitWidth: RuntimeState.inhibitIdle ? 14 : (root.screenState.utilities ? 8 : 0)
                 implicitHeight: 3
                 radius: 1.5
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 visible: RuntimeState.inhibitIdle || root.screenState.utilities
 
                 Behavior on implicitWidth {

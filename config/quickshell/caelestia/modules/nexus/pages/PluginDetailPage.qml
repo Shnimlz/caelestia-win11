@@ -183,12 +183,12 @@ PageBase {
                 implicitWidth: Math.round(Tokens.font.icon.large.pointSize * 3.2)
                 implicitHeight: implicitWidth
                 radius: Tokens.rounding.extraLarge
-                color: Fluent.tPalette.m3surfaceContainerHigh
+                color: Fluent.tPalette.surfaceContainerHigh
 
                 MaterialIcon {
                     anchors.centerIn: parent
                     text: root.plugin?.icon || "extension" // `??` would keep an empty icon, which a missing manifest icon produces
-                    color: Fluent.palette.m3primary
+                    color: Fluent.palette.primary
                     fontStyle: Tokens.font.icon.large
                 }
             }
@@ -212,7 +212,7 @@ PageBase {
                         const author = root.plugin.author ?? Es.tr("Unknown");
                         return root.plugin.version ? Es.tr("By %1 · v%2").arg(author).arg(root.plugin.version) : Es.tr("By %1").arg(author);
                     }
-                    color: Fluent.palette.m3outline
+                    color: Fluent.palette.outline
                     font: Fluent.font(14)
                     wrapMode: Text.WordWrap
                 }
@@ -221,7 +221,7 @@ PageBase {
                     Layout.fillWidth: true
                     visible: text
                     text: root.plugin?.description ?? ""
-                    color: Fluent.palette.m3onSurfaceVariant
+                    color: Fluent.palette.onSurfaceVariant
                     font: Fluent.font(14)
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 }
@@ -264,7 +264,7 @@ PageBase {
             Layout.bottomMargin: Tokens.spacing.small
             visible: root.hasCustomPage && !root.customPage
             text: Es.tr("This plugin has its own settings page. Enable the plugin to use it.")
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
         }
@@ -292,7 +292,7 @@ PageBase {
             // Not when the quick toggles below are all there is to configure
             visible: root.generatedRows && root.rows.length === 0 && root.quickToggles.length === 0
             text: Es.tr("This plugin has no configurable settings.")
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
         }
@@ -378,7 +378,7 @@ PageBase {
                 Layout.leftMargin: Tokens.padding.small
                 Layout.topMargin: Tokens.spacing.small
                 text: modelData
-                color: Fluent.palette.m3error
+                color: Fluent.palette.error
                 font: Fluent.font(14)
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             }
@@ -463,7 +463,7 @@ PageBase {
                 StyledText {
                     anchors.fill: parent
                     text: Es.tr("This deletes the plugin directory. Its saved settings are kept.")
-                    color: Fluent.palette.m3onSurfaceVariant
+                    color: Fluent.palette.onSurfaceVariant
                     font: Fluent.font(14)
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                     verticalAlignment: Text.AlignTop

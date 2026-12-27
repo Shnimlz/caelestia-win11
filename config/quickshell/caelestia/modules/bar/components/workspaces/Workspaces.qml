@@ -8,6 +8,7 @@ import M3Shapes
 import Caelestia
 import Caelestia.Components
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -57,7 +58,7 @@ ClipRect {
     implicitHeight: 36
     implicitWidth: wsRow.implicitWidth + Tokens.padding.small * 2
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.full
 
     Behavior on implicitWidth {
@@ -78,7 +79,7 @@ ClipRect {
         implicitWidth: activeItem ? activeItem.width : 28
         implicitHeight: 28
         radius: Tokens.rounding.full
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
 
         Behavior on x {
             Anim {
@@ -145,7 +146,7 @@ ClipRect {
                     anchors.centerIn: parent
                     implicitSize: 24
                     shape: wsItem.focused ? MaterialShape.Cookie6Sided : (wsItem.isOccupied ? MaterialShape.Square : MaterialShape.Circle)
-                    color: wsItem.focused ? Colours.palette.m3onPrimary : (wsItem.isOccupied ? Colours.palette.m3onSurface : Colours.layer(Colours.palette.m3outlineVariant, 2))
+                    color: wsItem.focused ? Colours.palette.onPrimary : (wsItem.isOccupied ? Colours.palette.onSurface : Colours.layer(Colours.palette.outlineVariant, 2))
                     scale: wsItem.focused ? 0.68 : (wsItem.isOccupied ? 0.36 : 0.25)
 
                     animationEasing: Tokens.anim.expressiveDefaultSpatial

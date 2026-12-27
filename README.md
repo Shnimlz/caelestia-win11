@@ -55,6 +55,14 @@ Minimizar con lámpara mágica, vistas previas en la barra, Aero Peek y mostrar 
 
 <a href="media/minimizar.mp4"><img src="media/minimizar.webp" alt="Minimizar, vistas previas y mostrar escritorio" width="100%"></a>
 
+### Emojis
+
+`Super+.` abre el panel de Windows: cuadrícula por categorías, nombre al pasar el ratón y copia al hacer clic.
+Busca en español o en inglés, recuerda los recientes y tiene tonos de piel, kaomojis y símbolos. Con `Mayús` + clic
+vas juntando varios.
+
+<a href="media/emojis.mp4"><img src="media/emojis.webp" alt="Panel de emojis: buscar, elegir y pegar" width="100%"></a>
+
 ### Nostalgia
 
 | Tuberías, Mystify, estrellas y burbujas | Bienvenida al iniciar sesión |
@@ -69,6 +77,7 @@ Minimizar con lámpara mágica, vistas previas en la barra, Aero Peek y mostrar 
 | `Alt+Tab` / `Super+Tab` | Cambiar de ventana / Flip 3D |
 | `Super+H` / `Super+Mayús+H` | Minimizar / restaurar la última |
 | `Super+Alt+D` | Mostrar el escritorio |
+| `Super+.` | Panel de emojis |
 | `Super+Mayús+S`, `Impr Pant` | Captura de una región |
 
 El resto son los de [Caelestia](https://github.com/caelestia-dots/caelestia), en `config/hypr/hyprland/keybinds.lua`.
@@ -76,13 +85,12 @@ El resto son los de [Caelestia](https://github.com/caelestia-dots/caelestia), en
 ## Instalar
 
 Probado en CachyOS con Hyprland 0.57 (configuración en Lua), Quickshell 0.3.2 y
-`caelestia-shell-plugins-git` 2.5.0.r326.
+`caelestia-shell-plugins-git` 2.5.0.r378 y `caelestia-cli-git` 1.1.4.r9.
 
 > [!WARNING]
-> **No funciona con versiones posteriores del shell.** Después de r326, Caelestia movió los colores a otro
-> módulo (`Colours` ya no está en `qs.services`) y los archivos de `config/quickshell`, que sustituyen a los del
-> paquete, no cargarían. Linux Update retiene esos paquetes (`modules/nexus/retenidos`); no los actualices tampoco
-> desde la terminal.
+> **Necesita el shell r378 o posterior y el cli en C++.** Con versiones anteriores no arranca, y el instalador se
+> niega. Una versión más nueva también puede quitar piezas que se usan aquí: Linux Update retiene esos dos
+> paquetes (`modules/nexus/retenidos`), pero la terminal no.
 
 ```bash
 git clone <este repositorio> ~/Github/caelestia-win11
@@ -134,6 +142,10 @@ claves y correos antes de publicar.
 
 ## Límites conocidos
 
+- Si tienes Chrome, Chromium o Brave instalado y cerrado, `caelestia-lib` 0.1.0 lo abre oculto al cambiar de tema y
+  se queda esperando para siempre. Por eso `config/caelestia/config.json` desactiva ese destino.
+- El nombre de los emojis sale de los datos CLDR de Unicode que trae GTK 4. Para otro idioma:
+  `python3 datos/generar.py fr`, dentro del plugin.
 - Wi-Fi, Ethernet y modo avión necesitan NetworkManager. Con systemd-networkd o iwd solo se ve la conexión.
 - Al instalar, `pacman` responde solo con sus opciones por defecto. Si hay un conflicto que exige elegir, se
   detiene sin cambiar nada y hay que resolverlo en la terminal.

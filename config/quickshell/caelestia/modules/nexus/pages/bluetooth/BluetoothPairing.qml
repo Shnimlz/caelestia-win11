@@ -70,7 +70,7 @@ PageBase {
                 anchors.verticalCenterOffset: Math.round(fontInfo.pointSize * 0.2)
 
                 text: Es.tr("Available devices")
-                color: Fluent.palette.m3onSurfaceVariant
+                color: Fluent.palette.onSurfaceVariant
                 font: Fluent.font(14)
             }
         }
@@ -130,7 +130,7 @@ PageBase {
 
                     MaterialIcon {
                         text: Icons.getBluetoothIcon(newDevice.modelData?.icon ?? "")
-                        color: Fluent.palette.m3onSurfaceVariant
+                        color: Fluent.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                         opacity: newDevice.textOpacity
                     }
@@ -150,7 +150,7 @@ PageBase {
                         StyledText {
                             Layout.fillWidth: true
                             text: newDevice.modelData?.pairing ? Es.tr("Pairing...") : (newDevice.modelData?.address ?? "")
-                            color: Fluent.palette.m3outline
+                            color: Fluent.palette.outline
                             font: Fluent.font(12)
                             elide: Text.ElideRight
                             animate: true

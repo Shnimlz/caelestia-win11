@@ -1,5 +1,7 @@
 import QtQuick
 import Quickshell
+import Caelestia.Services
+import Caelestia.Config
 import qs.services
 import qs.utils
 import qs.modules.nexus.common
@@ -28,7 +30,7 @@ PageBase {
             TextButton {
                 type: Recorder.running ? TextButton.Tonal : TextButton.Filled
                 text: Recorder.running ? "Detener" : "Iniciar grabación"
-                onClicked: Recorder.running ? Recorder.stop() : Recorder.start()
+                onClicked: Recorder.running ? Recorder.stopRecording() : Recorder.startRecording()
             }
         }
         Card {
@@ -38,9 +40,9 @@ PageBase {
 
             TextButton {
                 type: TextButton.Tonal
-                disabled: Recorder.running
+                disabled: Recorder.running || Recorder.starting
                 text: "Iniciar"
-                onClicked: Recorder.start(["-s"])
+                onClicked: Recorder.startRecording(false, true)
             }
         }
 
@@ -51,9 +53,9 @@ PageBase {
         RowButton {
             icon: "video_library"
             text: "Grabaciones"
-            subtext: Paths.shortenHome(Paths.recsdir)
+            subtext: Paths.shortenHome(LibConfig.recordingsDir)
             trailingIcon: "open_in_new"
-            onClicked: Quickshell.execDetached(["xdg-open", Paths.recsdir])
+            onClicked: Quickshell.execDetached(["xdg-open", LibConfig.recordingsDir])
         }
         RowButton {
             icon: "photo_library"

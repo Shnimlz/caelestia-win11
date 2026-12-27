@@ -110,7 +110,7 @@ ItemList {
 
             MaterialIcon {
                 text: Icons.getNetworkIcon(network.modelData.strength)
-                color: network.modelData.active ? Fluent.palette.m3primary : Fluent.palette.m3onSurfaceVariant
+                color: network.modelData.active ? Fluent.palette.primary : Fluent.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.medium
                 opacity: network.textOpacity
             }
@@ -141,7 +141,7 @@ ItemList {
                             return Es.trCtx("Security: %1 • %2", "network security and status").arg(net.security).arg(status);
                         return Es.trCtx("Security: %1", "network security").arg(net.security);
                     }
-                    color: Fluent.palette.m3outline
+                    color: Fluent.palette.outline
                     font: Fluent.font(12)
                     elide: Text.ElideRight
                 }
@@ -155,7 +155,7 @@ ItemList {
 
                     MaterialIcon {
                         text: network.modelData.active ? "settings" : "lock"
-                        color: network.modelData.active ? Fluent.palette.m3primary : Fluent.palette.m3onSurfaceVariant
+                        color: network.modelData.active ? Fluent.palette.primary : Fluent.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                         opacity: network.textOpacity
                     }

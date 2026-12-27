@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell.Wayland
 import Quickshell.Widgets
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -66,7 +67,7 @@ Item {
                 implicitWidth: viewWidth + 16
                 implicitHeight: root.thumbHeight + 44
                 radius: Tokens.rounding.medium
-                color: area.containsMouse || closeArea.containsMouse ? Qt.alpha(Colours.palette.m3onSurface, 0.1) : "transparent"
+                color: area.containsMouse || closeArea.containsMouse ? Qt.alpha(Colours.palette.onSurface, 0.1) : "transparent"
 
                 Behavior on color {
                     CAnim {}
@@ -117,7 +118,7 @@ Item {
                     implicitHeight: 22
                     radius: Tokens.rounding.small
                     opacity: area.containsMouse || closeArea.containsMouse ? 1 : 0
-                    color: closeArea.containsMouse ? Colours.palette.m3error : "transparent"
+                    color: closeArea.containsMouse ? Colours.palette.error : "transparent"
 
                     Behavior on opacity {
                         Anim {
@@ -128,7 +129,7 @@ Item {
                     MaterialIcon {
                         anchors.centerIn: parent
                         text: "close"
-                        color: closeArea.containsMouse ? Colours.palette.m3onError : Colours.palette.m3onSurface
+                        color: closeArea.containsMouse ? Colours.palette.onError : Colours.palette.onSurface
                         fontStyle: Tokens.font.icon.small
                     }
 
@@ -148,7 +149,7 @@ Item {
                     width: thumb.viewWidth
                     height: root.thumbHeight
                     radius: Tokens.rounding.small
-                    color: Colours.palette.m3surfaceContainerLowest
+                    color: Colours.palette.surfaceContainerLowest
                     opacity: thumb.minimized ? 0.6 : 1
 
                     ScreencopyView {

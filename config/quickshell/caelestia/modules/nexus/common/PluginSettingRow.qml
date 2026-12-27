@@ -147,7 +147,7 @@ ConnectedRect {
             Layout.alignment: Qt.AlignTop
             Layout.topMargin: Tokens.padding.extraSmall
             text: root.iconName
-            color: Fluent.palette.m3onSurfaceVariant
+            color: Fluent.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.small
         }
 
@@ -170,7 +170,7 @@ ConnectedRect {
                     Layout.fillWidth: true
                     visible: text
                     text: root.description
-                    color: Fluent.palette.m3outline
+                    color: Fluent.palette.outline
                     font: Fluent.font(12)
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 }
@@ -313,7 +313,7 @@ ConnectedRect {
             StyledText {
                 Layout.preferredWidth: Tokens.padding.extraLarge * 2
                 text: slider.dragging ? root.formatValue(root.valueAt(slider.pos, slider.lower, slider.upper)) : root.formatValue(root.value)
-                color: Fluent.palette.m3outline
+                color: Fluent.palette.outline
                 font: Fluent.font(14)
                 horizontalAlignment: Text.AlignRight
             }

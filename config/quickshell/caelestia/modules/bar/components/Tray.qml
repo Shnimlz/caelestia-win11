@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
@@ -29,10 +30,10 @@ StyledRect {
 
     color: {
         if (isOpen)
-            return Qt.alpha(Colours.tPalette.m3surfaceContainerHighest, 0.9);
+            return Qt.alpha(Colours.tPalette.surfaceContainerHighest, 0.9);
         if (mouse.containsMouse)
-            return Qt.alpha(Colours.palette.m3onSurface, 0.08);
-        return Colours.tPalette.m3surfaceContainer;
+            return Qt.alpha(Colours.palette.onSurface, 0.08);
+        return Colours.tPalette.surfaceContainer;
     }
 
     Behavior on color {
@@ -44,7 +45,7 @@ StyledRect {
 
         anchors.centerIn: parent
         text: "expand_less"
-        color: root.isOpen ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
+        color: root.isOpen ? Colours.palette.primary : Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.medium
         rotation: root.isOpen ? 180 : 0
 

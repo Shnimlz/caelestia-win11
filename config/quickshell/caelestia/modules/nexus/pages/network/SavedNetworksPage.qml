@@ -74,7 +74,7 @@ PageBase {
 
                     MaterialIcon {
                         text: saved.ap ? Icons.getNetworkIcon(saved.ap.strength, !["", "none"].includes(Nmcli.savedSecurityFor(saved.modelData))) : "signal_wifi_off"
-                        color: saved.isActive ? Fluent.palette.m3primary : Fluent.palette.m3onSurfaceVariant
+                        color: saved.isActive ? Fluent.palette.primary : Fluent.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
 
@@ -102,7 +102,7 @@ PageBase {
                                     return Es.trCtx("Connected • %1", "network connected with security").arg(security);
                                 return security;
                             }
-                            color: saved.isActive ? Fluent.palette.m3primary : Fluent.palette.m3outline
+                            color: saved.isActive ? Fluent.palette.primary : Fluent.palette.outline
                             font: Fluent.font(12)
                             elide: Text.ElideRight
                         }
@@ -110,7 +110,7 @@ PageBase {
 
                     MaterialIcon {
                         text: "chevron_right"
-                        color: Fluent.palette.m3onSurfaceVariant
+                        color: Fluent.palette.onSurfaceVariant
                         fontStyle: Tokens.font.icon.medium
                     }
                 }

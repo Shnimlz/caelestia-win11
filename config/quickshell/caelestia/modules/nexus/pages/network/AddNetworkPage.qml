@@ -79,7 +79,7 @@ PageBase {
             Layout.fillWidth: true
             Layout.leftMargin: Tokens.padding.extraSmall
             text: Es.tr("Enter the details below to manually connect to a network.")
-            color: Fluent.palette.m3onSurfaceVariant
+            color: Fluent.palette.onSurfaceVariant
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
         }
@@ -209,8 +209,8 @@ PageBase {
 
                 shapeMorph: true
                 isRound: true
-                inactiveColour: Fluent.palette.m3primary
-                inactiveOnColour: Fluent.palette.m3onPrimary
+                inactiveColour: Fluent.palette.primary
+                inactiveOnColour: Fluent.palette.onPrimary
                 stateLayer.disabled: root.connecting || ssidField.text.trim().length === 0
 
                 implicitWidth: connectMetrics.width + Tokens.padding.extraLarge * 2

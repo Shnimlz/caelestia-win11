@@ -202,10 +202,15 @@ PageBase {
         }
 
         ToggleRow {
-            text: Es.tr("Smart colour scheme")
-            subtext: Es.tr("Derive theme mode and variant from the wallpaper")
-            checked: GlobalConfig.services.smartScheme
-            onToggled: GlobalConfig.services.smartScheme = checked
+            text: "Colores a juego con el fondo"
+            subtext: "Elige el estilo de color según la imagen"
+            checked: LibConfig.smartFlavour
+            onToggled: LibConfig.smartFlavour = checked
+        }
+        ToggleRow {
+            text: "Modo claro u oscuro según el fondo"
+            checked: LibConfig.smartMode
+            onToggled: LibConfig.smartMode = checked
         }
 
         SelectRow {

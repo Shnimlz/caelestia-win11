@@ -100,7 +100,7 @@ PageBase {
             Layout.leftMargin: Tokens.padding.small
             // TRANSLATORS: the four names in brackets are provider identifiers, leave them untranslated
             text: Es.tr("Built-in names (wireguard, warp, tailscale, netbird) auto-fill their commands. For others, provide the connect/disconnect commands.")
-            color: Fluent.palette.m3onSurfaceVariant
+            color: Fluent.palette.onSurfaceVariant
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
         }
@@ -183,8 +183,8 @@ PageBase {
                 isRound: true
                 horizontalPadding: Tokens.padding.extraLarge
                 verticalPadding: Tokens.padding.medium
-                inactiveColour: Fluent.palette.m3errorContainer
-                inactiveOnColour: Fluent.palette.m3onErrorContainer
+                inactiveColour: Fluent.palette.errorContainer
+                inactiveOnColour: Fluent.palette.onErrorContainer
                 iconLabel.fill: 1
                 iconLabel.grade: 25
                 icon: "delete_forever"

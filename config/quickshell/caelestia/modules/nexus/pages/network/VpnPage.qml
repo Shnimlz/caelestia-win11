@@ -92,7 +92,7 @@ PageBase {
                         implicitWidth: implicitHeight
                         implicitHeight: providerIcon.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.full
-                        color: provider.isConnected ? Fluent.palette.m3primaryContainer : provider.isSelected ? Fluent.palette.m3secondaryContainer : Fluent.palette.m3surfaceContainerHighest
+                        color: provider.isConnected ? Fluent.palette.primaryContainer : provider.isSelected ? Fluent.palette.secondaryContainer : Fluent.palette.surfaceContainerHighest
 
                         MaterialIcon {
                             id: providerIcon
@@ -100,7 +100,7 @@ PageBase {
                             anchors.centerIn: parent
                             text: provider.isConnected || provider.isSelected ? "vpn_key" : "vpn_key_off"
                             fill: provider.isConnected ? 1 : 0
-                            color: provider.isConnected ? Fluent.palette.m3onPrimaryContainer : provider.isSelected ? Fluent.palette.m3onSecondaryContainer : Fluent.palette.m3onSurfaceVariant
+                            color: provider.isConnected ? Fluent.palette.onPrimaryContainer : provider.isSelected ? Fluent.palette.onSecondaryContainer : Fluent.palette.onSurfaceVariant
                             fontStyle: Tokens.font.icon.medium
                             animate: true
                         }
@@ -139,15 +139,15 @@ PageBase {
                             }
                             color: {
                                 if (!provider.isSelected)
-                                    return Fluent.palette.m3onSurfaceVariant;
+                                    return Fluent.palette.onSurfaceVariant;
                                 switch (VPN.status.state) {
                                 case "connected":
-                                    return Fluent.palette.m3primary;
+                                    return Fluent.palette.primary;
                                 case "needs-auth":
                                 case "error":
-                                    return Fluent.palette.m3error;
+                                    return Fluent.palette.error;
                                 default:
-                                    return Fluent.palette.m3secondary;
+                                    return Fluent.palette.secondary;
                                 }
                             }
                             font: Fluent.font(12)
@@ -182,7 +182,7 @@ PageBase {
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
                                     text: Es.trCtx("Interface", "network interface")
-                                    color: Fluent.palette.m3onSurfaceVariant
+                                    color: Fluent.palette.onSurfaceVariant
                                     font: Fluent.font(12)
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignRight
@@ -191,7 +191,7 @@ PageBase {
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
                                     text: provider.modelData.interface
-                                    color: Fluent.palette.m3outline
+                                    color: Fluent.palette.outline
                                     font: Fluent.font(12)
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignRight
@@ -204,7 +204,7 @@ PageBase {
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
                                     text: Es.trCtx("Current ping", "round-trip latency to the VPN endpoint")
-                                    color: Fluent.palette.m3onSurfaceVariant
+                                    color: Fluent.palette.onSurfaceVariant
                                     font: Fluent.font(12)
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignRight
@@ -219,12 +219,12 @@ PageBase {
                                         implicitWidth: Math.round(Tokens.font.body.small.pointSize * 0.7)
                                         implicitHeight: implicitWidth
                                         radius: Tokens.rounding.full
-                                        color: VPN.pingMs <= 80 ? Fluent.palette.m3primary : VPN.pingMs <= 150 ? Fluent.palette.m3tertiary : Fluent.palette.m3error
+                                        color: VPN.pingMs <= 80 ? Fluent.palette.primary : VPN.pingMs <= 150 ? Fluent.palette.tertiary : Fluent.palette.error
                                     }
 
                                     StyledText {
                                         text: Es.tr("%1 ms").arg(VPN.pingMs)
-                                        color: Fluent.palette.m3outline
+                                        color: Fluent.palette.outline
                                         font: Fluent.font(12)
                                         elide: Text.ElideRight
                                         horizontalAlignment: Text.AlignRight

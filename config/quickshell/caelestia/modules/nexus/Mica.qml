@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import Caelestia.Scheme
 import qs.services
 import qs.modules.nexus.fluent
 

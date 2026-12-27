@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.fluent
@@ -16,7 +17,7 @@ PageBase {
             icon: "blur_on"
             text: "Efectos de transparencia"
             subtext: "Hace algunos fondos translúcidos"
-            checked: Colours.transparency.enabled
+            checked: GlobalConfig.appearance.transparency.enabled
             onToggled: GlobalConfig.appearance.transparency.enabled = checked
         }
         ToggleRow {

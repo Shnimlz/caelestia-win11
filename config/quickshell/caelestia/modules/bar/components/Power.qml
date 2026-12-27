@@ -1,7 +1,7 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
-import qs.services
 
 StyledRect {
     id: root
@@ -11,7 +11,7 @@ StyledRect {
     implicitWidth: 36
     implicitHeight: 36
     radius: Tokens.rounding.small
-    color: stateLayer.containsMouse ? Qt.alpha(Colours.palette.m3error, 0.14) : "transparent"
+    color: stateLayer.containsMouse ? Qt.alpha(Colours.palette.error, 0.14) : "transparent"
 
     Behavior on color {
         CAnim {}
@@ -30,7 +30,7 @@ StyledRect {
 
         anchors.centerIn: parent
         text: "power_settings_new"
-        color: Colours.palette.m3error
+        color: Colours.palette.error
         fontStyle: Tokens.font.icon.builders.small.weight(Font.Bold).build()
         scale: stateLayer.pressed ? 0.88 : (stateLayer.containsMouse ? 1.08 : 1.0)
 

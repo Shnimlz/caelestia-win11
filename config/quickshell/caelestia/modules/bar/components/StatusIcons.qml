@@ -4,6 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Plugins
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -15,7 +17,7 @@ StyledRect {
     required property Item bar
     required property var popouts
 
-    property color colour: Colours.palette.m3secondary
+    property color colour: Colours.palette.secondary
     readonly property alias items: iconRow
 
     readonly property int spacing: Tokens.spacing.small
@@ -93,7 +95,7 @@ StyledRect {
         return best;
     }
 
-    color: mouse.containsMouse ? Colours.tPalette.m3surfaceContainerHigh : Colours.tPalette.m3surfaceContainer
+    color: mouse.containsMouse ? Colours.tPalette.surfaceContainerHigh : Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.small
 
     Behavior on color {

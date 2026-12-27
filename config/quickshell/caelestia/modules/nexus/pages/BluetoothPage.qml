@@ -96,14 +96,14 @@ PageBase {
                         implicitWidth: implicitHeight
                         implicitHeight: deviceIcon.implicitHeight + Tokens.padding.small * 2
                         radius: Tokens.rounding.full
-                        color: device.connected ? Fluent.palette.m3primary : Fluent.palette.m3secondaryContainer
+                        color: device.connected ? Fluent.palette.primary : Fluent.palette.secondaryContainer
 
                         MaterialIcon {
                             id: deviceIcon
 
                             anchors.centerIn: parent
                             text: Icons.getBluetoothIcon(device.modelData?.icon ?? "")
-                            color: device.connected ? Fluent.palette.m3onPrimary : Fluent.palette.m3onSecondaryContainer
+                            color: device.connected ? Fluent.palette.onPrimary : Fluent.palette.onSecondaryContainer
                             fontStyle: Tokens.font.icon.medium
                             fill: device.connected ? 1 : 0
                             opacity: device.textOpacity
@@ -143,7 +143,7 @@ PageBase {
                                     return Es.trCtx("Connected • %1", "bluetooth device state with battery").arg(Strings.percentOne(m.battery));
                                 return Es.trCtx("Connected", "bluetooth device state");
                             }
-                            color: Fluent.palette.m3outline
+                            color: Fluent.palette.outline
                             font: Fluent.font(12)
                             elide: Text.ElideRight
                             animate: true
@@ -165,7 +165,7 @@ PageBase {
                                     icon: "settings"
                                     type: IconButton.Text
                                     padding: Tokens.padding.small
-                                    inactiveOnColour: device.connected ? Fluent.palette.m3primary : Fluent.palette.m3onSurfaceVariant
+                                    inactiveOnColour: device.connected ? Fluent.palette.primary : Fluent.palette.onSurfaceVariant
                                     label.fill: 0
 
                                     onClicked: {

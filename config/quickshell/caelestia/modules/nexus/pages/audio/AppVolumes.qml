@@ -30,7 +30,7 @@ PageBase {
             Layout.leftMargin: Tokens.padding.small
             Layout.bottomMargin: Tokens.spacing.medium
             text: Es.tr("Adjust the volume of individual apps currently playing audio.")
-            color: Fluent.palette.m3outline
+            color: Fluent.palette.outline
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
         }
@@ -43,7 +43,7 @@ PageBase {
             showList: true
             placeholderIcon: "music_off"
             placeholderText: Es.tr("No apps playing audio")
-            color: list.count === 0 ? Fluent.tPalette.m3surfaceContainer : "transparent"
+            color: list.count === 0 ? Fluent.tPalette.surfaceContainer : "transparent"
             list.spacing: 4
 
             model: ScriptModel {

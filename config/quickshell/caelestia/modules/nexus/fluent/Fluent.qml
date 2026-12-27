@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.services
 
 // Colores, medidas y tipografía de Configuración de Windows 11 (WinUI 3, escala 100 %). Sigue el modo
@@ -10,7 +11,7 @@ import qs.services
 Singleton {
     id: root
 
-    readonly property bool light: Colours.light
+    readonly property bool light: Colours.mode === ColoursImpl.Light
 
     // Fondos
     readonly property color mica: light ? "#f3f3f3" : "#202020"
@@ -44,8 +45,8 @@ Singleton {
     readonly property color text3: light ? Qt.rgba(0, 0, 0, 0.4458) : Qt.rgba(1, 1, 1, 0.5442)
     readonly property color textDisabled: light ? Qt.rgba(0, 0, 0, 0.3614) : Qt.rgba(1, 1, 1, 0.3628)
 
-    readonly property color accent: Colours.palette.m3primary
-    readonly property color onAccent: Colours.palette.m3onPrimary
+    readonly property color accent: Colours.palette.primary
+    readonly property color onAccent: Colours.palette.onPrimary
     readonly property color accentHover: Qt.alpha(accent, 0.9)
     readonly property color accentPressed: Qt.alpha(accent, 0.8)
     readonly property color accentDisabled: light ? Qt.rgba(0, 0, 0, 0.2169) : Qt.rgba(1, 1, 1, 0.1581)
@@ -84,35 +85,35 @@ Singleton {
     }
 
     // --- La misma forma que `Colours`, para que las páginas de Caelestia tomen estos colores ---------
-    readonly property var transparency: Colours.transparency
+    readonly property var transparency: GlobalConfig.appearance.transparency
     readonly property QtObject palette: QtObject {
-        readonly property color m3primary: root.accent
-        readonly property color m3onPrimary: root.onAccent
-        readonly property color m3primaryContainer: root.control
-        readonly property color m3onPrimaryContainer: root.text
-        readonly property color m3secondary: root.accent
-        readonly property color m3onSecondary: root.onAccent
-        readonly property color m3secondaryContainer: root.control
-        readonly property color m3onSecondaryContainer: root.text
-        readonly property color m3tertiary: root.caution
-        readonly property color m3onTertiary: root.light ? "#ffffff" : "#000000"
-        readonly property color m3tertiaryContainer: root.hover
-        readonly property color m3onTertiaryContainer: root.text
-        readonly property color m3error: root.critical
-        readonly property color m3onError: root.light ? "#ffffff" : "#000000"
-        readonly property color m3errorContainer: root.criticalBack
-        readonly property color m3onErrorContainer: root.text
-        readonly property color m3surface: root.mica
-        readonly property color m3onSurface: root.text
-        readonly property color m3onSurfaceVariant: root.text2
-        readonly property color m3surfaceContainerLowest: root.control
-        readonly property color m3surfaceContainerLow: root.card
-        readonly property color m3surfaceContainer: root.card
-        readonly property color m3surfaceContainerHigh: root.control
-        readonly property color m3surfaceContainerHighest: root.flyout
-        readonly property color m3outline: root.text2
-        readonly property color m3outlineVariant: root.text3
-        readonly property color m3scrim: "#000000"
+        readonly property color primary: root.accent
+        readonly property color onPrimary: root.onAccent
+        readonly property color primaryContainer: root.control
+        readonly property color onPrimaryContainer: root.text
+        readonly property color secondary: root.accent
+        readonly property color onSecondary: root.onAccent
+        readonly property color secondaryContainer: root.control
+        readonly property color onSecondaryContainer: root.text
+        readonly property color tertiary: root.caution
+        readonly property color onTertiary: root.light ? "#ffffff" : "#000000"
+        readonly property color tertiaryContainer: root.hover
+        readonly property color onTertiaryContainer: root.text
+        readonly property color error: root.critical
+        readonly property color onError: root.light ? "#ffffff" : "#000000"
+        readonly property color errorContainer: root.criticalBack
+        readonly property color onErrorContainer: root.text
+        readonly property color surface: root.mica
+        readonly property color onSurface: root.text
+        readonly property color onSurfaceVariant: root.text2
+        readonly property color surfaceContainerLowest: root.control
+        readonly property color surfaceContainerLow: root.card
+        readonly property color surfaceContainer: root.card
+        readonly property color surfaceContainerHigh: root.control
+        readonly property color surfaceContainerHighest: root.flyout
+        readonly property color outline: root.text2
+        readonly property color outlineVariant: root.text3
+        readonly property color scrim: "#000000"
     }
     readonly property QtObject tPalette: palette
 
@@ -121,6 +122,6 @@ Singleton {
     }
 
     function setMode(mode: string): void {
-        Colours.setMode(mode);
+        Colours.setMode(mode === "light" ? ColoursImpl.Light : ColoursImpl.Dark);
     }
 }

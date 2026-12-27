@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Caelestia.State
+import qs.services // qmllint disable unused-imports
 
 Scope {
     id: root
@@ -46,7 +47,7 @@ Scope {
         }
     }
 
-    IpcHandler {
+    InternalIpc.Handler {
         function isEnabled(): bool {
             return RuntimeState.inhibitIdle;
         }
