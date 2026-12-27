@@ -237,7 +237,7 @@ if ((solo_shell)); then
     echo
     echo "Your hypr-user.lua still has to load the shortcuts:  pcall(require, \"win11\")"
     echo "and, at the very end, what you change in Settings:  pcall(require, \"hypr-settings\")"
-    echo "And turn on “Aero” in Settings > Apps > Extensions."
+    echo "And turn on 'Aero' in Settings > Apps > Extensions."
 fi
 [[ -d $copia ]] && echo "What you had is in ${copia/#$HOME/\~}"
 
@@ -249,7 +249,7 @@ if [[ -t 0 && -t 1 ]]; then
     echo "  helium     Chromium-based browser, without Google services"
     echo "  artcraft   Free office and editing: documents, sheets, photos, video and sound"
     echo "  waywallen  Animated wallpapers; Wallpaper Engine ones must be in your Steam library"
-    read -rp "Type “all”, their names separated by spaces, or press Enter for none: " cuales
+    read -rp "Type 'all', their names separated by spaces, or press Enter for none: " cuales
     [[ $cuales == all ]] && cuales="arke helium artcraft waywallen"
     if [[ -n $cuales ]]; then
         read -ra lista <<<"$cuales"
