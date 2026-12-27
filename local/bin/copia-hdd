@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# copia-hdd: copia partidas, mods y configuración de la NVMe al HDD y comprueba el resultado.
+# Nunca borra nada del HDD: lo que quites de la NVMe sigue en la copia.
+# Se puede repetir: solo vuelve a escribir lo que cambió.
+set -uo pipefail
+
+HDD=${COPIA_HDD:-/mnt/DiskHDD}
+DST=${COPIA_DESTINO:-$HDD/Backups/zomboid-y-config}
+ORIGEN=${COPIA_ORIGEN:-$HOME}
+
+# Carpetas de Zomboid con decenas de miles de archivos diminutos: van en un solo archivo cada una.
+COMPRIMIR=(RadioMagicBackups backup-vowmax-20261225)
+
+# Sin el HDD montado, todo esto acabaría escrito en la NVMe.
+mountpoint -q "$HDD" || { echo "El HDD no está montado en $HDD: no copio nada."; exit 1; }
+
+# Prioridad mínima y poca memoria, para no molestar a un juego abierto.
+if [[ -z ${COPIA_LIMITADA:-} ]]; then
+  export COPIA_LIMITADA=1
+  exec systemd-run --user --scope --quiet -p CPUWeight=idle -p MemoryHigh=1G \
+    nice -n 19 ionice -c 3 "$0" "$@"
+fi
+
+mkdir -p "$DST" && chmod 700 "$DST" || exit 1   # .config lleva sesiones y contraseñas guardadas
+exec 9>"$DST/.candado"
+flock -n 9 || { echo "Ya hay una copia en marcha."; exit 1; }
+
+t0=$(date +%s)
+fallos=0
+cambiados=0
+paso() { echo "[$(date +%H:%M:%S)] $*"; }
+fallo() { echo "FALLO: $*"; fallos=$((fallos + 1)); }
+
+# Guarda una carpeta en un .tar.zst y lo compara con el original antes de darlo por bueno.
+empaqueta() { # $1 = carpeta base   $2 = ruta dentro de ella   $3 = archivo final
+  local base=$1 rel=$2 fin=$3 rc
+  if [[ -e $fin && -z $(find "$base/$rel" -cnewer "$fin" -print -quit) ]]; then
+    zstd -tq "$fin" || fallo "archivo dañado en el HDD: $fin"
+    return
+  fi
+  mkdir -p "${fin%/*}"
+  touch "$fin.marca"
+  tar -C "$base" -I 'zstd -3 -T1' -cf "$fin.tmp" "$rel"
+  rc=$?
+  if ((rc > 1)); then
+    fallo "no se pudo guardar $rel (tar $rc)"
+    rm -f "$fin.tmp" "$fin.marca"
+    return
+  fi
+  # Vacía la caché de este archivo para que la comparación lea del disco y no de la RAM.
+  dd of="$fin.tmp" oflag=nocache conv=notrunc,fdatasync count=0 status=none
+  if ! tar -C "$base" -I zstd --compare -f "$fin.tmp" >/dev/null 2>&1; then
+    if [[ -n $(find "$base/$rel" -cnewer "$fin.marca" -print -quit) ]] && zstd -tq "$fin.tmp"; then
+      echo "  $rel cambió mientras se copiaba (partida abierta)"
+      cambiados=$((cambiados + 1))
+    else
+      fallo "$rel no coincide con el original"
+      rm -f "$fin.tmp" "$fin.marca"
+      return
+    fi
+  fi
+  touch -r "$fin.marca" "$fin.tmp"
+  mv "$fin.tmp" "$fin"
+  rm -f "$fin.marca"
+}
+
+# Copia una carpeta tal cual y después relee los dos lados enteros para compararlos.
+copia_carpeta() { # $1 = origen   $2 = destino   resto = opciones de rsync
+  local src=$1 dst=$2 rc linea f
+  shift 2
+  local opts=(-aHAX -x -8 --no-specials --no-devices "$@")
+  mkdir -p "$dst"
+  rsync "${opts[@]}" --quiet --bwlimit=60m "$src/" "$dst/"
+  rc=$?
+  ((rc == 0 || rc == 24)) || fallo "rsync terminó con código $rc en $src" # 24: archivos que desaparecieron
+  sync -f "$dst"
+  while IFS= read -r linea; do
+    [[ $linea == [\>ch][fLd]* ]] || continue
+    f=${linea:12}
+    if [[ ! -e $src/$f && ! -L $src/$f ]] || (($(stat -c %Z "$src/$f") >= t0)); then
+      cambiados=$((cambiados + 1))
+    else
+      fallo "distinto del original: $src/$f"
+    fi
+  done < <(rsync "${opts[@]}" -n --checksum --out-format='%i %n' "$src/" "$dst/")
+}
+
+paso "Partidas"
+while IFS= read -r -d '' s; do
+  rel=${s#"$ORIGEN/Zomboid/Saves/"}
+  empaqueta "$ORIGEN/Zomboid/Saves" "$rel" "$DST/partidas/$rel.tar.zst"
+done < <(find "$ORIGEN/Zomboid/Saves" -mindepth 2 -maxdepth 2 -type d -print0 | sort -z)
+
+excluir=(--exclude='/Saves/*/*/')
+for c in "${COMPRIMIR[@]}"; do
+  excluir+=(--exclude="/$c/")
+  [[ -d $ORIGEN/Zomboid/$c ]] || continue
+  paso "$c"
+  empaqueta "$ORIGEN/Zomboid" "$c" "$DST/Zomboid-comprimido/$c.tar.zst"
+done
+
+paso "Mods y ajustes de Zomboid"
+copia_carpeta "$ORIGEN/Zomboid" "$DST/Zomboid" --copy-unsafe-links "${excluir[@]}"
+paso "Configuración (.config)"
+copia_carpeta "$ORIGEN/.config" "$DST/config"
+paso "Ajustes de Steam"
+copia_carpeta "$ORIGEN/.local/share/Steam/userdata" "$DST/Steam-userdata"
+
+cat >"$DST/LEEME.txt" <<FIN
+Última copia: $(date -d "@$t0" '+%Y-%m-%d %H:%M')   Fallos: $fallos   Cambiaron durante la copia: $cambiados
+
+partidas/             una partida por archivo
+Zomboid/              mods, Workshop y ajustes de Zomboid
+Zomboid-comprimido/   carpetas con miles de archivos pequeños
+config/               ~/.config (lleva sesiones guardadas: no la compartas)
+Steam-userdata/       ajustes de Steam, incluidas las opciones de lanzamiento
+
+Para recuperar, con el juego cerrado y desde esta carpeta:
+  una partida:    tar -xf partidas/Sandbox/NOMBRE.tar.zst -C ~/Zomboid/Saves
+  todos los mods: rsync -a Zomboid/mods/ ~/Zomboid/mods/
+  configuración:  rsync -a config/ ~/.config/
+
+Para actualizarla: copia-hdd
+FIN
+sync -f "$DST"
+
+paso "Terminado en $((($(date +%s) - t0) / 60)) min: $fallos fallos, $cambiados archivos cambiaron durante la copia"
+((fallos == 0))

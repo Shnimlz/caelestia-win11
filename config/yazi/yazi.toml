@@ -1,0 +1,7 @@
+[mgr]
+show_hidden = true
+
+[opener]
+edit = [
+  { run = "$HOME/.local/bin/vi -- %s", block = true, desc = "Editar con vi", for = "unix" },
+]

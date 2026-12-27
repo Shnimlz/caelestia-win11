@@ -1,0 +1,37 @@
+# Paleta dinámica de Caelestia, alimentada por el fondo de Waywallen.
+[app]
+overall = { fg = "#{{ onSurface.hex }}", bg = "#{{ surface.hex }}" }
+
+[mgr]
+cwd = { fg = "#{{ primary.hex }}", bold = true }
+border_style = { fg = "#{{ outlineVariant.hex }}" }
+find_keyword = { fg = "#{{ tertiary.hex }}", bold = true, underline = true }
+
+[indicator]
+parent = { fg = "#{{ onSurface.hex }}", bg = "#{{ surfaceContainerHigh.hex }}" }
+current = { fg = "#{{ onPrimaryContainer.hex }}", bg = "#{{ primaryContainer.hex }}", bold = true }
+preview = { fg = "#{{ primary.hex }}", underline = true }
+
+[tabs]
+active = { fg = "#{{ onPrimary.hex }}", bg = "#{{ primary.hex }}", bold = true }
+inactive = { fg = "#{{ onSurfaceVariant.hex }}", bg = "#{{ surfaceContainer.hex }}" }
+
+[mode]
+normal_main = { fg = "#{{ onPrimary.hex }}", bg = "#{{ primary.hex }}", bold = true }
+normal_alt = { fg = "#{{ onPrimaryContainer.hex }}", bg = "#{{ primaryContainer.hex }}" }
+select_main = { fg = "#{{ onTertiary.hex }}", bg = "#{{ tertiary.hex }}", bold = true }
+select_alt = { fg = "#{{ onTertiaryContainer.hex }}", bg = "#{{ tertiaryContainer.hex }}" }
+unset_main = { fg = "#{{ onError.hex }}", bg = "#{{ error.hex }}", bold = true }
+unset_alt = { fg = "#{{ onErrorContainer.hex }}", bg = "#{{ errorContainer.hex }}" }
+
+[pick]
+border = { fg = "#{{ outline.hex }}" }
+active = { fg = "#{{ onPrimaryContainer.hex }}", bg = "#{{ primaryContainer.hex }}", bold = true }
+
+[input]
+border = { fg = "#{{ primary.hex }}" }
+selected = { fg = "#{{ onPrimaryContainer.hex }}", bg = "#{{ primaryContainer.hex }}" }
+
+[help]
+border = { fg = "#{{ outline.hex }}" }
+chord = { fg = "#{{ primary.hex }}" }

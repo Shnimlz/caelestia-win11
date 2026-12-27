@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Install the latest stable upstream releases and verify their GitHub SHA-256."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+root = Path.home() / ".local/opt"
+targets = {
+    "waywallen": ("waywallen/waywallen", r"waywallen-[\d.]+-x86_64\.AppImage", root / "waywallen/Waywallen.AppImage", 0o755),
+    "helium": ("imputnet/helium-linux", r"helium-[\d.]+-x86_64\.AppImage", root / "helium/Helium.AppImage", 0o755),
+    "plugin": ("waywallen/open-wallpaper-engine", r"open-wallpaper-engine-[\d.]+-linux-x86_64\.zip", root / "waywallen/open-wallpaper-engine.zip", 0o644),
+}
+
+def checksum(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+def update(name):
+    repo, pattern, target, mode = targets[name]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(f"https://api.github.com/repos/{repo}/releases/latest", timeout=20) as reply:
+        release = json.load(reply)
+    asset, = (entry for entry in release["assets"] if re.fullmatch(pattern, entry["name"]))
+    digest = asset.get("digest") or ""
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+        raise ValueError(f"{name}: publicación sin SHA-256 válido")
+    expected = digest.removeprefix("sha256:")
+    if target.is_file() and checksum(target) == expected:
+        print(f"{name} {release['tag_name']}: ya instalado")
+        return
+
+    with tempfile.NamedTemporaryFile(dir=target.parent) as download:
+        subprocess.run(["curl", "--fail", "--location", "--silent", "--show-error",
+                        "--retry", "2", "--max-time", "300", "--output", download.name,
+                        asset["browser_download_url"]], check=True)
+        path = Path(download.name)
+        if checksum(path) != expected:
+            raise ValueError(f"{name}: SHA-256 incorrecto")
+        temporary = target.with_suffix(target.suffix + ".new")
+        with temporary.open("wb") as output, path.open("rb") as source:
+            import shutil
+            shutil.copyfileobj(source, output)
+        os.chmod(temporary, mode)
+        temporary.replace(target)
+    print(f"{name} {release['tag_name']}: {target}")
+
+args = sys.argv[1:] or ["waywallen"]
+if any(name not in targets for name in args):
+    sys.exit("Uso: actualizar-appimages-caelestia [waywallen] [helium] [plugin]")
+root.mkdir(parents=True, exist_ok=True)
+with (root / ".caelestia-appimages.lock").open("w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    failed = False
+    for name in args:
+        try:
+            update(name)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            print(error, file=sys.stderr)
+            failed = True
+    sys.exit(int(failed))

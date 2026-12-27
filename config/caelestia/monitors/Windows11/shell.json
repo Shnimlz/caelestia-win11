@@ -1,0 +1,23 @@
+{
+    "appearance": {
+        "font": {
+            "icon": {
+                "extraLarge": {
+                    "size": 30
+                },
+                "large": {
+                    "size": 18
+                },
+                "medium": {
+                    "size": 15
+                },
+                "small": {
+                    "size": 12
+                }
+            }
+        },
+        "rounding": {
+            "scale": 0.3
+        }
+    }
+}

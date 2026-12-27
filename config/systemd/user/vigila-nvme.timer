@@ -1,0 +1,9 @@
+[Unit]
+Description=Revisa la NVMe cada hora
+
+[Timer]
+OnStartupSec=3min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target
