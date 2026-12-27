@@ -120,7 +120,7 @@ function M.set(mode)
     if M.mode == "windows" then
         release_all()
         hl.unbind("mouse:272")
-        hl.config({ group = { auto_group = true } })
+        hl.config({ group = { auto_group = true, drag_into_group = 1, merge_groups_on_drag = true, merge_groups_on_groupbar = true } })
     end
     if M.mode ~= "normal" then
         hl.unbind("SUPER + mouse:272")
@@ -138,7 +138,8 @@ function M.set(mode)
             hl.dispatch(hl.dsp.window.drag())
         end, { mouse = true })
     elseif mode == "windows" then
-        hl.config({ group = { auto_group = false, groupbar = { enabled = true, height = BAR, render_titles = true, font_size = 12, gradients = true,
+        -- Sin fusionar: soltar una ventana sobre la barra de otra no las junta en pestañas
+        hl.config({ group = { auto_group = false, drag_into_group = 0, merge_groups_on_drag = false, merge_groups_on_groupbar = false, groupbar = { enabled = true, height = BAR, render_titles = true, font_size = 12, gradients = true,
             indicator_height = 0, rounding = 8, gradient_rounding = 8, gaps_in = 0, gaps_out = 0, middle_click_close = true,
             text_color = "rgba(ffffffff)", text_color_inactive = "rgba(ffffff99)", col = { active = "rgba(202020f2)", inactive = "rgba(2b2b2bf2)", locked_active = "rgba(202020f2)", locked_inactive = "rgba(2b2b2bf2)" } } } })
         hl.bind("mouse:272", down, { non_consuming = true })

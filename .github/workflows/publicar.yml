@@ -86,4 +86,4 @@ jobs:
           v=$(jq -r .version salida/version.json)
           gh release view "$v" >/dev/null 2>&1 && { echo "Ya está publicada"; exit 0; }
           gh release create "$v" --target "$GITHUB_SHA" --title "$v" --notes-file salida/notas.md --latest \
-            salida/*.tar.gz salida/*.sha256 salida/version.json salida/idiomas.sha256 salida/idioma-*.xml salida/caelestia-win11
+            salida/*.tar.gz salida/*.sha256 salida/version.json salida/idioma-*.xml salida/caelestia-win11
