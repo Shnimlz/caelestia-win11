@@ -10,10 +10,15 @@ t=$(mktemp -d)
 # Sin los vídeos: pesan más que todo lo demás y no se instalan
 git archive --prefix=$n/ HEAD -- . ':!media' ':!.github' | tar -x -C "$t"
 cp "$sale/version.json" "$t/$n/"
+# La versión de cada idioma sube sola cuando cambia su archivo
+for f in idiomas/*.json; do
+    v=$(git log -1 --format=%cd --date=format:%Y.%m.%d -- "$f").$(git rev-list --count HEAD -- "$f")
+    jq --indent 1 --arg v "$v" '.version=$v' "$f" >"$t/$n/$f"
+    cp "$t/$n/$f" "$sale/idioma-$(basename "$f")"
+done
 tar -C "$t" --sort=name --owner=0 --group=0 --mtime="@$(jq .fecha "$sale/version.json")" -cf - $n | gzip -9n >"$sale/$n.tar.gz"
 (cd "$sale" && sha256sum $n.tar.gz >$n.tar.gz.sha256)
-python3 -I pruebas/idiomas.py indice >"$sale/idiomas.json"
-for f in idiomas/*.json; do cp "$f" "$sale/idioma-$(basename "$f")"; done
+python3 -I "$t/$n/pruebas/idiomas.py" indice >"$sale/idiomas.json"
 cp local/bin/$n "$sale/"
 antes=$(git describe --tags --abbrev=0 2>/dev/null || true)
 {

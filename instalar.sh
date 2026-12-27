@@ -212,6 +212,8 @@ if ((!simular)); then
     fi
     # Las sumas de lo instalado: así Linux Update sabe qué has cambiado tú
     mkdir -p "$datos"
+    guarda "$datos/manifiesto" # al volver atrás tiene que decir la versión que era
+    guarda "$datos/version.json"
     (cd "$HOME" && grep -E '^\.config/quickshell/|/monitors/Windows11/|/win11\.lua$|/shni-aero/' "$puestos" | sort -u | tr '\n' '\0' | xargs -0 sha256sum) >"$datos/manifiesto"
     if [[ -e $repo/version.json ]]; then
         cp "$repo/version.json" "$datos/version.json"

@@ -34,6 +34,7 @@ echo '{"mio":1}' >"$HOME/.config/caelestia/shell.json"
 echo viejo >"$S/modules/Viejo.qml"; (cd "$HOME" && sha256sum .config/quickshell/caelestia/modules/Viejo.qml >>.local/share/caelestia/win11/manifiesto)
 echo .config/quickshell/caelestia/modules/Viejo.qml >>"$(ls -d "$HOME"/.local/share/caelestia-respaldos/* | head -1)/.nuevos" # como si lo trajera la versión anterior
 echo "// tocado" >>"$S/modules/nexus/Nexus.qml"
+echo '{"version":"vieja"}' >"$HOME/.local/share/caelestia/win11/version.json"
 copia=$("$repo/instalar.sh" --shell --actualizar </dev/null | tail -1)
 [[ -d $copia ]] || falla "--actualizar no escribió la copia"
 [[ -e $S/modules/Viejo.qml ]] && falla "no se quitó lo que ya no viene"
@@ -41,6 +42,7 @@ copia=$("$repo/instalar.sh" --shell --actualizar </dev/null | tail -1)
 grep -q tocado "$S/modules/nexus/Nexus.qml" && falla "no se actualizó un archivo tocado"
 [[ $(cat "$HOME/.config/caelestia/shell.json") == '{"mio":1}' ]] || falla "se pisaron los ajustes"
 "$repo/instalar.sh" --volver "$copia" >/dev/null
+[[ $(jq -r .version "$HOME/.local/share/caelestia/win11/version.json") == vieja ]] || falla "--volver dejó apuntada la versión nueva"
 grep -q tocado "$S/modules/nexus/Nexus.qml" || falla "--volver no restauró"
 
 # Lo del equipo, solo si se pide

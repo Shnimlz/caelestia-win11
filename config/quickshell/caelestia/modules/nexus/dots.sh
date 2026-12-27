@@ -29,22 +29,23 @@ buscar() {
         suma:([$r.assets[]|select(.name|endswith(".sha256"))][0].browser_download_url // "")}'
 }
 
-responde() { timeout 3 qs -c caelestia ipc call drawers isOpen launcher >/dev/null 2>&1; }
+# Con una configuración que no carga, qs también sale con 0: lo que cuenta es lo que contesta
+responde() { [[ $(timeout 3 qs -c caelestia ipc call drawers isOpen launcher 2>/dev/null) =~ ^(0|1|true|false)$ ]]; }
 
 reinicia() {
     timeout 5 qs -c caelestia kill >/dev/null 2>&1
     for _ in {1..30}; do responde || break; sleep 0.2; done
     hyprctl reload >/dev/null 2>&1
     hyprctl eval 'hl.exec_cmd("caelestia shell start -d")' >/dev/null
-    for _ in {1..60}; do responde && return 0; sleep 0.5; done
+    for _ in {1..50}; do responde && sleep 2 && responde && return 0; sleep 0.5; done
     return 1
 }
 
 instala() {
-    local d r url suma v copia
+    local r url suma v copia
     exec 9>"${XDG_RUNTIME_DIR:-/tmp}/caelestia-dots.candado"
     flock -n 9 || exit 3
-    d=$(mktemp -d); trap 'rm -rf -- "$d"' EXIT
+    d=$(mktemp -d); trap 'find "${d:?}" -depth -delete' EXIT # sin «local»: la trampa corre fuera de la función
     anota descarga
     r=$(buscar); url=$(jq -r '.paquete.url // ""' <<<"$r"); suma=$(jq -r '.suma // ""' <<<"$r"); v=$(jq -r '.version // ""' <<<"$r")
     [[ $url == "https://github.com/$repo/"* && $suma == "https://github.com/$repo/"* ]] || { anota error descarga; return 1; }
