@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck lua5.4 jq rsync
@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Paquetes
         run: pacman -Syu --noconfirm --needed --quiet git && git config --global --add safe.directory '*'
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - run: pacman -S --noconfirm --needed --quiet $(cat pruebas/paquetes.txt)
@@ -41,19 +41,25 @@ jobs:
       - id: qt
         run: echo "v=$(pacman -Q qt6-base quickshell | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
       - id: cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v6
         with:
           path: /opt/shell
           key: shell-${{ steps.qt.outputs.v }}-${{ hashFiles('pruebas/shell.txt', 'pruebas/compila.sh') }}
       - name: Compilar el shell
         if: steps.cache.outputs.cache-hit != 'true'
         run: pruebas/compila.sh /opt/shell
+      # Se guarda ya, para no repetirlo si lo que falla es lo de después
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: /opt/shell
+          key: ${{ steps.cache.outputs.cache-primary-key }}
       - run: cp -a /opt/shell/. / && ldconfig
       - name: Arrancar
         run: |
           useradd -m prueba && chown -R prueba .
           su prueba -c 'SALIDA=$PWD/salida pruebas/arranca.sh'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: arranque
@@ -67,7 +73,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Preparar los archivos

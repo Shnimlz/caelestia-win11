@@ -91,7 +91,7 @@ red)
         '{gw:$gw,def:$def,gestor:$gestor,dns:($dns|split(" ")|map(select(.!=""))),lista:[.[]|select(.ifname!="lo")|{name:.ifname,estado:.operstate,mac:.address,mtu:.mtu,ip:[.addr_info[]?|select(.scope=="global")|"\(.local)/\(.prefixlen)"]}]}' ;;
 camara)
     d=$(for v in /dev/video*; do [ -e "$v" ] && printf '%s\t%s\n' "$v" "$(cat /sys/class/video4linux/"${v##*/}"/name 2>/dev/null)"; done | jq -Rn '[inputs|split("\t")|{dev:.[0],name:.[1]}]')
-    u=$(for p in /proc/[0-9]*; do ls -l "$p/fd" 2>/dev/null | grep -q '/dev/video' && cat "$p/comm"; done | sort -u | jq -Rn '[inputs]')
+    u=$(for p in /proc/[0-9]*; do [ -n "$(find "$p/fd" -lname '/dev/video*' -print -quit 2>/dev/null)" ] && cat "$p/comm"; done | sort -u | jq -Rn '[inputs]')
     jq -n --argjson d "${d:-[]}" --argjson u "${u:-[]}" '{camaras:$d,usan:$u}' ;;
 cursores)
     for d in "$HOME/.local/share/icons" "$HOME/.icons" /usr/share/icons; do

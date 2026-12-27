@@ -1,9 +1,13 @@
 # caelestia-win11
 
-Hyprland con el aspecto de Windows 11 y lo bueno de un rice de Arch: menú Inicio, barra de tareas y
-**Configuración** calcados de Windows, más Flip 3D, Alt+Tab con miniaturas, lámpara mágica y los
-salvapantallas de siempre. Son los dots completos de mi PC con CachyOS, sobre el shell
-[Caelestia](https://github.com/caelestia-dots/shell).
+Hyprland con el aspecto de Windows 11 y lo bueno de un rice de Arch, para quien quiere CachyOS sin vivir en la
+terminal: menú Inicio, barra de tareas, **Configuración** y **Administrador de tareas** calcados de Windows, más
+Flip 3D, Alt+Tab con miniaturas, lámpara mágica y los salvapantallas de siempre. Son los dots de mi PC, sobre el
+shell [Caelestia](https://github.com/caelestia-dots/shell).
+
+[![Comprobar y publicar](https://github.com/Shnimlz/caelestia-win11/actions/workflows/publicar.yml/badge.svg)](https://github.com/Shnimlz/caelestia-win11/actions/workflows/publicar.yml)
+
+**[Instalar](#instalar)** · En español y en inglés
 
 <a href="media/configuracion.mp4"><img src="media/configuracion.webp" alt="Recorrido por Configuración: se abre desde Inicio, cambia de tema y busca actualizaciones" width="100%"></a>
 
@@ -14,19 +18,20 @@ actualizaciones de ejemplo.</sub>
 
 ### Configuración
 
-La ventana de ajustes de Windows 11, pero con cosas de Linux que funcionan de verdad:
+La ventana de ajustes de Windows 11, pero con cosas de Linux que funcionan de verdad. Ninguna opción abre una
+terminal:
 
 | Sección | Qué hace |
 |---|---|
 | Sistema | Pantalla (si no confirmas el cambio, se deshace a los 15 s), sonido, notificaciones, energía, almacenamiento, multitarea, instantáneas de Btrfs, portapapeles |
-| Bluetooth y dispositivos | Emparejar, y velocidad, aceleración y rueda del mouse |
-| Red e Internet | Wi-Fi, Ethernet, VPN, modo avión, adaptadores y DNS |
-| Personalización | Fondo, colores, temas, fuentes, bloqueo, Inicio, barra de tareas y paneles |
-| Aplicaciones | Tamaño y fecha de cada paquete, desinstalar, predeterminadas, extensiones del shell |
-| Cuentas · Hora e idioma | Foto, contraseña, usuarios, zona horaria, distribución y repetición del teclado |
+| Bluetooth y dispositivos | Emparejar y ver la batería, impresoras, administrador de dispositivos, mouse |
+| Red e Internet | Wi-Fi, Ethernet, VPN, proxy, IP y DNS (si te quedas sin conexión, vuelve atrás), diagnóstico y conexiones activas |
+| Personalización | Fondo, colores, temas, fuentes (suéltalas para instalarlas), bloqueo, Inicio, barra de tareas y paneles |
+| Aplicaciones | Desinstalar, predeterminadas por categoría o por extensión, programas de Windows, recomendadas, extensiones |
+| Cuentas · Hora e idioma | Foto, contraseña, crear y quitar usuarios, zona horaria, teclado y paquetes de idioma |
 | Juegos · Accesibilidad | Modo de juego, grabación, tamaño del texto, filtros para daltonismo |
 | Privacidad y seguridad | Cortafuegos, arranque seguro, cifrado, SSH, y quién usa el micrófono o la cámara |
-| Linux Update | Repositorios y AUR, historial, huérfanos, firmware |
+| Linux Update | Repositorios, AUR y **estos dots**; historial, puntos de restauración, firmware, `.pacnew` y volver a otra versión |
 
 Actualizar y desinstalar se hace en la propia ventana, con su progreso. La contraseña la pide el cuadro del
 sistema (polkit): la ventana nunca la ve. Si reinicias el shell a mitad, `pacman` sigue y el panel vuelve a
@@ -38,6 +43,39 @@ engancharse.
 |---|---|
 | ![Inicio](media/captura-inicio.webp) | ![Modo claro](media/captura-claro.webp) |
 | ![Personalización](media/captura-personalizacion.webp) | ![Activación](media/captura-activacion.webp) |
+
+### Puntos de restauración
+
+Las instantáneas de Btrfs, como Restaurar sistema: qué programas cambian, restaurar con el equipo encendido y
+deshacerlo si no era eso. Si el punto tiene otro kernel, explica cómo hacerlo desde el menú de arranque.
+
+![Puntos de restauración](media/captura-puntos.webp)
+
+### Administrador de tareas
+
+Procesos agrupados por aplicación, rendimiento, historial, arranque, usuarios, detalles y servicios. `Ctrl+Mayús+Esc`.
+
+![Administrador de tareas](media/captura-tareas.webp)
+
+| `Super+X` | `Super+A` |
+|---|---|
+| ![Vínculos rápidos](media/captura-winx.webp) | ![Configuración rápida](media/captura-rapida.webp) |
+
+### Programas de Windows
+
+Apagado hasta que lo pides. Al activarlo, un clic en un `.exe` lo abre con Proton: antes enseña su icono y su
+editor, y avisa si viene de Internet. Lo que instales aparece en Inicio. No funcionan los juegos con anticheat de
+kernel ni lo que necesita controladores propios, y **no es un sandbox**: el programa ve tus archivos.
+
+![Programas de Windows](media/captura-windows.webp)
+
+### Abrir y guardar
+
+El cuadro que sale cuando un programa te pide un archivo, con el aspecto de Windows 11, miniaturas y la opción de
+soltarle archivos desde el explorador. Es un backend de `xdg-desktop-portal`; se activa en Aplicaciones
+predeterminadas y, si el shell no contesta, sale el de GTK.
+
+![Cuadro de abrir archivos](media/captura-archivos.webp)
 
 ### Menú Inicio
 
@@ -78,6 +116,9 @@ vas juntando varios.
 | `Super+H` / `Super+Mayús+H` | Minimizar / restaurar la última |
 | `Super+Alt+D` | Mostrar el escritorio |
 | `Super+.` | Panel de emojis |
+| `Super+X` / `Super+R` | Vínculos rápidos / Ejecutar |
+| `Super+I` / `Super+A` / `Super+E` | Configuración / Configuración rápida / Explorador |
+| `Ctrl+Mayús+Esc` | Administrador de tareas |
 | `Super+Mayús+S`, `Impr Pant` | Captura de una región |
 
 El resto son los de [Caelestia](https://github.com/caelestia-dots/caelestia), en `config/hypr/hyprland/keybinds.lua`.
@@ -92,31 +133,45 @@ Probado en CachyOS con Hyprland 0.57 (configuración en Lua), Quickshell 0.3.2 y
 > niega. Una versión más nueva también puede quitar piezas que se usan aquí: Linux Update retiene esos dos
 > paquetes (`modules/nexus/retenidos`), pero la terminal no.
 
+La instalación es lo único que se hace en la terminal. Descarga la última versión publicada, comprueba su suma y la
+instala con los paquetes que necesita:
+
 ```bash
-git clone <este repositorio> ~/Github/caelestia-win11
+curl -fsSL https://github.com/Shnimlz/caelestia-win11/releases/latest/download/caelestia-win11 | bash -s install
 ```
 
-Mira primero qué cambiaría:
+O desde el repositorio, mirando antes qué cambiaría:
+
+```bash
+git clone https://github.com/Shnimlz/caelestia-win11 ~/Github/caelestia-win11
+```
 
 ```bash
 ~/Github/caelestia-win11/instalar.sh --simular
 ```
 
-E instala. Lo que ya tuvieras se guarda en `~/.local/share/caelestia-respaldos`:
-
 ```bash
 ~/Github/caelestia-win11/instalar.sh --paquetes
 ```
 
-`--shell` instala solo la parte del shell y respeta tus configuraciones de Hyprland, terminal, etc.
+- **Tu configuración se guarda antes** en `~/.local/share/caelestia-respaldos`: lo que se sustituye y, si el disco es
+  Btrfs o XFS, una copia entera de `~/.config` que no ocupa espacio.
+- Si llevas tus dots con enlaces simbólicos, el instalador no toca los archivos a los que apuntan.
+- Al terminar pregunta si quieres también estas aplicaciones, que se bajan de la página oficial de cada una:
+  [Arke](https://github.com/Koimsurai/Arke) (explorador; en Linux solo hay versiones de prueba),
+  [Helium](https://github.com/imputnet/helium-linux) (navegador),
+  [ArtCraft Launcher](https://github.com/storytold/craft-launcher) (oficina y edición libres) y
+  [Waywallen](https://github.com/waywallen/waywallen) (fondos animados). Están también en Configuración.
+- `--shell` instala solo la parte del shell y respeta tus configuraciones de Hyprland, terminal, etc.
+- `--mi-equipo` añade lo que hay en `equipo/`: mi monitor, mi audio y mis discos. **No lo uses en otro equipo.**
 
-**Revisa esto antes de usarlo en otro equipo**, porque es de mi hardware:
+Las siguientes versiones llegan a **Configuración > Linux Update**. Si una no arranca, vuelve sola a la anterior.
 
-- `config/caelestia/hypr-user.lua`: monitor (`HDMI-A-1`, 1080p a 75 Hz), teclado `latam` y mi ratón.
-- `config/wireplumber`: apaga el audio de mi placa y deja el Bluetooth solo en A2DP.
-- `sistema/gamemode.ini`: para una RX 5500 XT. No se instala solo; va en `/etc`.
-- `local/bin/copia-hdd` y `vigila-nvme`: mis copias y mi disco.
-- Los fondos animados los pone [Waywallen](https://github.com/waywallen/waywallen), que es aparte.
+Para quitarlo todo y dejar lo que tenías:
+
+```bash
+caelestia-win11 uninstall
+```
 
 ## Cómo está hecho
 
@@ -128,11 +183,24 @@ config/quickshell/caelestia/   lo que cambia del shell (el resto se enlaza al pa
     pages/                     una por sección
     datos.sh                   lee el sistema; no cambia nada
     paquetes.sh                instala y quita paquetes, con pkexec
+    instantaneas.py red.sh …   lo que necesita ser root: aceptan unas pocas órdenes y nada más
+    exe.py selector.py apps.py programas de Windows, cuadro de archivos y aplicaciones recomendadas
+  modules/taskmgr/             Administrador de tareas
+  modules/win11/               Win+X, Ejecutar, configuración rápida y avisos
   modules/launcher/            menú Inicio
   modules/bar/                 barra de tareas y vistas previas
 config/caelestia/              ajustes del shell y de Hyprland propios
 local/share/caelestia/plugins/shni-aero/   Flip 3D, minimizar, salvapantallas, bienvenida
+idiomas/                       un JSON por idioma
+equipo/                        lo que solo vale para mi PC
+pruebas/                       lo que se comprueba en cada commit
 ```
+
+En cada commit se revisa la sintaxis, los idiomas y el instalador, y se arranca el shell sin pantalla para abrir todas
+las páginas en los dos idiomas. Si pasa y es de `main`, se publica una versión.
+
+**Para traducirlo a otro idioma**, copia `idiomas/en.json` con el código del tuyo, traduce los valores y pásale
+`pruebas/idiomas.py`.
 
 Lo que cambias en Configuración sobre Hyprland se guarda en `~/.config/caelestia/hypr-settings.lua`, que se
 carga al final. Bórralo, junto con `hypr-settings.json`, para volver a tu configuración.
@@ -149,7 +217,9 @@ claves y correos antes de publicar.
 - Wi-Fi, Ethernet y modo avión necesitan NetworkManager. Con systemd-networkd o iwd solo se ve la conexión.
 - Al instalar, `pacman` responde solo con sus opciones por defecto. Si hay un conflicto que exige elegir, se
   detiene sin cambiar nada y hay que resolverlo en la terminal.
-- Los textos están en español; el resto del shell sigue en inglés porque aún no trae traducciones.
+- El consumo de red por proceso necesita que el kernel en uso sea el instalado: tras actualizarlo, reinicia.
+- La batería de algunos auriculares Bluetooth solo se conoce con el modo de llamada (HFP) encendido; hay un botón.
+- Restaurar un punto devuelve el sistema, no tu carpeta personal, y no sustituye a una copia de seguridad.
 - La luz nocturna y los filtros de color usan un sombreador de pantalla: apágalos para jugar.
 - Hyprland no ejecuta los programas de `autostart` por sí solo; la página de Inicio de sesión lo avisa.
 

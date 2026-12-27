@@ -106,7 +106,8 @@ fi
 trabajo=$(mktemp -d)
 puestos=$trabajo/puestos
 tmp=$trabajo/archivo
-: >"$puestos" >"$tmp"
+: >"$puestos"
+: >"$tmp"
 trap 'unlink "$puestos"; unlink "$tmp"; rmdir "$trabajo"' EXIT
 
 abre_copia() {
