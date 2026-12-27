@@ -22,7 +22,7 @@ Item {
     readonly property alias flickable: flickable
     property bool showTitle: true
 
-    // Títulos de las páginas de encima; se fijan al abrir para que no bailen al cerrar
+    // Las páginas de encima (la primera, por número); se fijan al abrir para que no bailen al cerrar
     property var crumbs: []
 
     // El contenido es la columna; lo demás (datos, temporizadores, diálogos) solo vive aquí
@@ -37,7 +37,7 @@ Item {
         }
         if (depth > 0) {
             const stack = [...nState.subPageIdxStack];
-            crumbs = [PageRegistry.pages[nState.currentPageIdx].label, ...stack.slice(0, depth - 1).map(k => PageRegistry.subs[k] ?? "")];
+            crumbs = [nState.currentPageIdx, ...stack.slice(0, depth - 1)];
         }
     }
 
@@ -56,13 +56,13 @@ Item {
             Row {
                 id: crumb
 
-                required property string modelData
+                required property var modelData
                 required property int index
 
                 spacing: 0
 
                 StyledText {
-                    text: crumb.modelData
+                    text: (crumb.index === 0 ? PageRegistry.pages[crumb.modelData]?.label : PageRegistry.subs[crumb.modelData]) ?? ""
                     font: Fluent.font(28, Font.DemiBold)
                     color: crumbMouse.pressed ? Fluent.text3 : crumbMouse.containsMouse ? Fluent.text : Fluent.text2
 

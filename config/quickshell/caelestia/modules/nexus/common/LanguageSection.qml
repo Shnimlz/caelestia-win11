@@ -17,7 +17,8 @@ ColumnLayout {
     property string failed
 
     function pretty(code: string): string {
-        const n = Qt.locale(code).nativeLanguageName || code;
+        // «es» y «en» a secas darían «Español de España» y «American English»
+        const n = { es: "Español", en: "English" }[code] ?? (Qt.locale(code).nativeLanguageName || code);
         return n[0].toUpperCase() + n.slice(1);
     }
 

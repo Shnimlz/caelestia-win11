@@ -56,7 +56,8 @@ ColumnLayout {
             readonly property bool own: !root.actions.some(a => a.value === key.do)
 
             icon: root.mouse ? "mouse" : "keyboard"
-            label: key.label ?? modelData
+            // El nombre se traduce al mostrarlo: guardado se quedaría en el idioma de aquel día
+            label: root.mouse ? L10n.t("Botón %1").arg(modelData.slice(6) - 271) : key.label || L10n.t("Tecla %1").arg(modelData.slice(5))
             options: own ? [{ text: key.text ?? "", value: key.do }, ...root.actions] : root.actions
             current: key.do
             onChosen: v => {
@@ -99,7 +100,7 @@ ColumnLayout {
         id: pick
 
         title: root.mouse ? L10n.t("Pulsa aquí el botón del mouse") : L10n.t("Pulsa la tecla")
-        message: root.mouse ? L10n.t("Si no pasa nada, ese botón lo gestiona el propio mouse (los de DPI, por ejemplo).") : ""
+        message: root.mouse ? L10n.t("Si no pasa nada, ese botón ya está en la lista o lo gestiona el propio mouse (los de DPI, por ejemplo).") : ""
         acceptLabel: ""
         content: Rectangle {
             implicitHeight: 110
@@ -119,7 +120,7 @@ ColumnLayout {
             Keys.onPressed: event => {
                 event.accepted = true;
                 if (!root.mouse && event.key !== Qt.Key_Escape)
-                    done(`code:${event.nativeScanCode}`, event.text.trim() || L10n.t("Tecla %1").arg(event.nativeScanCode));
+                    done(`code:${event.nativeScanCode}`, event.text.trim());
                 else if (event.key === Qt.Key_Escape)
                     pick.open = false;
             }
@@ -132,7 +133,7 @@ ColumnLayout {
                     // Izquierdo, derecho y central se quedan como están: sin ellos no se podría deshacer
                     const n = Math.round(Math.log2(event.button));
                     if (n >= 3)
-                        parent.done(`mouse:${272 + n}`, L10n.t("Botón %1").arg(n + 1));
+                        parent.done(`mouse:${272 + n}`, "");
                 }
             }
             MaterialIcon {

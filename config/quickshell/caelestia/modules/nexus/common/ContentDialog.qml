@@ -26,8 +26,9 @@ Item {
     signal cancelled
 
     function accept(): void {
-        open = false;
+        // Primero se avisa: muchos diálogos olvidan lo elegido al cerrarse
         accepted();
+        open = false;
     }
 
     function cancel(): void {

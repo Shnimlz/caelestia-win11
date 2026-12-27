@@ -5908,8 +5908,8 @@ Se liberarán %2.</source>
         <translation>If you end it, your session may close or become unusable, and you'll lose unsaved work.</translation>
     </message>
     <message>
-        <source>Si no pasa nada, ese botón lo gestiona el propio mouse (los de DPI, por ejemplo).</source>
-        <translation>If nothing happens, that button is handled by the mouse itself (the DPI ones, for example).</translation>
+        <source>Si no pasa nada, ese botón ya está en la lista o lo gestiona el propio mouse (los de DPI, por ejemplo).</source>
+        <translation>If nothing happens, that button is already in the list or is handled by the mouse itself (the DPI ones, for example).</translation>
     </message>
     <message>
         <source>Si tienes problemas con el equipo, estas opciones pueden ayudar.</source>
