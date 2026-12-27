@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.Plugins
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 

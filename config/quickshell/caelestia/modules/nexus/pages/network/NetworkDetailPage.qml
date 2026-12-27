@@ -91,7 +91,7 @@ PageBase {
             nState.closeSubPage();
     }
 
-    title: root.ssid || Es.tr("Network")
+    title: root.ssid || Tr.tr("Network")
     isSubPage: true
 
     Component.onCompleted: {
@@ -110,12 +110,12 @@ PageBase {
             Layout.bottomMargin: 12
             icon: "wifi"
             label: root.ssid
-            subtext: root.isActive ? "Conectado" : "Red guardada"
+            subtext: root.isActive ? L10n.t("Conectado") : L10n.t("Red guardada")
 
             TextButton {
                 visible: root.isActive
                 type: TextButton.Tonal
-                text: "Desconectar"
+                text: L10n.t("Desconectar")
                 onClicked: {
                     Nmcli.disconnectFromNetwork();
                     root.nState.closeSubPage();
@@ -123,7 +123,7 @@ PageBase {
             }
             TextButton {
                 type: TextButton.Tonal
-                text: "Olvidar"
+                text: L10n.t("Olvidar")
                 onClicked: {
                     Nmcli.forgetNetwork(root.ssid);
                     root.nState.closeSubPage();
@@ -134,43 +134,43 @@ PageBase {
         // ---- Connection info (only shows when active) ---------------------------------
         SectionHeader {
             first: true
-            text: Es.tr("Connection")
+            text: Tr.tr("Connection")
             visible: root.isActive
         }
 
         InfoRow {
             first: true
             icon: "signal_wifi_4_bar"
-            label: Es.tr("Signal")
+            label: Tr.tr("Signal")
             value: root.ap ? Strings.percent(root.ap.strength) : "—"
             visible: root.isActive
         }
 
         InfoRow {
             icon: "lock"
-            label: Es.tr("Security")
-            value: root.ap?.security || Es.trCtx("Open", "wifi security type")
+            label: Tr.tr("Security")
+            value: root.ap?.security || Tr.trCtx("Open", "wifi security type")
             visible: root.isActive
         }
 
         InfoRow {
             icon: "graphic_eq"
-            label: Es.tr("Frequency")
+            label: Tr.tr("Frequency")
             // TRANSLATORS: %1 = channel frequency; MHz is a unit, leave it untranslated
-            value: root.ap && root.ap.frequency > 0 ? Es.tr("%1 MHz").arg(root.ap.frequency) : "—"
+            value: root.ap && root.ap.frequency > 0 ? Tr.tr("%1 MHz").arg(root.ap.frequency) : "—"
             visible: root.isActive
         }
 
         InfoRow {
             icon: "lan"
-            label: Es.tr("IP address")
+            label: Tr.tr("IP address")
             value: root.details?.ipAddress || "—"
             visible: root.isActive
         }
 
         InfoRow {
             icon: "router"
-            label: Es.tr("Gateway")
+            label: Tr.tr("Gateway")
             value: root.details?.gateway || "—"
             visible: root.isActive
         }
@@ -178,7 +178,7 @@ PageBase {
         InfoRow {
             last: true
             icon: "memory"
-            label: Es.tr("MAC address")
+            label: Tr.tr("MAC address")
             value: root.details?.macAddress || "—"
             visible: root.isActive
         }
@@ -186,15 +186,15 @@ PageBase {
         // ---- Behaviour -------------------------------------------------------
         SectionHeader {
             first: !root.isActive
-            text: Es.tr("Behaviour")
+            text: Tr.tr("Behaviour")
         }
 
         ToggleRow {
             Layout.fillWidth: true
             first: true
             last: true
-            text: Es.tr("Connect automatically")
-            subtext: Es.tr("Join this network when it's in range")
+            text: Tr.tr("Connect automatically")
+            subtext: Tr.tr("Join this network when it's in range")
             checked: root.autoconnect
             enabled: root.ipLoaded
             onToggled: {
@@ -205,7 +205,7 @@ PageBase {
 
         // ---- IPv4 ------------------------------------------------------------
         SectionHeader {
-            text: Es.tr("IPv4")
+            text: Tr.tr("IPv4")
         }
 
         SelectRow {
@@ -213,9 +213,9 @@ PageBase {
 
             first: true
             last: root.ipMethod === "auto"
-            label: Es.tr("IP assignment")
+            label: Tr.tr("IP assignment")
             // TRANSLATORS: DHCP and DNS are protocol names, leave them untranslated
-            fallbackText: Es.tr("Automatic (DHCP)")
+            fallbackText: Tr.tr("Automatic (DHCP)")
             fallbackIcon: "lan"
 
             onSelected: item => root.ipMethod = item === manualItem ? "manual" : (item === autoDnsItem ? "auto-dns" : "auto")
@@ -225,19 +225,19 @@ PageBase {
                     id: autoItem
 
                     icon: "lan"
-                    text: Es.tr("Automatic (DHCP)")
+                    text: Tr.tr("Automatic (DHCP)")
                 },
                 MenuItem {
                     id: autoDnsItem
 
                     icon: "dns"
-                    text: Es.tr("Automatic, DNS only")
+                    text: Tr.tr("Automatic, DNS only")
                 },
                 MenuItem {
                     id: manualItem
 
                     icon: "edit"
-                    text: Es.trCtx("Manual", "ip configuration method")
+                    text: Tr.trCtx("Manual", "ip configuration method")
                 }
             ]
 
@@ -321,10 +321,10 @@ PageBase {
 
                             Layout.fillWidth: true
                             // TRANSLATORS: CIDR is a networking term, leave it untranslated
-                            placeholderText: Es.tr("Address (CIDR)")
+                            placeholderText: Tr.tr("Address (CIDR)")
                             leadingIcon: "router"
-                            supportingText: Es.tr("IP and prefix, e.g. 192.168.1.50/24")
-                            errorText: Es.tr("Enter a valid address in CIDR notation")
+                            supportingText: Tr.tr("IP and prefix, e.g. 192.168.1.50/24")
+                            errorText: Tr.tr("Enter a valid address in CIDR notation")
                             inputMethodHints: Qt.ImhNoPredictiveText
                             validate: /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\/(?:3[0-2]|[12]?\d)$/
                         }
@@ -333,9 +333,9 @@ PageBase {
                             id: gatewayField
 
                             Layout.fillWidth: true
-                            placeholderText: Es.tr("Gateway")
+                            placeholderText: Tr.tr("Gateway")
                             leadingIcon: "exit_to_app"
-                            errorText: Es.tr("Enter a valid gateway address")
+                            errorText: Tr.tr("Enter a valid gateway address")
                             inputMethodHints: Qt.ImhNoPredictiveText
                             validate: /^$|^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/
                         }
@@ -346,11 +346,11 @@ PageBase {
                     id: dnsField
 
                     Layout.fillWidth: true
-                    placeholderText: Es.tr("DNS servers")
+                    placeholderText: Tr.tr("DNS servers")
                     leadingIcon: "dns"
                     // TRANSLATORS: describes the DNS servers field above: several addresses separated by commas
-                    supportingText: Es.tr("Comma-separated")
-                    errorText: Es.tr("Enter valid DNS server addresses")
+                    supportingText: Tr.tr("Comma-separated")
+                    errorText: Tr.tr("Enter valid DNS server addresses")
                     inputMethodHints: Qt.ImhNoPredictiveText
                     validate: /^$|^\s*(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\s*,\s*(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d))*\s*$/
                 }
@@ -398,7 +398,7 @@ PageBase {
                 TextMetrics {
                     id: applyMetrics
 
-                    text: Es.tr("Apply")
+                    text: Tr.tr("Apply")
                     font: applyBtn.font
                 }
 

@@ -10,22 +10,22 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Micrófono"
+    title: L10n.t("Micrófono")
 
     PageColumn {
         page: root
 
         ToggleRow {
             icon: "mic"
-            text: "Acceso al micrófono"
-            subtext: Audio.source ? `Apagarlo silencia ${Audio.source.description || Audio.source.name} para todas las aplicaciones` : "No hay ningún micrófono"
+            text: L10n.t("Acceso al micrófono")
+            subtext: Audio.source ? L10n.t("Apagarlo silencia %1 para todas las aplicaciones").arg(Audio.source.description || Audio.source.name) : L10n.t("No hay ningún micrófono")
             disabled: !Audio.source
             checked: !!Audio.source && !Audio.sourceMuted
             onToggled: Audio.setStreamMuted(Audio.source, !checked)
         }
 
         SectionHeader {
-            text: "Lo están usando ahora"
+            text: L10n.t("Lo están usando ahora")
         }
 
         Repeater {
@@ -40,14 +40,14 @@ PageBase {
 
                 icon: "graphic_eq"
                 label: Audio.getStreamName(modelData)
-                subtext: "Escuchando"
+                subtext: L10n.t("Escuchando")
             }
         }
 
         Card {
             visible: users.count === 0
             icon: "check_circle"
-            label: "Ninguna aplicación está usando el micrófono"
+            label: L10n.t("Ninguna aplicación está usando el micrófono")
         }
     }
 }

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -12,7 +13,7 @@ PageBase {
 
     readonly property var info: data.value ?? ({})
 
-    title: "Fecha y hora"
+    title: L10n.t("Fecha y hora")
 
     Datos {
         id: data
@@ -49,21 +50,21 @@ PageBase {
         InfoBar {
             visible: set.failure !== ""
             severity: "error"
-            title: "No se pudo cambiar"
+            title: L10n.t("No se pudo cambiar")
             message: set.failure
         }
 
         SwitchCard {
             icon: "update"
-            label: "Ajustar hora automáticamente"
-            subtext: root.info.NTPSynchronized === "yes" ? "El reloj está sincronizado con un servidor de hora" : "Sin sincronizar"
+            label: L10n.t("Ajustar hora automáticamente")
+            subtext: root.info.NTPSynchronized === "yes" ? L10n.t("El reloj está sincronizado con un servidor de hora") : L10n.t("Sin sincronizar")
             on: root.info.NTP === "yes"
             onFlipped: v => root.run("set-ntp", v ? "true" : "false")
         }
 
         Card {
             icon: "public"
-            label: "Zona horaria"
+            label: L10n.t("Zona horaria")
             subtext: (root.info.Timezone ?? "…").replace(/_/g, " ")
             clickable: true
             onClicked: picker.open = true
@@ -71,16 +72,16 @@ PageBase {
 
         SwitchCard {
             icon: "developer_board"
-            label: "Reloj del equipo en hora local"
-            subtext: "Solo hace falta si compartes el equipo con Windows y las horas no coinciden"
+            label: L10n.t("Reloj del equipo en hora local")
+            subtext: L10n.t("Solo hace falta si compartes el equipo con Windows y las horas no coinciden")
             on: root.info.LocalRTC === "yes"
             onFlipped: v => root.run("set-local-rtc", v ? "1" : "0")
         }
 
         NavRow {
             icon: "schedule"
-            text: "Formato de hora"
-            subtext: "12 o 24 horas"
+            text: L10n.t("Formato de hora")
+            subtext: L10n.t("12 o 24 horas")
             onClicked: root.nState.open("language/hora.region")
         }
     }
@@ -90,8 +91,8 @@ PageBase {
 
         property string zone
 
-        title: "Zona horaria"
-        acceptLabel: "Cambiar"
+        title: L10n.t("Zona horaria")
+        acceptLabel: L10n.t("Cambiar")
         acceptAllowed: zone !== ""
         contentHeight: 360
         onOpenChanged: zone = ""
@@ -103,7 +104,7 @@ PageBase {
                 id: find
 
                 Layout.fillWidth: true
-                placeholderText: "Ciudad o continente"
+                placeholderText: L10n.t("Ciudad o continente")
             }
             ListView {
                 Layout.fillWidth: true
@@ -143,7 +144,7 @@ PageBase {
         signal flipped(value: bool)
 
         StyledText {
-            text: row.on ? "Activado" : "Desactivado"
+            text: row.on ? L10n.t("Activado") : L10n.t("Desactivado")
         }
         StyledSwitch {
             checked: row.on

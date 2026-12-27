@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Io
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.fluent
 
@@ -13,7 +14,7 @@ PageBase {
         HyprSettings.set("mouse", Object.assign({ sensitivity: 0, accel: false, natural: false, left: false, scroll: 1 }, m, patch, { devices: names }));
     }
 
-    title: "Mouse"
+    title: L10n.t("Mouse")
 
     // Los ajustes por dispositivo de Hyprland ganan al general, así que se aplican también a cada ratón
     Process {
@@ -33,8 +34,8 @@ PageBase {
 
         ChoiceRow {
             icon: "mouse"
-            label: "Botón principal del mouse"
-            options: [{ text: "Izquierdo", value: false }, { text: "Derecho", value: true }]
+            label: L10n.t("Botón principal del mouse")
+            options: [{ text: L10n.t("Izquierdo"), value: false }, { text: L10n.t("Derecho"), value: true }]
             current: root.m.left ?? false
             onChosen: v => root.put({ left: v })
         }
@@ -45,7 +46,7 @@ PageBase {
             property real pending: ((root.m.sensitivity ?? 0) + 1) / 2
 
             icon: "speed"
-            label: "Velocidad del puntero de mouse"
+            label: L10n.t("Velocidad del puntero de mouse")
             valueLabel: Math.round(value * 20)
             wheelStep: 0.05
             value: pending
@@ -64,27 +65,27 @@ PageBase {
 
         ToggleRow {
             icon: "acute"
-            text: "Mejorar la precisión del puntero"
-            subtext: "Aceleración del mouse. Para juegos suele ser mejor apagada."
+            text: L10n.t("Mejorar la precisión del puntero")
+            subtext: L10n.t("Aceleración del mouse. Para juegos suele ser mejor apagada.")
             checked: root.m.accel ?? false
             onToggled: root.put({ accel: checked })
         }
 
         SectionHeader {
-            text: "Desplazamiento"
+            text: L10n.t("Desplazamiento")
         }
 
         ChoiceRow {
             icon: "swipe_vertical"
-            label: "Dirección de desplazamiento"
-            options: [{ text: "La rueda hacia abajo baja la página", value: false }, { text: "La rueda hacia abajo sube la página", value: true }]
+            label: L10n.t("Dirección de desplazamiento")
+            options: [{ text: L10n.t("La rueda hacia abajo baja la página"), value: false }, { text: L10n.t("La rueda hacia abajo sube la página"), value: true }]
             current: root.m.natural ?? false
             onChosen: v => root.put({ natural: v })
         }
         StepperRow {
             icon: "unfold_more"
-            label: "Velocidad de la rueda"
-            subtext: "Multiplica cuánto avanza cada giro"
+            label: L10n.t("Velocidad de la rueda")
+            subtext: L10n.t("Multiplica cuánto avanza cada giro")
             from: 0.1
             to: 5
             stepSize: 0.1
@@ -93,13 +94,13 @@ PageBase {
         }
 
         SectionHeader {
-            text: "Relacionado"
+            text: L10n.t("Relacionado")
         }
 
         NavRow {
             icon: "arrow_selector_tool"
-            text: "Puntero del mouse"
-            subtext: "Tamaño y estilo"
+            text: L10n.t("Puntero del mouse")
+            subtext: L10n.t("Tamaño y estilo")
             onClicked: root.nState.open("accessibility/acc.puntero")
         }
     }

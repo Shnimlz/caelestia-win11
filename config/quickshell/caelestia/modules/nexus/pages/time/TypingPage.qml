@@ -7,35 +7,35 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Escritura"
+    title: L10n.t("Escritura")
 
     PageColumn {
         page: root
 
         ChoiceRow {
             icon: "keyboard"
-            label: "Distribución del teclado"
-            subtext: `En uso: ${Hypr.kbLayoutFull}`
-            options: [{ text: "Español (Latinoamérica)", value: "latam" }, { text: "Español (España)", value: "es" }, { text: "Inglés (EE. UU.)", value: "us" }, { text: "Inglés (Reino Unido)", value: "gb" }, { text: "Portugués (Brasil)", value: "br" }, { text: "Francés", value: "fr" }, { text: "Alemán", value: "de" }, { text: "Italiano", value: "it" }]
+            label: L10n.t("Distribución del teclado")
+            subtext: L10n.t("En uso: %1").arg(Hypr.kbLayoutFull)
+            options: [{ text: L10n.t("Español (Latinoamérica)"), value: "latam" }, { text: L10n.t("Español (España)"), value: "es" }, { text: L10n.t("Inglés (EE. UU.)"), value: "us" }, { text: L10n.t("Inglés (Reino Unido)"), value: "gb" }, { text: L10n.t("Portugués (Brasil)"), value: "br" }, { text: L10n.t("Francés"), value: "fr" }, { text: L10n.t("Alemán"), value: "de" }, { text: L10n.t("Italiano"), value: "it" }]
             current: HyprSettings.get("input.layout", Hypr.defaultKbLayout)
             fallbackText: Hypr.defaultKbLayout
             onChosen: v => HyprSettings.set("input.layout", v)
         }
         ToggleRow {
             icon: "pin"
-            text: "Activar Bloq Num al iniciar"
+            text: L10n.t("Activar Bloq Num al iniciar")
             checked: HyprSettings.get("input.numlock", Hypr.numLock)
             onToggled: HyprSettings.set("input.numlock", checked)
         }
 
         SectionHeader {
-            text: "Repetición de teclas"
+            text: L10n.t("Repetición de teclas")
         }
 
         StepperRow {
             icon: "hourglass_top"
-            label: "Espera antes de repetir"
-            subtext: "Milisegundos con la tecla pulsada"
+            label: L10n.t("Espera antes de repetir")
+            subtext: L10n.t("Milisegundos con la tecla pulsada")
             from: 100
             to: 1000
             stepSize: 50
@@ -44,8 +44,8 @@ PageBase {
         }
         StepperRow {
             icon: "keyboard_double_arrow_right"
-            label: "Velocidad de repetición"
-            subtext: "Letras por segundo"
+            label: L10n.t("Velocidad de repetición")
+            subtext: L10n.t("Letras por segundo")
             from: 5
             to: 100
             stepSize: 5
@@ -54,9 +54,9 @@ PageBase {
         }
         TextFieldRow {
             icon: "edit"
-            label: "Prueba aquí"
-            subtext: "Mantén una letra pulsada para notar el cambio"
-            placeholderText: "Escribe algo"
+            label: L10n.t("Prueba aquí")
+            subtext: L10n.t("Mantén una letra pulsada para notar el cambio")
+            placeholderText: L10n.t("Escribe algo")
         }
     }
 }

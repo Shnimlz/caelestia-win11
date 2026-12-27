@@ -8,7 +8,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Multitarea"
+    title: L10n.t("Multitarea")
 
     PageColumn {
         page: root
@@ -16,36 +16,36 @@ PageBase {
         InfoBar {
             visible: !Hooks.hasFunction("aero.toggle")
             severity: "warning"
-            title: "El plugin Aero está apagado"
-            message: "Flip 3D, las miniaturas de Alt+Tab y minimizar dependen de él."
-            action: "Extensiones"
+            title: L10n.t("El plugin Aero está apagado")
+            message: L10n.t("Flip 3D, las miniaturas de Alt+Tab y minimizar dependen de él.")
+            action: L10n.t("Extensiones")
             onClicked: root.nState.open("apps/plugins")
         }
 
         SectionHeader {
             first: true
-            text: "Ventanas"
+            text: L10n.t("Ventanas")
         }
 
         ToggleRow {
             icon: "grid_view"
-            text: "Acoplar ventanas"
-            subtext: "Las ventanas flotantes se pegan a los bordes y entre sí al moverlas"
+            text: L10n.t("Acoplar ventanas")
+            subtext: L10n.t("Las ventanas flotantes se pegan a los bordes y entre sí al moverlas")
             checked: HyprSettings.get("windows.snap", false)
             onToggled: HyprSettings.set("windows.snap", checked)
         }
         ChoiceRow {
             icon: "view_quilt"
-            label: "Mosaico"
-            subtext: "Cómo se reparten las ventanas que no flotan"
-            options: [{ text: "En espiral (dwindle)", value: "dwindle" }, { text: "Principal y pila (master)", value: "master" }]
+            label: L10n.t("Mosaico")
+            subtext: L10n.t("Cómo se reparten las ventanas que no flotan")
+            options: [{ text: L10n.t("En espiral (dwindle)"), value: "dwindle" }, { text: L10n.t("Principal y pila (master)"), value: "master" }]
             current: HyprSettings.get("windows.layout", "dwindle")
             onChosen: v => HyprSettings.set("windows.layout", v)
         }
         ToggleRow {
             icon: "waves"
-            text: "Ventanas gelatinosas"
-            subtext: "Las ventanas se estiran al moverlas, como en Compiz"
+            text: L10n.t("Ventanas gelatinosas")
+            subtext: L10n.t("Las ventanas se estiran al moverlas, como en Compiz")
             checked: HyprSettings.get("windows.wobble", true)
             onToggled: HyprSettings.set("windows.wobble", checked)
         }
@@ -56,8 +56,8 @@ PageBase {
 
         NavRow {
             icon: "view_in_ar"
-            text: "Flip 3D, sonidos y salvapantallas"
-            subtext: "Ajustes del plugin Aero"
+            text: L10n.t("Flip 3D, sonidos y salvapantallas")
+            subtext: L10n.t("Ajustes del plugin Aero")
             onClicked: {
                 root.nState.selectedPluginDir = Array.from(Plugins.plugins).find(p => p.id === "shni/aero")?.dir ?? "";
                 root.nState.open("apps/plugins/plugins.detalle");
@@ -66,12 +66,12 @@ PageBase {
 
         Expander {
             icon: "keyboard"
-            label: "Atajos de teclado"
-            subtext: "Los que definen tus archivos de Hyprland"
+            label: L10n.t("Atajos de teclado")
+            subtext: L10n.t("Los que definen tus archivos de Hyprland")
             open: true
 
             Shortcut {
-                label: "Cambiar de ventana con miniaturas"
+                label: L10n.t("Cambiar de ventana con miniaturas")
                 keys: ["Alt", "Tab"]
             }
             Shortcut {
@@ -79,15 +79,15 @@ PageBase {
                 keys: ["Super", "Tab"]
             }
             Shortcut {
-                label: "Minimizar la ventana"
+                label: L10n.t("Minimizar la ventana")
                 keys: ["Super", "H"]
             }
             Shortcut {
-                label: "Restaurar la última minimizada"
-                keys: ["Super", "Mayús", "H"]
+                label: L10n.t("Restaurar la última minimizada")
+                keys: ["Super", L10n.t("Mayús"), "H"]
             }
             Shortcut {
-                label: "Mostrar el escritorio"
+                label: L10n.t("Mostrar el escritorio")
                 keys: ["Super", "Alt", "D"]
             }
         }

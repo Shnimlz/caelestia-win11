@@ -18,7 +18,7 @@ Item {
 
     required property var popouts
 
-    property string hoveredTitle: "Bandeja de sistema y estado"
+    property string hoveredTitle: L10n.t("Bandeja de sistema y estado")
 
     readonly property var trayItems: SystemTray.items.values.filter(
         i => i.status !== Status.Passive && !GlobalConfig.bar.tray.hiddenIcons.includes(i.id)
@@ -30,7 +30,7 @@ Item {
             list.push({
                 id: "lockstatus",
                 icon: "keyboard_capslock_badge",
-                label: "Bloq Mayús activado",
+                label: L10n.t("Bloq Mayús activado"),
                 popout: "lockstatus",
                 active: true
             });
@@ -39,7 +39,7 @@ Item {
             list.push({
                 id: "lockstatus_num",
                 icon: "looks_one",
-                label: "Bloq Num activado",
+                label: L10n.t("Bloq Num activado"),
                 popout: "lockstatus",
                 active: true
             });
@@ -47,21 +47,21 @@ Item {
         list.push({
             id: "audio",
             icon: Icons.getVolumeIcon(Audio.volume, Audio.muted),
-            label: Audio.muted ? "Audio: Silenciado" : `Audio: ${Math.round(Audio.volume * 100)}%`,
+            label: Audio.muted ? L10n.t("Audio: Silenciado") : L10n.t("Audio: %1%").arg(Math.round(Audio.volume * 100)),
             popout: "audio",
             active: !Audio.muted
         });
         list.push({
             id: "network",
             icon: Nmcli.activeEthernet ? "cable" : (Nmcli.active ? Icons.getNetworkIcon(Nmcli.active.strength ?? 0) : "wifi_off"),
-            label: Nmcli.activeEthernet ? "Red: Ethernet conectada" : (Nmcli.active ? `Wi-Fi: ${Nmcli.active.ssid}` : "Red: Desconectado"),
+            label: Nmcli.activeEthernet ? L10n.t("Red: Ethernet conectada") : (Nmcli.active ? `Wi-Fi: ${Nmcli.active.ssid}` : L10n.t("Red: Desconectado")),
             popout: "network",
             active: Boolean(Nmcli.activeEthernet || Nmcli.active)
         });
         list.push({
             id: "bluetooth",
             icon: !Bluetooth.defaultAdapter?.enabled ? "bluetooth_disabled" : (Bluetooth.devices.values.some(d => d.connected) ? "bluetooth_connected" : "bluetooth"),
-            label: !Bluetooth.defaultAdapter?.enabled ? "Bluetooth: Apagado" : "Bluetooth: Encendido",
+            label: !Bluetooth.defaultAdapter?.enabled ? L10n.t("Bluetooth: Apagado") : L10n.t("Bluetooth: Encendido"),
             popout: "bluetooth",
             active: Boolean(Bluetooth.defaultAdapter?.enabled)
         });
@@ -71,7 +71,7 @@ Item {
         list.push({
             id: "battery",
             icon: battIcon,
-            label: !UPower.displayDevice.isLaptopBattery ? "Modo de energía" : `Batería: ${Math.round(UPower.displayDevice.percentage * 100)}%`,
+            label: !UPower.displayDevice.isLaptopBattery ? L10n.t("Modo de energía") : L10n.t("Batería: %1%").arg(Math.round(UPower.displayDevice.percentage * 100)),
             popout: "battery",
             active: true
         });
@@ -80,7 +80,7 @@ Item {
                 id: "kblayout",
                 icon: "keyboard",
                 textBadge: Hypr.kbLayout,
-                label: `Teclado: ${Hypr.kbLayout}`,
+                label: L10n.t("Teclado: %1").arg(Hypr.kbLayout),
                 popout: "kblayout",
                 active: false
             });
@@ -143,8 +143,8 @@ Item {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
-                        onEntered: root.hoveredTitle = trayTile.modelData.title || trayTile.modelData.tooltipTitle || trayTile.modelData.id || "Aplicación en bandeja"
-                        onExited: root.hoveredTitle = "Bandeja de sistema y estado"
+                        onEntered: root.hoveredTitle = trayTile.modelData.title || trayTile.modelData.tooltipTitle || trayTile.modelData.id || L10n.t("Aplicación en bandeja")
+                        onExited: root.hoveredTitle = L10n.t("Bandeja de sistema y estado")
                         onClicked: event => {
                             if (event.button === Qt.LeftButton) {
                                 trayTile.modelData.activate();
@@ -243,7 +243,7 @@ Item {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onEntered: root.hoveredTitle = statusTile.modelData.label
-                        onExited: root.hoveredTitle = "Bandeja de sistema y estado"
+                        onExited: root.hoveredTitle = L10n.t("Bandeja de sistema y estado")
                         onClicked: {
                             if (statusTile.modelData.popout) {
                                 root.popouts.currentName = statusTile.modelData.popout;

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -10,7 +11,7 @@ PageBase {
 
     property real pending: GlobalConfig.appearance.font.scale
 
-    title: "Tamaño del texto"
+    title: L10n.t("Tamaño del texto")
 
     PageColumn {
         page: root
@@ -26,7 +27,7 @@ PageBase {
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: "Así se verá el texto"
+                    text: L10n.t("Así se verá el texto")
                     color: Fluent.text
                     font.family: Fluent.family
                     font.pixelSize: 20 * root.pending
@@ -34,7 +35,7 @@ PageBase {
                 }
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: "Mueve el control y pulsa Aplicar cuando te guste."
+                    text: L10n.t("Mueve el control y pulsa Aplicar cuando te guste.")
                     color: Fluent.text2
                     font.family: Fluent.family
                     font.pixelSize: 14 * root.pending
@@ -44,7 +45,7 @@ PageBase {
 
         Card {
             icon: "format_size"
-            label: "Tamaño del texto"
+            label: L10n.t("Tamaño del texto")
 
             StyledText {
                 text: `${Math.round(root.pending * 100)} %`
@@ -57,7 +58,7 @@ PageBase {
             TextButton {
                 type: TextButton.Filled
                 disabled: root.pending === GlobalConfig.appearance.font.scale
-                text: "Aplicar"
+                text: L10n.t("Aplicar")
                 onClicked: GlobalConfig.appearance.font.scale = root.pending
             }
         }

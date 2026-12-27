@@ -10,7 +10,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("Workspaces")
+    title: Tr.tr("Workspaces")
     isSubPage: true
 
     ColumnLayout {
@@ -22,8 +22,8 @@ PageBase {
         StepperRow {
             first: true
             // TRANSLATORS: the number of workspaces shown on the bar
-            label: Es.trCtx("Shown", "bar workspaces")
-            subtext: Es.tr("Number of workspaces displayed")
+            label: Tr.trCtx("Shown", "bar workspaces")
+            subtext: Tr.tr("Number of workspaces displayed")
             value: Config.bar.workspaces.shown
             from: 1
             to: 20
@@ -32,46 +32,46 @@ PageBase {
         }
 
         ToggleRow {
-            text: Es.trCtx("Active indicator", "bar workspaces")
+            text: Tr.trCtx("Active indicator", "bar workspaces")
             checked: Config.bar.workspaces.activeIndicator
             onToggled: GlobalConfig.bar.workspaces.activeIndicator = checked
         }
 
         ToggleRow {
-            text: Es.trCtx("Active trail", "bar workspaces")
+            text: Tr.trCtx("Active trail", "bar workspaces")
             checked: Config.bar.workspaces.activeTrail
             onToggled: GlobalConfig.bar.workspaces.activeTrail = checked
         }
 
         ToggleRow {
-            text: Es.trCtx("Occupied background", "bar workspaces")
+            text: Tr.trCtx("Occupied background", "bar workspaces")
             checked: Config.bar.workspaces.occupiedBg
             onToggled: GlobalConfig.bar.workspaces.occupiedBg = checked
         }
 
         ToggleRow {
-            text: Es.trCtx("Show unoccupied", "bar workspaces")
-            subtext: Es.tr("Show workspaces that are inactive and empty")
+            text: Tr.trCtx("Show unoccupied", "bar workspaces")
+            subtext: Tr.tr("Show workspaces that are inactive and empty")
             checked: Config.bar.workspaces.showUnoccupied
             onToggled: GlobalConfig.bar.workspaces.showUnoccupied = checked
         }
 
         ToggleRow {
-            text: Es.trCtx("Per monitor", "bar workspaces")
-            subtext: Es.tr("Hide workspaces not on the current monitor")
+            text: Tr.trCtx("Per monitor", "bar workspaces")
+            subtext: Tr.tr("Hide workspaces not on the current monitor")
             checked: Config.bar.workspaces.perMonitor
             onToggled: GlobalConfig.bar.workspaces.perMonitor = checked
         }
 
         ToggleRow {
-            text: Es.trCtx("Show windows", "bar workspaces")
-            subtext: Es.tr("Show icons of open windows on each workspace")
+            text: Tr.trCtx("Show windows", "bar workspaces")
+            subtext: Tr.tr("Show icons of open windows on each workspace")
             checked: Config.bar.workspaces.showWindows
             onToggled: GlobalConfig.bar.workspaces.showWindows = checked
         }
 
         ToggleRow {
-            text: Es.trCtx("Windows on special workspaces", "bar workspaces")
+            text: Tr.trCtx("Windows on special workspaces", "bar workspaces")
             checked: Config.bar.workspaces.showWindowsOnSpecialWorkspaces
             onToggled: GlobalConfig.bar.workspaces.showWindowsOnSpecialWorkspaces = checked
         }
@@ -79,7 +79,7 @@ PageBase {
         StepperRow {
             last: true
             // TRANSLATORS: maximum number of window icons shown per workspace
-            label: Es.trCtx("Max window icons", "bar workspaces")
+            label: Tr.trCtx("Max window icons", "bar workspaces")
             value: Config.bar.workspaces.maxWindowIcons
             from: 0
             to: 20

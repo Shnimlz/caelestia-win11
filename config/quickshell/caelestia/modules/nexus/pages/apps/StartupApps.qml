@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -11,7 +12,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Inicio de sesión"
+    title: L10n.t("Inicio de sesión")
 
     Datos {
         id: data
@@ -33,14 +34,14 @@ PageBase {
             Layout.bottomMargin: 8
             visible: data.value !== null && !data.value.activo
             severity: "warning"
-            title: "Tu sesión no ejecuta esta lista"
-            message: "Hyprland no abre los programas de «autostart» por su cuenta. Lo que se abre al entrar está en ~/.config/caelestia/hypr-user.lua, con hl.on(\"hyprland.start\", …)."
+            title: L10n.t("Tu sesión no ejecuta esta lista")
+            message: L10n.t("Hyprland no abre los programas de «autostart» por su cuenta. Lo que se abre al entrar está en ~/.config/caelestia/hypr-user.lua, con hl.on(\"hyprland.start\", …).")
         }
 
         StyledText {
             Layout.fillWidth: true
             Layout.bottomMargin: 8
-            text: "Programas que piden abrirse al iniciar sesión."
+            text: L10n.t("Programas que piden abrirse al iniciar sesión.")
             color: Fluent.text2
         }
 

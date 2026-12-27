@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -93,7 +94,7 @@ ConnectedRect {
             TextButton {
                 visible: Paquetes.finished
                 type: TextButton.Tonal
-                text: "Cerrar"
+                text: L10n.t("Cerrar")
                 onClicked: Paquetes.dismiss()
             }
         }
@@ -111,14 +112,14 @@ ConnectedRect {
 
             StyledText {
                 Layout.fillWidth: true
-                text: [Paquetes.stage === "descargar" ? Paquetes.size : "", Paquetes.speed, Paquetes.eta ? `quedan ${Paquetes.eta}` : ""].filter(t => t).join("  ·  ")
+                text: [Paquetes.stage === "descargar" ? Paquetes.size : "", Paquetes.speed, Paquetes.eta ? L10n.t("quedan %1").arg(Paquetes.eta) : ""].filter(t => t).join("  ·  ")
                 color: Fluent.text2
                 font: Fluent.font(12)
                 elide: Text.ElideRight
             }
 
             LinkText {
-                text: root.showLog ? "Ocultar detalles" : "Ver detalles"
+                text: root.showLog ? L10n.t("Ocultar detalles") : L10n.t("Ver detalles")
                 onClicked: root.showLog = !root.showLog
             }
         }

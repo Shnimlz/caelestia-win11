@@ -15,7 +15,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("Saved networks")
+    title: Tr.tr("Saved networks")
     isSubPage: true
 
     Component.onCompleted: Nmcli.loadSavedConnections(() => {})
@@ -33,7 +33,7 @@ PageBase {
             first: true
             last: true
             placeholderIcon: "wifi_find"
-            placeholderText: Es.tr("No saved networks")
+            placeholderText: Tr.tr("No saved networks")
 
             model: ScriptModel {
                 values: [...Nmcli.savedConnectionSsids].sort((a, b) => a.localeCompare(b))
@@ -94,12 +94,12 @@ PageBase {
                             text: {
                                 let security;
                                 if (saved.ap)
-                                    security = saved.ap.security || Es.trCtx("Open", "wifi security type");
+                                    security = saved.ap.security || Tr.trCtx("Open", "wifi security type");
                                 else
-                                    security = Nmcli.securityLabel(Nmcli.savedSecurityFor(saved.modelData)) || Es.trCtx("Unknown", "unknown wifi security");
+                                    security = Nmcli.securityLabel(Nmcli.savedSecurityFor(saved.modelData)) || Tr.trCtx("Unknown", "unknown wifi security");
                                 if (saved.isActive)
                                     // TRANSLATORS: %1 = security type
-                                    return Es.trCtx("Connected • %1", "network connected with security").arg(security);
+                                    return Tr.trCtx("Connected • %1", "network connected with security").arg(security);
                                 return security;
                             }
                             color: saved.isActive ? Fluent.palette.primary : Fluent.palette.outline

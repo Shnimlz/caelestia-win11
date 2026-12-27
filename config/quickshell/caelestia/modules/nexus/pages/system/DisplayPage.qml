@@ -54,7 +54,7 @@ PageBase {
         reread.restart();
     }
 
-    title: "Pantalla"
+    title: L10n.t("Pantalla")
 
     Component.onCompleted: read.running = true
 
@@ -84,10 +84,10 @@ PageBase {
         property var next
         property int seconds
 
-        title: "¿Conservar estos cambios de pantalla?"
-        message: `Se volverá a la configuración anterior en ${seconds} segundos.`
-        acceptLabel: "Conservar los cambios"
-        cancelLabel: "Revertir"
+        title: L10n.t("¿Conservar estos cambios de pantalla?")
+        message: L10n.t("Se volverá a la configuración anterior en %1 segundos.").arg(seconds)
+        acceptLabel: L10n.t("Conservar los cambios")
+        cancelLabel: L10n.t("Revertir")
         onAccepted: HyprSettings.set(`monitors`, Object.assign({}, HyprSettings.get("monitors", {}), { [root.previous.name]: next }))
         onCancelled: {
             HyprSettings.run(HyprSettings.monitorLua(root.previous.name, root.previous.value));
@@ -165,13 +165,13 @@ PageBase {
 
         SectionHeader {
             first: true
-            text: "Brillo y color"
+            text: L10n.t("Brillo y color")
         }
 
         SliderRow {
             icon: "brightness_6"
-            label: "Brillo"
-            subtext: root.bright ? "Ajusta el brillo del monitor" : "Este monitor no permite cambiar el brillo desde el equipo"
+            label: L10n.t("Brillo")
+            subtext: root.bright ? L10n.t("Ajusta el brillo del monitor") : L10n.t("Este monitor no permite cambiar el brillo desde el equipo")
             disabled: !root.bright
             valueLabel: `${Math.round((root.bright?.brightness ?? 0) * 100)} %`
             value: root.bright?.brightness ?? 0
@@ -180,22 +180,22 @@ PageBase {
 
         SwitchNavRow {
             icon: "nightlight"
-            label: "Luz nocturna"
-            subtext: "Usa colores más cálidos para descansar la vista"
+            label: L10n.t("Luz nocturna")
+            subtext: L10n.t("Usa colores más cálidos para descansar la vista")
             checked: HyprSettings.get("screen.night", false)
             onToggled: v => HyprSettings.set("screen.night", v)
             onClicked: root.nState.openSubPage("pantalla.noche")
         }
 
         SectionHeader {
-            text: "Escala y disposición"
+            text: L10n.t("Escala y disposición")
         }
 
         ChoiceRow {
             icon: "aspect_ratio"
-            label: "Escala"
-            subtext: "Cambia el tamaño del texto, las aplicaciones y otros elementos"
-            options: [1, 1.25, 1.5, 1.75, 2].map(s => ({ text: `${s * 100} %${s === 1 ? " (recomendado)" : ""}`, value: s }))
+            label: L10n.t("Escala")
+            subtext: L10n.t("Cambia el tamaño del texto, las aplicaciones y otros elementos")
+            options: [1, 1.25, 1.5, 1.75, 2].map(s => ({ text: `${s * 100} %${s === 1 ? L10n.t(" (recomendado)") : ""}`, value: s }))
             current: root.mon?.scale
             fallbackText: root.mon ? `${Math.round(root.mon.scale * 100)} %` : ""
             onChosen: v => root.change({ scale: v })
@@ -203,17 +203,17 @@ PageBase {
 
         ChoiceRow {
             icon: "fit_screen"
-            label: "Resolución de pantalla"
-            subtext: "Ajusta la resolución al monitor conectado"
-            options: Object.keys(root.modes).map((m, i) => ({ text: `${m.replace("x", " × ")}${i === 0 ? " (recomendado)" : ""}`, value: m }))
+            label: L10n.t("Resolución de pantalla")
+            subtext: L10n.t("Ajusta la resolución al monitor conectado")
+            options: Object.keys(root.modes).map((m, i) => ({ text: `${m.replace("x", " × ")}${i === 0 ? L10n.t(" (recomendado)") : ""}`, value: m }))
             current: root.mon ? `${root.mon.width}x${root.mon.height}` : ""
             onChosen: v => root.change({ mode: `${v}@${[...root.modes[v]].sort((a, b) => b - a)[0]}` })
         }
 
         ChoiceRow {
             icon: "speed"
-            label: "Frecuencia de actualización"
-            subtext: "Una frecuencia más alta da un movimiento más suave y gasta más energía"
+            label: L10n.t("Frecuencia de actualización")
+            subtext: L10n.t("Una frecuencia más alta da un movimiento más suave y gasta más energía")
             options: [...(root.modes[root.mon ? `${root.mon.width}x${root.mon.height}` : ""] ?? [])].sort((a, b) => b - a).map(r => ({ text: `${r} Hz`, value: r }))
             current: root.mon?.refreshRate.toFixed(2)
             fallbackText: root.mon ? `${root.mon.refreshRate.toFixed(2)} Hz` : ""
@@ -222,41 +222,41 @@ PageBase {
 
         ChoiceRow {
             icon: "screen_rotation"
-            label: "Orientación de la pantalla"
-            options: [{ text: "Horizontal", value: 0 }, { text: "Vertical", value: 1 }, { text: "Horizontal (volteado)", value: 2 }, { text: "Vertical (volteado)", value: 3 }]
+            label: L10n.t("Orientación de la pantalla")
+            options: [{ text: L10n.t("Horizontal"), value: 0 }, { text: L10n.t("Vertical"), value: 1 }, { text: L10n.t("Horizontal (volteado)"), value: 2 }, { text: L10n.t("Vertical (volteado)"), value: 3 }]
             current: root.mon?.transform
             onChosen: v => root.change({ transform: v })
         }
 
         SectionHeader {
-            text: "Información de la pantalla"
+            text: L10n.t("Información de la pantalla")
         }
 
         Expander {
             icon: "monitor"
-            label: root.mon ? root.mon.description || root.mon.name : "Pantalla"
-            subtext: root.mon ? `Pantalla conectada a ${root.mon.name}` : ""
+            label: root.mon ? root.mon.description || root.mon.name : L10n.t("Pantalla")
+            subtext: root.mon ? L10n.t("Pantalla conectada a %1").arg(root.mon.name) : ""
             open: true
 
             InfoRow {
                 inner: true
-                label: "Modo de escritorio"
+                label: L10n.t("Modo de escritorio")
                 value: root.mon ? `${root.mon.width} × ${root.mon.height}, ${root.mon.refreshRate.toFixed(2)} Hz` : ""
             }
             InfoRow {
                 inner: true
-                label: "Formato de color"
+                label: L10n.t("Formato de color")
                 value: root.mon ? `${root.mon.currentFormat ?? ""} · ${root.mon.colorManagementPreset ?? "srgb"}` : ""
             }
             InfoRow {
                 inner: true
                 label: "HDR"
-                value: root.mon?.hardwareDetails?.hdr ? "Compatible" : "No compatible"
+                value: root.mon?.hardwareDetails?.hdr ? L10n.t("Compatible") : L10n.t("No compatible")
             }
             InfoRow {
                 inner: true
-                label: "Frecuencia variable (VRR)"
-                value: root.mon?.hardwareDetails?.vrrCapable ? root.mon.vrr ? "Activa" : "Compatible, apagada" : "No compatible"
+                label: L10n.t("Frecuencia variable (VRR)")
+                value: root.mon?.hardwareDetails?.vrrCapable ? root.mon.vrr ? L10n.t("Activa") : L10n.t("Compatible, apagada") : L10n.t("No compatible")
             }
         }
     }

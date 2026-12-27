@@ -16,7 +16,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Inicio"
+    title: L10n.t("Inicio")
 
     PageColumn {
         id: column
@@ -37,39 +37,39 @@ PageBase {
 
             // --- Recomendada
             Tile {
-                title: "Configuración recomendada"
-                text: "Ajustes recientes y de uso habitual"
+                title: L10n.t("Configuración recomendada")
+                text: L10n.t("Ajustes recientes y de uso habitual")
 
                 TileRow {
                     icon: "volume_up"
-                    label: "Sonido"
+                    label: L10n.t("Sonido")
                     onClicked: root.nState.open("system/sonido")
                 }
                 TileRow {
                     icon: "sports_esports"
-                    label: "Modo de juego"
+                    label: L10n.t("Modo de juego")
                     toggle: true
                     checked: RuntimeState.gameMode
                     onClicked: RuntimeState.gameMode = !RuntimeState.gameMode
                 }
                 TileRow {
                     icon: "do_not_disturb_on"
-                    label: "No molestar"
+                    label: L10n.t("No molestar")
                     toggle: true
                     checked: PersistentState.doNotDisturb
                     onClicked: PersistentState.doNotDisturb = !PersistentState.doNotDisturb
                 }
                 TileRow {
                     icon: "bottom_panel_open"
-                    label: "Barra de tareas"
+                    label: L10n.t("Barra de tareas")
                     onClicked: root.nState.open("wallpaper/panel.barra")
                 }
             }
 
             // --- Personalización
             Tile {
-                title: "Personaliza tu dispositivo"
-                text: "Elige un tema"
+                title: L10n.t("Personaliza tu dispositivo")
+                text: L10n.t("Elige un tema")
 
                 // Posiciones calculadas a mano: un Grid que reparte su propio ancho entre los hijos y a la vez lo
                 // toma de ellos deja a Qt recolocando sin fin (bloqueaba el shell al abrir la ventana)
@@ -101,15 +101,15 @@ PageBase {
                     inner: true
                     Layout.leftMargin: -58
                     Layout.rightMargin: -46
-                    label: "Modo de color"
+                    label: L10n.t("Modo de color")
                     icon: ""
-                    options: [{ text: "Oscuro", value: "dark" }, { text: "Claro", value: "light" }]
+                    options: [{ text: L10n.t("Oscuro"), value: "dark" }, { text: L10n.t("Claro"), value: "light" }]
                     current: Fluent.light ? "light" : "dark"
                     onChosen: v => Fluent.setMode(v)
                 }
 
                 LinkText {
-                    text: "Explorar más fondos, colores y temas"
+                    text: L10n.t("Explorar más fondos, colores y temas")
                     onClicked: root.nState.open("wallpaper")
                 }
             }
@@ -118,13 +118,13 @@ PageBase {
             Tile {
                 readonly property var devices: Bluetooth.devices.values.filter(d => d.paired).sort((a, b) => b.connected - a.connected).slice(0, 3)
 
-                title: "Dispositivos Bluetooth"
-                text: "Administra, agrega y quita dispositivos"
+                title: L10n.t("Dispositivos Bluetooth")
+                text: L10n.t("Administra, agrega y quita dispositivos")
 
                 TileRow {
                     image: "devices"
-                    label: "Bluetooth"
-                    line: Bluetooth.defaultAdapter?.enabled ? `Visible como «${SysInfo.hostname}»` : ""
+                    label: L10n.t("Bluetooth")
+                    line: Bluetooth.defaultAdapter?.enabled ? L10n.t("Visible como «%1»").arg(SysInfo.hostname) : ""
                     toggle: true
                     disabled: !Bluetooth.defaultAdapter
                     checked: Bluetooth.defaultAdapter?.enabled ?? false
@@ -141,7 +141,7 @@ PageBase {
 
                         icon: Icons.getBluetoothIcon(modelData?.icon ?? "")
                         label: modelData?.name ?? ""
-                        line: modelData?.connected ? modelData.batteryAvailable ? `Conectado, batería ${Math.round(modelData.battery * 100)} %` : "Conectado" : "Emparejado"
+                        line: modelData?.connected ? modelData.batteryAvailable ? L10n.t("Conectado, batería %1 %").arg(Math.round(modelData.battery * 100)) : L10n.t("Conectado") : L10n.t("Emparejado")
                         onClicked: {
                             root.nState.selectedBtDevice = modelData;
                             root.nState.open("devices/bt.info");
@@ -150,15 +150,15 @@ PageBase {
                 }
 
                 LinkText {
-                    text: "Ver todos los dispositivos"
+                    text: L10n.t("Ver todos los dispositivos")
                     onClicked: root.nState.open("devices")
                 }
             }
 
             // --- Almacenamiento
             Tile {
-                title: "Almacenamiento"
-                text: "Tus discos de un vistazo"
+                title: L10n.t("Almacenamiento")
+                text: L10n.t("Tus discos de un vistazo")
 
                 Repeater {
                     model: (disks.value ?? []).filter(d => d.target !== "/boot" && !d.target.startsWith("/boot/")).slice(0, 3)
@@ -177,11 +177,11 @@ PageBase {
 
                             StyledText {
                                 Layout.fillWidth: true
-                                text: disk.modelData.target === "/" ? "Sistema (/)" : disk.modelData.target.split("/").pop()
+                                text: disk.modelData.target === "/" ? L10n.t("Sistema (/)") : disk.modelData.target.split("/").pop()
                                 elide: Text.ElideRight
                             }
                             StyledText {
-                                text: `${Medidas.gib(disk.modelData.avail)} disponibles de ${Medidas.gib(disk.modelData.size)}`
+                                text: L10n.t("%1 disponibles de %2").arg(Medidas.gib(disk.modelData.avail)).arg(Medidas.gib(disk.modelData.size))
                                 color: Fluent.text2
                                 font: Fluent.font(12)
                             }
@@ -198,7 +198,7 @@ PageBase {
 
                 LinkText {
                     Layout.topMargin: 8
-                    text: "Ver el detalle del almacenamiento"
+                    text: L10n.t("Ver el detalle del almacenamiento")
                     onClicked: root.nState.open("system/almacenamiento")
                 }
             }

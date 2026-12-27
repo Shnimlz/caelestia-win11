@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import qs.services
 import qs.components.controls as Stock
 
 // ComboBox suelto a partir de datos: options = [{ text, value, icon? }]

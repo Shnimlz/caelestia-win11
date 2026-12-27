@@ -6,6 +6,7 @@ import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Plugins
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -43,7 +44,7 @@ PageBase {
         });
     }
 
-    title: Es.tr("Utilities")
+    title: Tr.tr("Utilities")
     isSubPage: true
 
     ColumnLayout {
@@ -55,110 +56,110 @@ PageBase {
         // General
         SectionHeader {
             first: true
-            text: Es.tr("General")
+            text: Tr.tr("General")
         }
 
         ToggleRow {
             first: true
-            text: Es.trCtx("Enabled", "toggle label")
-            subtext: Es.tr("Show the utilities panel")
+            text: Tr.trCtx("Enabled", "toggle label")
+            subtext: Tr.tr("Show the utilities panel")
             checked: Config.utilities.enabled
             onToggled: GlobalConfig.utilities.enabled = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Show on hover")
-            subtext: Es.tr("Reveal when the cursor reaches the screen edge")
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
             checked: Config.utilities.showOnHover
             onToggled: GlobalConfig.utilities.showOnHover = checked
         }
 
         // Cards
         SectionHeader {
-            text: Es.tr("Cards")
+            text: Tr.tr("Cards")
         }
 
         ToggleRow {
             first: true
-            text: Es.tr("Keep awake")
-            subtext: Es.tr("Show the idle inhibitor card")
+            text: Tr.tr("Keep awake")
+            subtext: Tr.tr("Show the idle inhibitor card")
             checked: Config.utilities.cards.keepAwake
             onToggled: GlobalConfig.utilities.cards.keepAwake = checked
         }
 
         ToggleRow {
-            text: Es.tr("Screen recorder")
-            subtext: Es.tr("Show the screen recorder card")
+            text: Tr.tr("Screen recorder")
+            subtext: Tr.tr("Show the screen recorder card")
             checked: Config.utilities.cards.recorder
             onToggled: GlobalConfig.utilities.cards.recorder = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Quick toggles")
-            subtext: Es.tr("Show the quick toggles card")
+            text: Tr.tr("Quick toggles")
+            subtext: Tr.tr("Show the quick toggles card")
             checked: Config.utilities.cards.quickToggles
             onToggled: GlobalConfig.utilities.cards.quickToggles = checked
         }
 
         // Quick toggles
         SectionHeader {
-            text: Es.tr("Quick toggles")
+            text: Tr.tr("Quick toggles")
         }
 
         ToggleRow {
             first: true
-            text: Es.tr("Wi-Fi")
-            subtext: Es.tr("Toggle wireless networking")
+            text: Tr.tr("Wi-Fi")
+            subtext: Tr.tr("Toggle wireless networking")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("wifi")
             onToggled: root.setToggleOn("wifi", checked)
         }
 
         ToggleRow {
-            text: Es.tr("Bluetooth")
-            subtext: Es.tr("Toggle the Bluetooth adapter")
+            text: Tr.tr("Bluetooth")
+            subtext: Tr.tr("Toggle the Bluetooth adapter")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("bluetooth")
             onToggled: root.setToggleOn("bluetooth", checked)
         }
 
         ToggleRow {
-            text: Es.tr("Microphone")
-            subtext: Es.tr("Mute or unmute the default source")
+            text: Tr.tr("Microphone")
+            subtext: Tr.tr("Mute or unmute the default source")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("mic")
             onToggled: root.setToggleOn("mic", checked)
         }
 
         ToggleRow {
-            text: Es.tr("Settings")
-            subtext: Es.tr("Open the settings window")
+            text: Tr.tr("Settings")
+            subtext: Tr.tr("Open the settings window")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("settings")
             onToggled: root.setToggleOn("settings", checked)
         }
 
         ToggleRow {
-            text: Es.tr("Game mode")
-            subtext: Es.tr("Toggle game mode")
+            text: Tr.tr("Game mode")
+            subtext: Tr.tr("Toggle game mode")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("gameMode")
             onToggled: root.setToggleOn("gameMode", checked)
         }
 
         ToggleRow {
-            text: Es.tr("Live wallpaper")
-            subtext: Es.tr("Play or pause the live wallpaper")
+            text: Tr.tr("Live wallpaper")
+            subtext: Tr.tr("Play or pause the live wallpaper")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("wallpaperPlaying")
             onToggled: root.setToggleOn("wallpaperPlaying", checked)
         }
 
         ToggleRow {
-            text: Es.tr("Do not disturb")
-            subtext: Es.tr("Silence notifications")
+            text: Tr.tr("Do not disturb")
+            subtext: Tr.tr("Silence notifications")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("dnd")
             onToggled: root.setToggleOn("dnd", checked)
@@ -166,8 +167,8 @@ PageBase {
 
         ToggleRow {
             last: root.pluginToggles.length === 0
-            text: Es.tr("VPN")
-            subtext: Es.tr("Connect or disconnect the VPN")
+            text: Tr.tr("VPN")
+            subtext: Tr.tr("Connect or disconnect the VPN")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("vpn")
             onToggled: root.setToggleOn("vpn", checked)
@@ -177,7 +178,7 @@ PageBase {
         // (enabled true or false) takes it over, so the switch below reflects and controls it.
         SectionHeader {
             visible: root.pluginToggles.length > 0
-            text: Es.tr("Plugins")
+            text: Tr.tr("Plugins")
         }
 
         Repeater {

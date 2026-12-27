@@ -32,7 +32,7 @@ PageBase {
             nState.closeSubPage();
     }
 
-    title: Es.tr("App info")
+    title: Tr.tr("App info")
     isSubPage: true
 
     ColumnLayout {
@@ -79,13 +79,13 @@ PageBase {
         // Launcher
         SectionHeader {
             first: true
-            text: Es.tr("Launcher")
+            text: Tr.tr("Launcher")
         }
 
         ToggleRow {
             first: true
-            text: Es.tr("Favourite")
-            subtext: root.favouriteByRegex ? Es.tr("Matched by a regex in favouriteApps — edit the config file to change") : Es.tr("Pin to the top of the launcher")
+            text: Tr.tr("Favourite")
+            subtext: root.favouriteByRegex ? Tr.tr("Matched by a regex in favouriteApps — edit the config file to change") : Tr.tr("Pin to the top of the launcher")
             enabled: !root.favouriteByRegex
             checked: root.app && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.app.id)
             onToggled: {
@@ -96,8 +96,8 @@ PageBase {
 
         ToggleRow {
             last: true
-            text: Es.tr("Hidden")
-            subtext: root.hiddenByRegex ? Es.tr("Matched by a regex in hiddenApps — edit the config file to change") : Es.tr("Hide from the launcher")
+            text: Tr.tr("Hidden")
+            subtext: root.hiddenByRegex ? Tr.tr("Matched by a regex in hiddenApps — edit the config file to change") : Tr.tr("Hide from the launcher")
             enabled: !root.hiddenByRegex
             checked: root.app && Strings.testRegexList(GlobalConfig.launcher.hiddenApps, root.app.id)
             onToggled: {
@@ -108,14 +108,14 @@ PageBase {
 
         // Details
         SectionHeader {
-            text: Es.tr("Details")
+            text: Tr.tr("Details")
         }
 
         WrapInfoRow {
             id: appId
 
             first: true
-            label: Es.tr("App ID")
+            label: Tr.tr("App ID")
             value: root.app?.id ?? ""
             labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, command.labelComp.implicitWidth)
         }
@@ -124,7 +124,7 @@ PageBase {
             id: command
 
             last: true
-            label: Es.tr("Command")
+            label: Tr.tr("Command")
             value: (root.app?.command ?? []).join(" ")
             labelComp.Layout.preferredWidth: Math.max(labelComp.implicitWidth, appId.labelComp.implicitWidth)
         }

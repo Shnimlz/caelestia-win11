@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Scheme
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -11,7 +12,7 @@ Item {
     readonly property bool selected: Colours.scheme === modelData.name && (modelData.name === "dynamic" || Colours.flavour === modelData.flavour)
     readonly property string label: {
         if (modelData.name === "dynamic")
-            return "Del fondo";
+            return L10n.t("Del fondo");
         const n = modelData.name[0].toUpperCase() + modelData.name.slice(1);
         return ["default", "main"].includes(modelData.flavour) ? n : `${n} ${modelData.flavour}`;
     }

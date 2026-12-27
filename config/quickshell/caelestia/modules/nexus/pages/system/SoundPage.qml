@@ -14,20 +14,20 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Sonido"
+    title: L10n.t("Sonido")
 
     PageColumn {
         page: root
 
         SectionHeader {
             first: true
-            text: "Salida"
+            text: L10n.t("Salida")
         }
 
         Expander {
             icon: "speaker"
-            label: "Elige dónde reproducir el sonido"
-            subtext: Audio.sink?.description || "Ningún dispositivo de salida"
+            label: L10n.t("Elige dónde reproducir el sonido")
+            subtext: Audio.sink?.description || L10n.t("Ningún dispositivo de salida")
             open: true
 
             Repeater {
@@ -46,7 +46,7 @@ PageBase {
         }
 
         VolumeCard {
-            label: "Volumen"
+            label: L10n.t("Volumen")
             icon: Icons.getVolumeIcon(Audio.volume, Audio.muted)
             muted: Audio.muted
             value: Audio.volume
@@ -55,13 +55,13 @@ PageBase {
         }
 
         SectionHeader {
-            text: "Entrada"
+            text: L10n.t("Entrada")
         }
 
         Expander {
             icon: "mic"
-            label: "Elige un dispositivo para hablar o grabar"
-            subtext: Audio.source?.description || "Ningún dispositivo de entrada"
+            label: L10n.t("Elige un dispositivo para hablar o grabar")
+            subtext: Audio.source?.description || L10n.t("Ningún dispositivo de entrada")
             open: Audio.sources.length > 1
 
             Repeater {
@@ -81,7 +81,7 @@ PageBase {
 
         VolumeCard {
             visible: !!Audio.source
-            label: "Volumen de entrada"
+            label: L10n.t("Volumen de entrada")
             icon: Icons.getMicVolumeIcon(Audio.sourceVolume, Audio.sourceMuted)
             muted: Audio.sourceMuted
             value: Audio.sourceVolume
@@ -90,20 +90,20 @@ PageBase {
         }
 
         SectionHeader {
-            text: "Avanzado"
+            text: L10n.t("Avanzado")
         }
 
         NavRow {
             icon: "instant_mix"
-            text: "Mezclador de volumen"
-            subtext: Audio.streams.length === 0 ? "Ninguna aplicación está reproduciendo sonido" : Audio.streams.length === 1 ? "1 aplicación reproduciendo sonido" : `${Audio.streams.length} aplicaciones reproduciendo sonido`
+            text: L10n.t("Mezclador de volumen")
+            subtext: Audio.streams.length === 0 ? L10n.t("Ninguna aplicación está reproduciendo sonido") : Audio.streams.length === 1 ? L10n.t("1 aplicación reproduciendo sonido") : L10n.t("%1 aplicaciones reproduciendo sonido").arg(Audio.streams.length)
             onClicked: root.nState.openSubPage("sonido.apps")
         }
 
         StepperRow {
             icon: "volume_up"
-            label: "Volumen máximo"
-            subtext: "Por encima del 100 % el sonido puede distorsionar (%)"
+            label: L10n.t("Volumen máximo")
+            subtext: L10n.t("Por encima del 100 % el sonido puede distorsionar (%)")
             value: Math.round(GlobalConfig.services.maxVolume * 100)
             from: 50
             to: 200
@@ -114,8 +114,8 @@ PageBase {
         RowButton {
             visible: GlobalConfig.general.apps.audio.length > 0
             icon: "open_in_new"
-            text: "Más configuraciones de sonido"
-            subtext: `Abre ${GlobalConfig.general.apps.audio[0] ?? ""}`
+            text: L10n.t("Más configuraciones de sonido")
+            subtext: L10n.t("Abre %1").arg(GlobalConfig.general.apps.audio[0] ?? "")
             trailingIcon: "open_in_new"
             onClicked: Quickshell.execDetached([...GlobalConfig.general.apps.audio])
         }
@@ -129,7 +129,7 @@ PageBase {
         signal muteClicked
 
         valueLabel: Math.round(value * 100)
-        subtext: muted ? "Silenciado" : ""
+        subtext: muted ? L10n.t("Silenciado") : ""
 
         IconButton {
             parent: card.trailing

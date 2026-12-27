@@ -109,7 +109,7 @@ Item {
             anchors.left: root.narrow ? menuBtn.right : backBtn.right
             anchors.leftMargin: 10
             anchors.verticalCenter: parent.verticalCenter
-            text: "Configuración"
+            text: L10n.t("Configuración")
             font: Fluent.font(12)
         }
     }

@@ -5,6 +5,7 @@ import Caelestia.Config
 import Caelestia.Scheme
 import qs.components
 import qs.services
+import qs.modules.win11
 
 // Botón de inicio de Windows 11: cuatro cristales azules que se encogen al pulsar y rebotan al soltar
 StyledRect {
@@ -18,6 +19,8 @@ StyledRect {
     radius: Tokens.rounding.small
     color: Qt.alpha(Colours.palette.onSurface, isOpen ? 0.12 : mouseArea.containsMouse ? 0.08 : 0)
 
+    Component.onCompleted: QuickLink.startItem = root
+
     Behavior on color {
         CAnim {}
     }
@@ -27,8 +30,10 @@ StyledRect {
 
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        onClicked: {
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: event => {
+            if (event.button === Qt.RightButton)
+                return QuickLink.toggle();
             const st = ShellState.forActive();
             if (st)
                 st.launcher = !st.launcher;

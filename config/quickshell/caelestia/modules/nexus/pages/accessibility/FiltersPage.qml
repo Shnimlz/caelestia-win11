@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -12,7 +13,7 @@ PageBase {
     readonly property string filter: HyprSettings.get("screen.filter", "")
     property string last: filter || "gris"
 
-    title: "Filtros de color"
+    title: L10n.t("Filtros de color")
 
     PageColumn {
         page: root
@@ -44,19 +45,19 @@ PageBase {
 
         ToggleRow {
             icon: "filter_b_and_w"
-            text: "Filtros de color"
-            subtext: "Facilita distinguir los elementos de la pantalla"
+            text: L10n.t("Filtros de color")
+            subtext: L10n.t("Facilita distinguir los elementos de la pantalla")
             checked: root.filter !== ""
             onToggled: HyprSettings.set("screen.filter", checked ? root.last : "")
         }
 
         Expander {
             icon: "palette"
-            label: "Filtro"
+            label: L10n.t("Filtro")
             open: true
 
             Repeater {
-                model: [["gris", "Escala de grises"], ["invertir", "Colores invertidos"], ["deuteranopia", "Rojo y verde (verde débil, deuteranopía)"], ["protanopia", "Rojo y verde (rojo débil, protanopía)"], ["tritanopia", "Azul y amarillo (tritanopía)"]]
+                model: [["gris", L10n.t("Escala de grises")], ["invertir", L10n.t("Colores invertidos")], ["deuteranopia", L10n.t("Rojo y verde (verde débil, deuteranopía)")], ["protanopia", L10n.t("Rojo y verde (rojo débil, protanopía)")], ["tritanopia", L10n.t("Azul y amarillo (tritanopía)")]]
 
                 RadioRow {
                     required property var modelData
@@ -74,7 +75,7 @@ PageBase {
         }
 
         InfoBar {
-            message: "Se aplica a toda la pantalla con un sombreador de Hyprland, el mismo que usa la luz nocturna."
+            message: L10n.t("Se aplica a toda la pantalla con un sombreador de Hyprland, el mismo que usa la luz nocturna.")
         }
     }
 }

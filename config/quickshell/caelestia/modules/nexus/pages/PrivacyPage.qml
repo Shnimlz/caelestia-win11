@@ -1,48 +1,49 @@
 import QtQuick
+import qs.services
 import qs.modules.nexus.common
 
 PageBase {
     id: root
 
-    title: "Privacidad y seguridad"
+    title: L10n.t("Privacidad y seguridad")
 
     PageColumn {
         page: root
 
         SectionHeader {
             first: true
-            text: "Seguridad"
+            text: L10n.t("Seguridad")
         }
         NavRow {
             icon: "shield"
-            text: "Seguridad de Linux"
-            subtext: "Cortafuegos, arranque seguro, cifrado y acceso remoto"
+            text: L10n.t("Seguridad de Linux")
+            subtext: L10n.t("Cortafuegos, arranque seguro, cifrado y acceso remoto")
             onClicked: root.nState.openSubPage("seg.linux")
         }
 
         SectionHeader {
-            text: "Permisos de la aplicación"
+            text: L10n.t("Permisos de la aplicación")
         }
         NavRow {
             icon: "mic"
-            text: "Micrófono"
-            subtext: "Qué aplicaciones te están escuchando ahora"
+            text: L10n.t("Micrófono")
+            subtext: L10n.t("Qué aplicaciones te están escuchando ahora")
             onClicked: root.nState.openSubPage("seg.micro")
         }
         NavRow {
             icon: "photo_camera"
-            text: "Cámara"
-            subtext: "Cámaras conectadas y quién las usa"
+            text: L10n.t("Cámara")
+            subtext: L10n.t("Cámaras conectadas y quién las usa")
             onClicked: root.nState.openSubPage("seg.camara")
         }
 
         SectionHeader {
-            text: "Datos guardados"
+            text: L10n.t("Datos guardados")
         }
         NavRow {
             icon: "content_paste"
-            text: "Historial del portapapeles"
-            subtext: "Verlo o borrarlo"
+            text: L10n.t("Historial del portapapeles")
+            subtext: L10n.t("Verlo o borrarlo")
             onClicked: root.nState.open("system/portapapeles")
         }
     }

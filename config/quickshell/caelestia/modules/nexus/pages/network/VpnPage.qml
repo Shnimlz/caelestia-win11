@@ -26,7 +26,7 @@ PageBase {
         ToggleRow {
             icon: "vpn_key"
             first: true
-            text: Es.tr("VPN")
+            text: Tr.tr("VPN")
             font: Fluent.font(14)
             horizontalPadding: Tokens.padding.largeIncreased
             checked: VPN.connected
@@ -52,7 +52,7 @@ PageBase {
 
             showList: true
             placeholderIcon: "add_circle"
-            placeholderText: Es.tr("No VPN providers configured")
+            placeholderText: Tr.tr("No VPN providers configured")
 
             model: ScriptModel {
                 values: [...VPN.providers]
@@ -121,20 +121,20 @@ PageBase {
                             Layout.fillWidth: true
                             text: {
                                 if (!provider.isSelected)
-                                    return Es.tr("Tap to select");
+                                    return Tr.tr("Tap to select");
                                 if (VPN.connecting)
-                                    return Es.tr("Connecting...");
+                                    return Tr.tr("Connecting...");
                                 if (VPN.disconnecting)
-                                    return Es.tr("Disconnecting...");
+                                    return Tr.tr("Disconnecting...");
                                 switch (VPN.status.state) {
                                 case "connected":
-                                    return Es.trCtx("Connected", "vpn state");
+                                    return Tr.trCtx("Connected", "vpn state");
                                 case "needs-auth":
-                                    return VPN.status.reason ? Es.trMarked(VPN.status.reason) : Es.tr("Authentication required");
+                                    return VPN.status.reason ? Tr.trMarked(VPN.status.reason) : Tr.tr("Authentication required");
                                 case "error":
-                                    return VPN.status.reason ? Es.trMarked(VPN.status.reason) : Es.tr("An error occurred");
+                                    return VPN.status.reason ? Tr.trMarked(VPN.status.reason) : Tr.tr("An error occurred");
                                 default:
-                                    return Es.tr("Selected");
+                                    return Tr.tr("Selected");
                                 }
                             }
                             color: {
@@ -181,7 +181,7 @@ PageBase {
 
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
-                                    text: Es.trCtx("Interface", "network interface")
+                                    text: Tr.trCtx("Interface", "network interface")
                                     color: Fluent.palette.onSurfaceVariant
                                     font: Fluent.font(12)
                                     elide: Text.ElideRight
@@ -203,7 +203,7 @@ PageBase {
 
                                 StyledText {
                                     Layout.alignment: Qt.AlignRight
-                                    text: Es.trCtx("Current ping", "round-trip latency to the VPN endpoint")
+                                    text: Tr.trCtx("Current ping", "round-trip latency to the VPN endpoint")
                                     color: Fluent.palette.onSurfaceVariant
                                     font: Fluent.font(12)
                                     elide: Text.ElideRight
@@ -223,7 +223,7 @@ PageBase {
                                     }
 
                                     StyledText {
-                                        text: Es.tr("%1 ms").arg(VPN.pingMs)
+                                        text: Tr.tr("%1 ms").arg(VPN.pingMs)
                                         color: Fluent.palette.outline
                                         font: Fluent.font(12)
                                         elide: Text.ElideRight
@@ -252,7 +252,7 @@ PageBase {
         RowButton {
             last: true
             icon: "add"
-            text: Es.tr("Add provider")
+            text: Tr.tr("Add provider")
             onClicked: {
                 root.nState.editingVpnIndex = -1;
                 root.nState.openSubPage("red.vpn.editar"); // Add/edit provider sub-page

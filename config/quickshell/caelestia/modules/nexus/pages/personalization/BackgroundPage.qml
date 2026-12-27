@@ -20,7 +20,7 @@ PageBase {
     property bool waywallen
     readonly property bool external: waywallen && !Config.background.wallpaperEnabled
 
-    title: "Fondo"
+    title: L10n.t("Fondo")
 
     Process {
         running: true
@@ -52,22 +52,22 @@ PageBase {
         InfoBar {
             Layout.bottomMargin: 8
             visible: root.external
-            title: "El fondo lo dibuja Waywallen"
-            message: "Es un programa aparte, con fondos animados. Se cambia desde su ventana."
-            action: "Abrir Waywallen"
+            title: L10n.t("El fondo lo dibuja Waywallen")
+            message: L10n.t("Es un programa aparte, con fondos animados. Se cambia desde su ventana.")
+            action: L10n.t("Abrir Waywallen")
             onClicked: Quickshell.execDetached(["gtk-launch", "org.waywallen.waywallen"])
         }
 
         ToggleRow {
             icon: "wallpaper"
-            text: "Fondo de Caelestia"
-            subtext: root.external ? "Si lo activas, taparás el de Waywallen" : "El shell dibuja la imagen de fondo"
+            text: L10n.t("Fondo de Caelestia")
+            subtext: root.external ? L10n.t("Si lo activas, taparás el de Waywallen") : L10n.t("El shell dibuja la imagen de fondo")
             checked: Config.background.wallpaperEnabled
             onToggled: GlobalConfig.background.wallpaperEnabled = checked
         }
 
         SectionHeader {
-            text: "Personaliza el fondo"
+            text: L10n.t("Personaliza el fondo")
         }
 
         ConnectedRect {
@@ -80,7 +80,7 @@ PageBase {
             StyledText {
                 x: 16
                 y: 14
-                text: "Imágenes recientes"
+                text: L10n.t("Imágenes recientes")
             }
 
             Row {
@@ -111,52 +111,52 @@ PageBase {
 
         Card {
             icon: "photo_library"
-            label: "Elegir una foto"
-            subtext: `Tu carpeta: ${Paths.shortenHome(LibConfig.wallpapersDir)}`
+            label: L10n.t("Elegir una foto")
+            subtext: L10n.t("Tu carpeta: %1").arg(Paths.shortenHome(LibConfig.wallpapersDir))
             disabled: !Config.background.wallpaperEnabled
 
             TextButton {
                 type: TextButton.Tonal
                 disabled: !Config.background.wallpaperEnabled
-                text: "Ver todas"
+                text: L10n.t("Ver todas")
                 onClicked: root.nState.openSubPage("fondos")
             }
             TextButton {
                 type: TextButton.Tonal
                 disabled: !Config.background.wallpaperEnabled
-                text: "Examinar fotos"
+                text: L10n.t("Examinar fotos")
                 onClicked: browse.open()
             }
         }
 
         ToggleRow {
             icon: "palette"
-            text: "Colores a juego con el fondo"
-            subtext: "Elige el estilo de color según la imagen"
+            text: L10n.t("Colores a juego con el fondo")
+            subtext: L10n.t("Elige el estilo de color según la imagen")
             checked: LibConfig.smartFlavour
             onToggled: LibConfig.smartFlavour = checked
         }
         ToggleRow {
             icon: "contrast"
-            text: "Modo claro u oscuro según el fondo"
+            text: L10n.t("Modo claro u oscuro según el fondo")
             checked: LibConfig.smartMode
             onToggled: LibConfig.smartMode = checked
         }
 
         SectionHeader {
-            text: "En el escritorio"
+            text: L10n.t("En el escritorio")
         }
 
         ToggleRow {
             icon: "schedule"
-            text: "Reloj en el escritorio"
+            text: L10n.t("Reloj en el escritorio")
             checked: Config.background.desktopClock.enabled
             onToggled: GlobalConfig.background.desktopClock.enabled = checked
         }
         ToggleRow {
             icon: "graphic_eq"
-            text: "Visualizador de sonido"
-            subtext: "Barras que se mueven con la música"
+            text: L10n.t("Visualizador de sonido")
+            subtext: L10n.t("Barras que se mueven con la música")
             checked: Config.background.visualiser.enabled
             onToggled: GlobalConfig.background.visualiser.enabled = checked
         }
@@ -165,7 +165,7 @@ PageBase {
     FileDialog {
         id: browse
 
-        title: "Elige una imagen o un vídeo"
+        title: L10n.t("Elige una imagen o un vídeo")
         filters: FileSystemModel.Images | FileSystemModel.Videos
         onAccepted: path => Wallpapers.setWallpaper(path)
     }

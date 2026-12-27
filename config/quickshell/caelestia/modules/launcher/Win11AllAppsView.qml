@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import qs.services
 import qs.components
 import qs.components.controls
 import qs.modules.launcher.services
@@ -57,7 +58,7 @@ Item {
         y: 8
         height: 32
         verticalAlignment: Text.AlignVCenter
-        text: root.recent ? "Recomendado" : "Todas las aplicaciones"
+        text: root.recent ? L10n.t("Recomendado") : L10n.t("Todas las aplicaciones")
         color: Win11.text
         font: Win11.font(14, Font.DemiBold)
     }
@@ -67,7 +68,7 @@ Item {
         anchors.rightMargin: 64
         y: 12
         back: true
-        text: "Atrás"
+        text: L10n.t("Atrás")
         onClicked: root.goBack()
     }
 

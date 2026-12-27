@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import qs.services
 import qs.utils
 
 // Estado de Linux Update. Se conserva al cerrar la ventana y entre sesiones (solo el resultado).

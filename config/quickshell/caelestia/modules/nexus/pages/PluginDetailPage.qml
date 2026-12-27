@@ -164,7 +164,7 @@ PageBase {
     onSettingsChanged: reload()
     Component.onCompleted: reload()
 
-    title: plugin ? (plugin.displayName || plugin.name || plugin.dir.slice(plugin.dir.lastIndexOf("/") + 1)) : Es.tr("Plugin")
+    title: plugin ? (plugin.displayName || plugin.name || plugin.dir.slice(plugin.dir.lastIndexOf("/") + 1)) : Tr.tr("Plugin")
     isSubPage: true
 
     ColumnLayout {
@@ -209,8 +209,8 @@ PageBase {
                     text: {
                         if (!root.plugin)
                             return "";
-                        const author = root.plugin.author ?? Es.tr("Unknown");
-                        return root.plugin.version ? Es.tr("By %1 · v%2").arg(author).arg(root.plugin.version) : Es.tr("By %1").arg(author);
+                        const author = root.plugin.author ?? Tr.tr("Unknown");
+                        return root.plugin.version ? Tr.tr("By %1 · v%2").arg(author).arg(root.plugin.version) : Tr.tr("By %1").arg(author);
                     }
                     color: Fluent.palette.outline
                     font: Fluent.font(14)
@@ -230,19 +230,19 @@ PageBase {
 
         SectionHeader {
             first: true
-            text: Es.tr("Plugin")
+            text: Tr.tr("Plugin")
         }
 
         ToggleRow {
             first: true
             last: true
-            text: Es.tr("Enabled")
+            text: Tr.tr("Enabled")
             subtext: {
                 if (!root.plugin)
                     return "";
                 if (!root.plugin.valid)
-                    return Es.tr("Cannot load until the manifest is fixed");
-                return root.plugin.enabled ? Es.tr("Loaded into the shell") : Es.tr("Not loaded");
+                    return Tr.tr("Cannot load until the manifest is fixed");
+                return root.plugin.enabled ? Tr.tr("Loaded into the shell") : Tr.tr("Not loaded");
             }
             checked: root.plugin?.enabled ?? false
             disabled: !(root.plugin?.valid ?? false)
@@ -253,7 +253,7 @@ PageBase {
         }
 
         SectionHeader {
-            text: Es.tr("Settings")
+            text: Tr.tr("Settings")
             visible: root.hasCustomPage || root.rows.length > 0 || root.anyModified
         }
 
@@ -263,7 +263,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             Layout.bottomMargin: Tokens.spacing.small
             visible: root.hasCustomPage && !root.customPage
-            text: Es.tr("This plugin has its own settings page. Enable the plugin to use it.")
+            text: Tr.tr("This plugin has its own settings page. Enable the plugin to use it.")
             color: Fluent.palette.outline
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
@@ -291,7 +291,7 @@ PageBase {
             Layout.topMargin: Tokens.spacing.small
             // Not when the quick toggles below are all there is to configure
             visible: root.generatedRows && root.rows.length === 0 && root.quickToggles.length === 0
-            text: Es.tr("This plugin has no configurable settings.")
+            text: Tr.tr("This plugin has no configurable settings.")
             color: Fluent.palette.outline
             font: Fluent.font(14)
             wrapMode: Text.WordWrap
@@ -332,7 +332,7 @@ PageBase {
         TextButton {
             Layout.alignment: Qt.AlignRight
             visible: root.anyModified
-            text: Es.tr("Reset all")
+            text: Tr.tr("Reset all")
             onClicked: {
                 root.settings?.resetAll();
                 root.reload();
@@ -341,7 +341,7 @@ PageBase {
 
         SectionHeader {
             visible: root.quickToggles.length > 0
-            text: Es.tr("Quick toggles")
+            text: Tr.tr("Quick toggles")
         }
 
         Repeater {
@@ -356,7 +356,7 @@ PageBase {
                 first: index === 0
                 last: index === root.quickToggles.length - 1
                 text: modelData.properties.title ?? toggleId
-                subtext: Config.utilities.cards.quickToggles ? (modelData.properties.description ?? Es.tr("Show it in the utilities card")) : Es.tr("The quick toggles card is turned off in Nexus → Panels → Utilities")
+                subtext: Config.utilities.cards.quickToggles ? (modelData.properties.description ?? Tr.tr("Show it in the utilities card")) : Tr.tr("The quick toggles card is turned off in Nexus → Panels → Utilities")
                 disabled: !Config.utilities.cards.quickToggles
                 checked: root.isToggleOn(toggleId)
                 onToggled: root.setToggleOn(toggleId, checked)
@@ -364,7 +364,7 @@ PageBase {
         }
 
         SectionHeader {
-            text: Es.tr("Problems")
+            text: Tr.tr("Problems")
             visible: root.problems.length > 0
         }
 
@@ -385,67 +385,67 @@ PageBase {
         }
 
         SectionHeader {
-            text: Es.tr("Details")
+            text: Tr.tr("Details")
         }
 
         InfoRow {
             first: true
             icon: "badge"
-            label: Es.tr("Plugin ID")
+            label: Tr.tr("Plugin ID")
             value: root.plugin?.id ?? ""
         }
 
         InfoRow {
             icon: "folder"
-            label: Es.tr("Directory")
+            label: Tr.tr("Directory")
             value: root.plugin?.dir ?? ""
         }
 
         InfoRow {
             visible: (root.plugin?.license ?? "").length > 0
             icon: "gavel"
-            label: Es.tr("License")
+            label: Tr.tr("License")
             value: root.plugin?.license ?? ""
         }
 
         InfoRow {
             visible: (root.plugin?.homepage ?? "").length > 0
             icon: "home"
-            label: Es.tr("Homepage")
+            label: Tr.tr("Homepage")
             value: root.plugin?.homepage ?? ""
         }
 
         InfoRow {
             visible: (root.plugin?.repository ?? "").length > 0
             icon: "code"
-            label: Es.tr("Repository")
+            label: Tr.tr("Repository")
             value: root.plugin?.repository ?? ""
         }
 
         InfoRow {
             visible: (root.plugin?.permissions ?? []).length > 0
             icon: "shield"
-            label: Es.tr("Declares it uses")
-            value: Array.from(root.plugin?.permissions ?? []).map(p => Es.tr(PluginList.permissionLabel(p))).join(", ")
+            label: Tr.tr("Declares it uses")
+            value: Array.from(root.plugin?.permissions ?? []).map(p => Tr.tr(PluginList.permissionLabel(p))).join(", ")
         }
 
         InfoRow {
             last: !root.managed
             icon: "extension"
-            label: Es.tr("Entry points")
+            label: Tr.tr("Entry points")
             value: root.plugin ? String(root.plugin.entryPoints.length) : ""
         }
 
         SectionHeader {
             visible: root.managed
-            text: Es.tr("Manage")
+            text: Tr.tr("Manage")
         }
 
         TextButton {
             Layout.fillWidth: true
             visible: root.managed && !!root.update
             isRound: true
-            text: Plugins.installingPlugin === (root.plugin?.id ?? "") ? Es.tr("Updating…") : Es.tr("Update to %1 (installed %2)").arg(root.update?.version ?? "").arg(root.plugin?.version ?? "")
+            text: Plugins.installingPlugin === (root.plugin?.id ?? "") ? Tr.tr("Updating…") : Tr.tr("Update to %1 (installed %2)").arg(root.update?.version ?? "").arg(root.plugin?.version ?? "")
             disabled: Plugins.installing
             onClicked: Plugins.updatePlugin(root.update.repo, root.update.path ?? "", root.plugin.id)
         }
@@ -454,15 +454,15 @@ PageBase {
             visible: root.managed
             rootParent: root
             icon: "delete_forever"
-            label: Es.tr("Remove plugin")
-            header: Es.tr("Remove %1?").arg(root.plugin?.displayName || root.plugin?.name || root.plugin?.dir.slice(root.plugin?.dir.lastIndexOf("/") + 1) || "")
-            acceptLabel: Es.tr("Remove")
+            label: Tr.tr("Remove plugin")
+            header: Tr.tr("Remove %1?").arg(root.plugin?.displayName || root.plugin?.name || root.plugin?.dir.slice(root.plugin?.dir.lastIndexOf("/") + 1) || "")
+            acceptLabel: Tr.tr("Remove")
             separateContent: true
 
             content: Component {
                 StyledText {
                     anchors.fill: parent
-                    text: Es.tr("This deletes the plugin directory. Its saved settings are kept.")
+                    text: Tr.tr("This deletes the plugin directory. Its saved settings are kept.")
                     color: Fluent.palette.onSurfaceVariant
                     font: Fluent.font(14)
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -478,7 +478,7 @@ PageBase {
                 if (Plugins.removePlugin(id))
                     root.nState.closeSubPage();
                 else
-                    Toaster.toast(Es.tr("Could not remove plugin"), Plugins.removeError, "error");
+                    Toaster.toast(Tr.tr("Could not remove plugin"), Plugins.removeError, "error");
             }
         }
     }

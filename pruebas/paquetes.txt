@@ -1,0 +1,5 @@
+base-devel cmake ninja meson git jq imagemagick libarchive
+qt6-base qt6-declarative qt6-multimedia qt6-imageformats qt6-shadertools qt6-wayland qt6-svg quickshell
+aubio libpipewire libqalculate lm_sensors ffmpeg tomlplusplus wayland wayland-protocols fftw iniparser alsa-lib libpulse sndio portaudio jack2 ncurses sdl2-compat
+sway grim mesa dbus python python-gobject pacman-contrib iproute2 networkmanager gtk4 xdg-utils
+ttf-material-symbols-variable ttf-dejavu papirus-icon-theme

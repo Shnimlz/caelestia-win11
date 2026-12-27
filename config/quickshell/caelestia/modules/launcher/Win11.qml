@@ -51,20 +51,20 @@ Singleton {
         const now = new Date();
         const min = Math.floor((now - date) / 60000);
         if (min < 1)
-            return "Ahora mismo";
+            return L10n.t("Ahora mismo");
         if (min < 60)
-            return `Hace ${min} min`;
+            return L10n.t("Hace %1 min").arg(min);
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const days = Math.ceil((today - date) / 86400000);
         if (days <= 0)
-            return `Hace ${Math.floor(min / 60)} h`;
+            return L10n.t("Hace %1 h").arg(Math.floor(min / 60));
         const time = Qt.formatTime(date, "HH:mm");
         if (days === 1)
-            return `Ayer a las ${time}`;
-        const es = Qt.locale("es_ES");
+            return L10n.t("Ayer a las %1").arg(time);
+        const es = L10n.locale;
         if (days < 7) {
             const day = date.toLocaleDateString(es, "dddd");
-            return `${day[0].toUpperCase()}${day.slice(1)} a las ${time}`;
+            return L10n.t("%1%2 a las %3").arg(day[0].toUpperCase()).arg(day.slice(1)).arg(time);
         }
         return date.toLocaleDateString(es, now.getFullYear() === date.getFullYear() ? "d MMM" : "d MMM yyyy");
     }

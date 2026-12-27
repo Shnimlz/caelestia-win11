@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -8,7 +9,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Recuperación"
+    title: L10n.t("Recuperación")
 
     PageColumn {
         page: root
@@ -16,47 +17,31 @@ PageBase {
         StyledText {
             Layout.fillWidth: true
             Layout.bottomMargin: 12
-            text: "Si tienes problemas con el equipo, estas opciones pueden ayudar."
+            text: L10n.t("Si tienes problemas con el equipo, estas opciones pueden ayudar.")
             wrapMode: Text.WordWrap
         }
 
-        Card {
-            icon: "history"
-            label: "Instantáneas del sistema"
-            subtext: "Btrfs guarda el estado antes de cada actualización. Se pueden arrancar desde el menú de Limine."
-
-            TextButton {
-                type: TextButton.Tonal
-                text: "Ver lista"
-                onClicked: Terminal.run("sudo snapper list", "Instantáneas de Btrfs")
-            }
-            TextButton {
-                type: TextButton.Tonal
-                text: "Crear ahora"
-                onClicked: Terminal.run("sudo snapper create -d 'Desde Configuración' && sudo snapper list | tail -n 5", "Crear una instantánea")
-            }
-        }
-
-        Card {
+        NavRow {
             icon: "settings_backup_restore"
-            label: "Revertir una actualización"
-            subtext: "Reinstala la versión anterior de un paquete desde la caché de pacman"
-
-            TextButton {
-                type: TextButton.Tonal
-                text: "Ver paquetes"
-                onClicked: Terminal.run("ls -t /var/cache/pacman/pkg/*.pkg.tar.zst | head -n 40; echo; echo 'Para volver atrás: sudo pacman -U <archivo>'", "Versiones guardadas")
-            }
+            text: L10n.t("Puntos de restauración")
+            subtext: L10n.t("Vuelve el sistema a como estaba antes de una instalación o de otra fecha")
+            onClicked: root.nState.open("updates/act.avanzadas/act.puntos")
+        }
+        NavRow {
+            icon: "undo"
+            text: L10n.t("Revertir una actualización")
+            subtext: L10n.t("Reinstala la versión anterior de un paquete desde la caché de pacman")
+            onClicked: root.nState.open("updates/act.avanzadas/act.versiones")
         }
 
         Card {
             icon: "developer_board"
-            label: "Inicio avanzado"
-            subtext: "Reinicia y entra en la configuración del firmware (UEFI)"
+            label: L10n.t("Inicio avanzado")
+            subtext: L10n.t("Reinicia y entra en la configuración del firmware (UEFI)")
 
             TextButton {
                 type: TextButton.Tonal
-                text: "Reiniciar ahora"
+                text: L10n.t("Reiniciar ahora")
                 onClicked: confirm.open = true
             }
         }
@@ -65,9 +50,9 @@ PageBase {
     ContentDialog {
         id: confirm
 
-        title: "¿Reiniciar en el firmware?"
-        message: "El equipo se reiniciará ahora mismo. Guarda tu trabajo antes de seguir."
-        acceptLabel: "Reiniciar ahora"
+        title: L10n.t("¿Reiniciar en el firmware?")
+        message: L10n.t("El equipo se reiniciará ahora mismo. Guarda tu trabajo antes de seguir.")
+        acceptLabel: L10n.t("Reiniciar ahora")
         accentCancel: true
         onAccepted: Quickshell.execDetached(["systemctl", "reboot", "--firmware-setup"])
     }

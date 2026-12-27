@@ -1,0 +1,8 @@
+module Caelestia.I18n
+export 254.254
+optional plugin caelestia-i18nplugin /usr/lib/qt6/qml/Caelestia/I18n
+classname Caelestia_I18nPlugin
+depends Caelestia
+depends Caelestia.Config
+singleton Tr 254.0 Tr.qml
+singleton Units 254.0 Units.qml

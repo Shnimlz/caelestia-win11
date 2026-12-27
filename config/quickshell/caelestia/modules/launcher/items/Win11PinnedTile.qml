@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import qs.services
 import qs.components
 import qs.modules.launcher
 import qs.modules.launcher.services

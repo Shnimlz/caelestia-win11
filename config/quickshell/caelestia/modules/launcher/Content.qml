@@ -102,7 +102,7 @@ Item {
         leftPadding: 42
         color: Win11.text
         font: Win11.font(14)
-        placeholderText: "Busca aplicaciones, configuración y documentos"
+        placeholderText: L10n.t("Busca aplicaciones, configuración y documentos")
         placeholderTextColor: Win11.text2
         bg.color: Win11.field
         bg.radius: 18
@@ -378,7 +378,7 @@ Item {
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Quickshell.env("USER") || "Usuario"
+                    text: Quickshell.env("USER") || L10n.t("Usuario")
                     color: Win11.text
                     font: Win11.font(12)
                 }
@@ -432,12 +432,12 @@ Item {
         upwards: true
         menuWidth: 308
         entries: [
-            { icon: "manage_accounts", text: "Cambiar la configuración de la cuenta", run: () => {
+            { icon: "manage_accounts", text: L10n.t("Cambiar la configuración de la cuenta"), run: () => {
                     WindowFactory.create(null, {}, "accounts");
                     root.hide();
                 } },
-            { icon: "lock", text: "Bloquear", run: () => root.session(["loginctl", "lock-session"]) },
-            { icon: "logout", text: "Cerrar sesión", run: () => root.session(Config.session.commands.logout) }
+            { icon: "lock", text: L10n.t("Bloquear"), run: () => root.session(["loginctl", "lock-session"]) },
+            { icon: "logout", text: L10n.t("Cerrar sesión"), run: () => root.session(Config.session.commands.logout) }
         ]
     }
 
@@ -449,10 +449,10 @@ Item {
         upwards: true
         menuWidth: 168
         entries: [
-            { icon: "lock", text: "Bloquear", run: () => root.session(["loginctl", "lock-session"]) },
-            { icon: "bedtime", text: "Suspender", run: () => root.session(["systemctl", "suspend"]) },
-            { icon: "power_settings_new", text: "Apagar", run: () => root.session(Config.session.commands.shutdown) },
-            { icon: "restart_alt", text: "Reiniciar", run: () => root.session(Config.session.commands.reboot) }
+            { icon: "lock", text: L10n.t("Bloquear"), run: () => root.session(["loginctl", "lock-session"]) },
+            { icon: "bedtime", text: L10n.t("Suspender"), run: () => root.session(["systemctl", "suspend"]) },
+            { icon: "power_settings_new", text: L10n.t("Apagar"), run: () => root.session(Config.session.commands.shutdown) },
+            { icon: "restart_alt", text: L10n.t("Reiniciar"), run: () => root.session(Config.session.commands.reboot) }
         ]
     }
 

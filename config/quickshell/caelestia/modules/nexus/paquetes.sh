@@ -2,7 +2,7 @@
 # Instala, actualiza y quita paquetes para Configuración, sin terminal. La contraseña la pide el sistema (polkit):
 # ni este script ni la ventana la ven.
 #
-#   paquetes.sh lanzar <repos|aur|todo|quitar|huerfanos|cache|espejos> [paquete…]
+#   paquetes.sh lanzar <repos|aur|todo|instalar|quitar|huerfanos|cache|espejos|version|firmware> [paquete…]
 #   paquetes.sh estado               ruta del registro si hay algo en marcha
 #   paquetes.sh previa <paquete…>    qué se iría al quitarlos (JSON, no cambia nada)
 #   paquetes.sh huerfanos            dependencias que ya no usa nadie (JSON)
@@ -40,6 +40,7 @@ tarea() { # corre dentro del pseudoterminal, para que pacman dibuje sus barras
                 "$h" -Sua ${retenidos:+--ignore "$retenidos"} --noconfirm --answerdiff None --answerclean None --sudo pkexec --sudoflags=--disable-internal-agent --color never
             fi ;;
         todo) tarea repos && { ayudante >/dev/null || return 0; echo "@@AUR@@"; tarea aur; } ;;
+        instalar) shift; "${pac[@]}" -S --needed -- "$@" ;;
         quitar) shift; "${pac[@]}" -Rns -- "$@" ;;
         huerfanos)
             mapfile -t o < <(pacman -Qdtq)
@@ -47,6 +48,16 @@ tarea() { # corre dentro del pseudoterminal, para que pacman dibuje sus barras
             "${pac[@]}" -Rns -- "${o[@]}" ;;
         cache) pkexec --disable-internal-agent /usr/bin/paccache -rk2 ;;
         espejos) pkexec --disable-internal-agent /usr/bin/cachyos-rate-mirrors ;;
+        version) # volver a un archivo de la caché de pacman o de lo compilado del AUR
+            [[ -f ${2:-} && $2 == *.pkg.tar.zst ]] || { echo "error: no existe ${2:-}"; return 2; }
+            "${pac[@]}" -U -- "$2" ;;
+        firmware) # fwupd pide permiso por su cuenta; nunca se envían informes al fabricante
+            local d c=0
+            shift
+            for d in "$@"; do
+                fwupdmgr update "$d" --assume-yes --no-unreported-check --no-metadata-check --no-remote-check --no-reboot-check || c=$?
+            done
+            return $c ;;
         *) echo "error: orden desconocida: $1"; return 2 ;;
     esac
 }

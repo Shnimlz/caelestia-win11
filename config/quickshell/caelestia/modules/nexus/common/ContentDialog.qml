@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
+import qs.services
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
@@ -13,8 +14,8 @@ Item {
     property bool open
     property string title
     property string message
-    property string acceptLabel: "Aceptar"
-    property string cancelLabel: "Cancelar"
+    property string acceptLabel: L10n.t("Aceptar")
+    property string cancelLabel: L10n.t("Cancelar")
     property bool acceptAllowed: true
     property bool accentCancel // cuando lo seguro es cancelar
     property real dialogWidth: 448

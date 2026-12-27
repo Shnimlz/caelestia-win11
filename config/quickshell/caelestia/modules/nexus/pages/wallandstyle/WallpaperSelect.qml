@@ -33,7 +33,7 @@ PageBase {
     // Keep in sync with WallpaperAndStyle.maxSubPages
     readonly property int maxSubPages: 4
 
-    title: Es.tr("Wallpapers")
+    title: Tr.tr("Wallpapers")
     isSubPage: true
 
     ColumnLayout {
@@ -49,7 +49,7 @@ PageBase {
 
             IconTextButton {
                 icon: "photo_library"
-                text: Es.tr("Browse")
+                text: Tr.tr("Browse")
                 font: Fluent.font(14)
                 isRound: true
                 shapeMorph: true
@@ -60,7 +60,7 @@ PageBase {
                 FileDialog {
                     id: browseDialog
 
-                    title: "Elige una imagen o un vídeo"
+                    title: L10n.t("Elige una imagen o un vídeo")
                     filters: FileSystemModel.Images | FileSystemModel.Videos
                     onAccepted: path => {
                         Wallpapers.setWallpaper(path);
@@ -71,7 +71,7 @@ PageBase {
 
             IconTextButton {
                 icon: "shuffle"
-                text: Es.tr("Random")
+                text: Tr.tr("Random")
                 font: Fluent.font(14)
                 isRound: true
                 shapeMorph: true
@@ -109,7 +109,7 @@ PageBase {
             imgHeight: Math.round(width * 0.3)
             radius: Tokens.rounding.extraLarge
             source: Wallpapers.defaultWallpaper()
-            text: Es.tr("Featured wallpaper")
+            text: Tr.tr("Featured wallpaper")
             fillLabel: false
             onClicked: {
                 Wallpapers.setWallpaper(Wallpapers.defaultWallpaper());
@@ -119,7 +119,7 @@ PageBase {
 
         StyledText {
             Layout.topMargin: Tokens.spacing.large
-            text: Es.tr("Local wallpapers")
+            text: Tr.tr("Local wallpapers")
             font: Fluent.font(14, Font.DemiBold)
         }
 
@@ -213,7 +213,7 @@ PageBase {
 
                     StyledText {
                         Layout.alignment: Qt.AlignHCenter
-                        text: Es.tr("No local wallpapers found")
+                        text: Tr.tr("No local wallpapers found")
                         color: Fluent.palette.outline
                         font: Fluent.font(14, Font.DemiBold)
                     }

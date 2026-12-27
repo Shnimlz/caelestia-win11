@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.fluent
 
@@ -9,7 +10,7 @@ PageBase {
     readonly property int now: HyprSettings.get("cursor.size", Number(Quickshell.env("XCURSOR_SIZE")) || 24)
     readonly property string theme: HyprSettings.get("cursor.theme", Quickshell.env("XCURSOR_THEME") || "")
 
-    title: "Puntero del mouse"
+    title: L10n.t("Puntero del mouse")
 
     Datos {
         id: data
@@ -22,8 +23,8 @@ PageBase {
 
         StepperRow {
             icon: "zoom_in"
-            label: "Tamaño"
-            subtext: "En píxeles. Las aplicaciones ya abiertas pueden tardar en enterarse."
+            label: L10n.t("Tamaño")
+            subtext: L10n.t("En píxeles. Las aplicaciones ya abiertas pueden tardar en enterarse.")
             from: 16
             to: 96
             stepSize: 4
@@ -32,11 +33,11 @@ PageBase {
         }
         ChoiceRow {
             icon: "arrow_selector_tool"
-            label: "Estilo del puntero"
-            subtext: "Los temas de cursor instalados"
+            label: L10n.t("Estilo del puntero")
+            subtext: L10n.t("Los temas de cursor instalados")
             options: (data.value ?? []).map(t => ({ text: t, value: t }))
             current: root.theme
-            fallbackText: root.theme || "El del sistema"
+            fallbackText: root.theme || L10n.t("El del sistema")
             onChosen: v => HyprSettings.set("cursor", { size: root.now, theme: v })
         }
     }

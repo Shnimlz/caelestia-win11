@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import qs.services
 import qs.components
 import qs.modules.launcher
 import qs.modules.launcher.services
@@ -83,7 +84,7 @@ Win11Surface {
 
         Text {
             width: parent.width
-            text: root.file ? Win11.ago(root.file.date) : "Usada con frecuencia"
+            text: root.file ? Win11.ago(root.file.date) : L10n.t("Usada con frecuencia")
             color: Win11.text2
             font: Win11.font(12)
             elide: Text.ElideRight

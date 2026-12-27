@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Bluetooth
+import Quickshell.Io
 import Caelestia.Config
 import Caelestia.I18n
 import qs.components
@@ -20,7 +21,7 @@ PageBase {
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
     readonly property bool btEnabled: adapter?.enabled ?? false
 
-    title: Es.tr("Connected devices")
+    title: Tr.tr("Connected devices")
 
     ColumnLayout {
         anchors.horizontalCenter: parent.horizontalCenter
@@ -30,10 +31,10 @@ PageBase {
 
         ToggleRow {
             icon: "bluetooth"
-            subtext: root.btEnabled ? `Visible como «${SysInfo.hostname}»` : ""
+            subtext: root.btEnabled ? L10n.t("Visible como «%1»").arg(SysInfo.hostname) : ""
             disabled: !root.adapter
             first: true
-            text: Es.tr("Bluetooth")
+            text: Tr.tr("Bluetooth")
             font: Fluent.font(14)
             horizontalPadding: Tokens.padding.largeIncreased
             checked: root.btEnabled
@@ -48,7 +49,7 @@ PageBase {
 
             showList: root.btEnabled
             placeholderIcon: root.btEnabled ? "devices_other" : "bluetooth_disabled"
-            placeholderText: root.btEnabled ? Es.tr("No saved devices") : Es.tr("Bluetooth disabled")
+            placeholderText: root.btEnabled ? Tr.tr("No saved devices") : Tr.tr("Bluetooth disabled")
 
             model: ScriptModel {
                 values: Bluetooth.devices.values.filter(d => d.paired || (d.connected && !d.pairing)).sort((a, b) => (b.connected - a.connected) || a.name.localeCompare(b.name) || a.address.localeCompare(b.address))
@@ -121,7 +122,7 @@ PageBase {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: device.modelData?.name ?? Es.trCtx("Unknown", "unknown bluetooth device")
+                            text: device.modelData?.name ?? Tr.trCtx("Unknown", "unknown bluetooth device")
                             font: Fluent.font(14)
                             elide: Text.ElideRight
                         }
@@ -133,21 +134,23 @@ PageBase {
                                 if (!m)
                                     return "";
                                 if (m.state === BluetoothDeviceState.Connecting)
-                                    return Es.trCtx("Connecting...", "bluetooth device state");
+                                    return Tr.trCtx("Connecting...", "bluetooth device state");
                                 if (m.state === BluetoothDeviceState.Disconnecting)
-                                    return Es.trCtx("Disconnecting...", "bluetooth device state");
+                                    return Tr.trCtx("Disconnecting...", "bluetooth device state");
                                 if (!device.connected)
-                                    return Es.trCtx("Saved", "bluetooth device state");
-                                if (m.batteryAvailable)
-                                    // TRANSLATORS: %1 = battery level, already formatted as a percentage
-                                    return Es.trCtx("Connected • %1", "bluetooth device state with battery").arg(Strings.percentOne(m.battery));
-                                return Es.trCtx("Connected", "bluetooth device state");
+                                    return Tr.trCtx("Saved", "bluetooth device state");
+                                return Tr.trCtx("Connected", "bluetooth device state");
                             }
                             color: Fluent.palette.outline
                             font: Fluent.font(12)
                             elide: Text.ElideRight
                             animate: true
                         }
+                    }
+
+                    BatteryGlyph {
+                        visible: device.connected && (device.modelData?.batteryAvailable ?? false)
+                        level: device.modelData?.battery ?? 0
                     }
 
                     Item {
@@ -191,9 +194,41 @@ PageBase {
         RowButton {
             last: true
             icon: "add"
-            text: Es.tr("Pair new device")
+            text: Tr.tr("Pair new device")
             disabled: !root.btEnabled
             onClicked: root.nState.openSubPage("bt.vincular")
+        }
+
+        // La batería de unos audífonos llega por el perfil de llamadas (HFP). Si WirePlumber lo tiene
+        // apagado, el sonido va igual de bien pero no hay forma de saberla.
+        InfoBar {
+            Layout.topMargin: 12
+            visible: hfp.value?.apagado === true && Bluetooth.devices.values.some(d => d.connected && !d.batteryAvailable && /^audio/.test(d.icon ?? ""))
+            title: L10n.t("Tus audífonos no pueden decir su batería")
+            message: L10n.t("El modo de llamadas (HFP) está apagado en WirePlumber, y es por donde la informan. Al encenderlo, el sonido se corta un momento; la calidad no cambia y el micrófono solo se usa si lo eliges.")
+            action: L10n.t("Encender")
+            onClicked: hfpWrite.exec([Quickshell.shellPath("modules/nexus/bateria-bt.sh"), "encender"])
+        }
+        ToggleRow {
+            Layout.topMargin: 4
+            visible: hfp.value?.nuestro === true
+            icon: "battery_horiz_075"
+            text: L10n.t("Mostrar la batería de los audífonos")
+            subtext: L10n.t("Mantiene encendido el modo de llamadas (HFP)")
+            checked: true
+            onToggled: hfpWrite.exec([Quickshell.shellPath("modules/nexus/bateria-bt.sh"), "apagar"])
+        }
+
+        Datos {
+            id: hfp
+
+            script: "modules/nexus/bateria-bt.sh"
+            cmd: "estado"
+        }
+        Process {
+            id: hfpWrite
+
+            onExited: hfp.reload()
         }
 
         ToggleRow {
@@ -201,8 +236,8 @@ PageBase {
 
             first: true
             // TRANSLATORS: adjective: other devices can find this computer
-            text: Es.trCtx("Discoverable", "bluetooth setting")
-            subtext: Es.tr("Allow nearby devices to find this one")
+            text: Tr.trCtx("Discoverable", "bluetooth setting")
+            subtext: Tr.tr("Allow nearby devices to find this one")
             disabled: !root.btEnabled
             checked: root.adapter?.discoverable ?? false
             onToggled: {
@@ -218,8 +253,8 @@ PageBase {
         ToggleRow {
             last: true
             // TRANSLATORS: adjective: other devices are allowed to pair with this computer
-            text: Es.trCtx("Pairable", "bluetooth setting")
-            subtext: Es.tr("Allow nearby devices to pair with this one")
+            text: Tr.trCtx("Pairable", "bluetooth setting")
+            subtext: Tr.tr("Allow nearby devices to pair with this one")
             disabled: !root.btEnabled
             checked: root.adapter?.pairable ?? false
             onToggled: {
@@ -233,19 +268,31 @@ PageBase {
         }
 
         SectionHeader {
-            text: "Más dispositivos"
+            text: L10n.t("Más dispositivos")
         }
 
         NavRow {
+            icon: "print"
+            text: L10n.t("Impresoras y escáneres")
+            subtext: L10n.t("Preferencias, cola de impresión y equipos de la red")
+            onClicked: root.nState.openSubPage("impresoras")
+        }
+        NavRow {
+            icon: "developer_board"
+            text: L10n.t("Administrador de dispositivos")
+            subtext: L10n.t("Todo el hardware del equipo y sus controladores")
+            onClicked: root.nState.openSubPage("dispositivos")
+        }
+        NavRow {
             icon: "mouse"
-            text: "Mouse"
-            subtext: "Velocidad del puntero, aceleración y desplazamiento"
+            text: L10n.t("Mouse")
+            subtext: L10n.t("Velocidad del puntero, aceleración y desplazamiento")
             onClicked: root.nState.openSubPage("raton")
         }
         NavRow {
             icon: "keyboard"
-            text: "Teclado"
-            subtext: "Distribución, repetición y Bloq Num"
+            text: L10n.t("Teclado")
+            subtext: L10n.t("Distribución, repetición y Bloq Num")
             onClicked: root.nState.open("language/hora.teclado")
         }
     }

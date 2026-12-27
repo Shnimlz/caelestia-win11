@@ -2,7 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Io
 import Quickshell
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -13,19 +15,19 @@ PageBase {
     readonly property var disks: (data.value ?? []).filter(d => d.size > 0)
     readonly property var main: disks.find(d => d.target === "/") ?? null
     readonly property var kinds: ({
-            apps: ["apps", "Aplicaciones instaladas", "Paquetes de pacman y AUR", "apps/apps.instaladas"],
-            paquetes: ["package_2", "Paquetes descargados", "Copias que guarda pacman para poder volver atrás", ""],
-            temporales: ["auto_delete", "Archivos temporales", "Carpeta ~/.cache", ""],
-            papelera: ["delete", "Papelera", "Lo que has borrado y aún se puede recuperar", ""],
-            DOWNLOAD: ["download", "Descargas", "", ""],
-            DOCUMENTS: ["description", "Documentos", "", ""],
-            PICTURES: ["image", "Imágenes", "", ""],
-            VIDEOS: ["movie", "Vídeos", "", ""],
-            MUSIC: ["music_note", "Música", "", ""]
+            apps: ["apps", L10n.t("Aplicaciones instaladas"), L10n.t("Paquetes de pacman y AUR"), "apps/apps.instaladas"],
+            paquetes: ["package_2", L10n.t("Paquetes descargados"), L10n.t("Copias que guarda pacman para poder volver atrás"), ""],
+            temporales: ["auto_delete", L10n.t("Archivos temporales"), L10n.t("Carpeta ~/.cache"), ""],
+            papelera: ["delete", L10n.t("Papelera"), L10n.t("Lo que has borrado y aún se puede recuperar"), ""],
+            DOWNLOAD: ["download", L10n.t("Descargas"), "", ""],
+            DOCUMENTS: ["description", L10n.t("Documentos"), "", ""],
+            PICTURES: ["image", L10n.t("Imágenes"), "", ""],
+            VIDEOS: ["movie", L10n.t("Vídeos"), "", ""],
+            MUSIC: ["music_note", L10n.t("Música"), "", ""]
         })
     readonly property var chunks: [...(space.value ?? [])].filter(p => p.size > 0).sort((a, b) => b.size - a.size)
 
-    title: "Almacenamiento"
+    title: L10n.t("Almacenamiento")
 
     Datos {
         id: data
@@ -62,7 +64,7 @@ PageBase {
                 spacing: 10
 
                 StyledText {
-                    text: `Sistema (/) — ${Medidas.gib(root.main?.size ?? 0)}`
+                    text: L10n.t("Sistema (/) — %1").arg(Medidas.gib(root.main?.size ?? 0))
                     font: Fluent.font(14, Font.DemiBold)
                 }
                 StyledProgressBar {
@@ -74,12 +76,12 @@ PageBase {
                 RowLayout {
                     StyledText {
                         Layout.fillWidth: true
-                        text: `${Medidas.gib(root.main?.used ?? 0)} en uso`
+                        text: L10n.t("%1 en uso").arg(Medidas.gib(root.main?.used ?? 0))
                         color: Fluent.text2
                         font: Fluent.font(12)
                     }
                     StyledText {
-                        text: `${Medidas.gib(root.main?.avail ?? 0)} disponibles`
+                        text: L10n.t("%1 disponibles").arg(Medidas.gib(root.main?.avail ?? 0))
                         color: Fluent.text2
                         font: Fluent.font(12)
                     }
@@ -90,8 +92,8 @@ PageBase {
         Card {
             visible: !space.value
             icon: "query_stats"
-            label: "En qué se va el espacio"
-            subtext: space.busy ? "Midiendo tus carpetas con la prioridad más baja; puede tardar un par de minutos…" : "Recorre tus carpetas para medirlas. No borra nada."
+            label: L10n.t("En qué se va el espacio")
+            subtext: space.busy ? L10n.t("Midiendo tus carpetas con la prioridad más baja; puede tardar un par de minutos…") : L10n.t("Recorre tus carpetas para medirlas. No borra nada.")
 
             LoadingIndicator {
                 visible: space.busy
@@ -99,7 +101,7 @@ PageBase {
             TextButton {
                 visible: !space.busy
                 type: TextButton.Tonal
-                text: "Analizar"
+                text: L10n.t("Analizar")
                 onClicked: space.reload()
             }
         }
@@ -131,21 +133,21 @@ PageBase {
                 TextButton {
                     visible: part.modelData.id === "paquetes"
                     type: TextButton.Tonal
-                    text: "Limpiar"
+                    text: L10n.t("Limpiar")
                     disabled: Paquetes.running
                     onClicked: Paquetes.start("cache")
                 }
                 TextButton {
                     visible: part.modelData.id === "papelera"
                     type: TextButton.Tonal
-                    text: "Vaciar"
+                    text: L10n.t("Vaciar")
                     onClicked: empty.open = true
                 }
             }
         }
 
         SectionHeader {
-            text: "Unidades"
+            text: L10n.t("Unidades")
         }
 
         Repeater {
@@ -157,40 +159,47 @@ PageBase {
                 required property var modelData
 
                 icon: modelData.hdd ? "hard_drive_2" : "hard_drive"
-                label: modelData.target === "/" ? "Sistema (/)" : modelData.target
-                subtext: `${modelData.modelo || modelData.src} · ${Medidas.gib(modelData.avail)} disponibles de ${Medidas.gib(modelData.size)}`
+                label: modelData.target === "/" ? L10n.t("Sistema (/)") : modelData.target
+                subtext: L10n.t("%1 · %2 disponibles de %3").arg(modelData.modelo || modelData.src).arg(Medidas.gib(modelData.avail)).arg(Medidas.gib(modelData.size))
 
                 InfoRow {
                     inner: true
-                    label: "Partición"
+                    label: L10n.t("Partición")
                     value: disk.modelData.src
                 }
                 InfoRow {
                     inner: true
-                    label: "Sistema de archivos"
+                    label: L10n.t("Sistema de archivos")
                     value: disk.modelData.fs
                 }
                 InfoRow {
                     inner: true
-                    label: "Tipo de unidad"
-                    value: disk.modelData.hdd ? "Disco duro (HDD)" : "Estado sólido (SSD)"
+                    label: L10n.t("Tipo de unidad")
+                    value: disk.modelData.hdd ? L10n.t("Disco duro (HDD)") : L10n.t("Estado sólido (SSD)")
                 }
                 InfoRow {
                     inner: true
-                    label: "En uso"
+                    label: L10n.t("En uso")
                     value: `${Medidas.gib(disk.modelData.used)} (${Math.round(disk.modelData.used / disk.modelData.size * 100)} %)`
                 }
             }
         }
     }
 
+    Process {
+        id: trash
+
+        command: ["gio", "trash", "--empty"]
+        onExited: data.reload()
+    }
+
     ContentDialog {
         id: empty
 
-        title: "¿Vaciar la papelera?"
-        message: "Se borrará para siempre todo lo que hay en la papelera. No se puede deshacer."
-        acceptLabel: "Vaciar"
+        title: L10n.t("¿Vaciar la papelera?")
+        message: L10n.t("Se borrará para siempre todo lo que hay en la papelera. No se puede deshacer.")
+        acceptLabel: L10n.t("Vaciar")
         accentCancel: true
-        onAccepted: Terminal.run("trash-empty", "Vaciar la papelera")
+        onAccepted: trash.running = true
     }
 }

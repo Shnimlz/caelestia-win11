@@ -58,7 +58,7 @@ Item {
         }
 
         LinkText {
-            text: "Cambiar nombre"
+            text: L10n.t("Cambiar nombre")
             onClicked: rename.open = true
         }
     }
@@ -73,15 +73,15 @@ Item {
 
         Badge {
             icon: "network"
-            title: Net.wired ? "Ethernet" : Nmcli.active?.ssid ?? Net.kind
-            line: Net.online ? "Conectado" : "Sin conexión"
+            title: Net.wired ? L10n.t("Ethernet") : Nmcli.active?.ssid ?? Net.kind
+            line: Net.online ? L10n.t("Conectado") : L10n.t("Sin conexión")
             onClicked: root.nState.open("network")
         }
 
         Badge {
             icon: "updates"
             title: "Linux Update"
-            line: Updates.checking ? "Buscando…" : Updates.checked ? Updates.count > 0 ? `${Updates.count} disponibles` : "Estás al día" : "Sin comprobar"
+            line: Updates.checking ? L10n.t("Buscando…") : Updates.checked ? Updates.count > 0 ? L10n.t("%1 disponibles").arg(Updates.count) : L10n.t("Estás al día") : L10n.t("Sin comprobar")
             onClicked: root.nState.open("updates")
         }
     }
@@ -91,9 +91,9 @@ Item {
 
         property string value
 
-        title: "Cambiar el nombre de este equipo"
-        message: "Puedes usar letras, números y guiones. El sistema te pedirá la contraseña."
-        acceptLabel: "Cambiar"
+        title: L10n.t("Cambiar el nombre de este equipo")
+        message: L10n.t("Puedes usar letras, números y guiones. El sistema te pedirá la contraseña.")
+        acceptLabel: L10n.t("Cambiar")
         acceptAllowed: /^[A-Za-z0-9]([A-Za-z0-9-]{0,62}[A-Za-z0-9])?$/.test(value) && value !== SysInfo.hostname
         onAccepted: Quickshell.execDetached(["hostnamectl", "hostname", value])
         content: StyledTextField {

@@ -94,7 +94,7 @@ Item {
 
             StyledText {
                 Layout.fillWidth: true
-                text: root.itemData?.name ?? "Aplicación"
+                text: root.itemData?.name ?? L10n.t("Aplicación")
                 font: Tokens.font.label.large
                 color: Colours.palette.onSurface
                 elide: Text.ElideRight
@@ -111,7 +111,7 @@ Item {
         MenuOption {
             visible: root.itemData?.entry !== null && root.itemData?.entry !== undefined
             iconName: "open_in_new"
-            label: root.isRunning ? "Nueva ventana" : "Abrir aplicación"
+            label: root.isRunning ? L10n.t("Nueva ventana") : L10n.t("Abrir aplicación")
             onTriggered: {
                 if (root.itemData?.entry)
                     Apps.launch(root.itemData.entry);
@@ -124,21 +124,21 @@ Item {
             iconName: root.isPinned ? "keep_off" : "push_pin"
             iconFill: root.isPinned ? 0 : 1
             accent: !root.isPinned
-            label: root.isPinned ? "Desanclar de la barra" : "Anclar a la barra"
+            label: root.isPinned ? L10n.t("Desanclar de la barra") : L10n.t("Anclar a la barra")
             onTriggered: root.togglePin()
         }
 
         MenuOption {
             visible: root.isPinned && root.pinnedIndex > 0
             iconName: "arrow_back"
-            label: "Mover a la izquierda"
+            label: L10n.t("Mover a la izquierda")
             onTriggered: root.movePin(-1)
         }
 
         MenuOption {
             visible: root.isPinned && root.pinnedIndex >= 0 && root.pinnedIndex < root.pinnedCount - 1
             iconName: "arrow_forward"
-            label: "Mover a la derecha"
+            label: L10n.t("Mover a la derecha")
             onTriggered: root.movePin(1)
         }
 
@@ -155,7 +155,7 @@ Item {
             visible: root.isRunning
             iconName: "close"
             danger: true
-            label: root.winList.length > 1 ? `Cerrar ventanas (${root.winList.length})` : "Cerrar ventana"
+            label: root.winList.length > 1 ? L10n.t("Cerrar ventanas (%1)").arg(root.winList.length) : L10n.t("Cerrar ventana")
             onTriggered: root.closeWindows()
         }
     }

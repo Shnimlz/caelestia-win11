@@ -10,7 +10,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: Es.tr("Clock")
+    title: Tr.tr("Clock")
     isSubPage: true
 
     ColumnLayout {
@@ -21,26 +21,26 @@ PageBase {
 
         ToggleRow {
             first: true
-            text: Es.trCtx("Background", "taskbar clock: draw a background behind the clock")
+            text: Tr.trCtx("Background", "taskbar clock: draw a background behind the clock")
             checked: Config.bar.clock.background
             onToggled: GlobalConfig.bar.clock.background = checked
         }
 
         ToggleRow {
-            text: Es.tr("Show date")
+            text: Tr.tr("Show date")
             checked: Config.bar.clock.showDate
             onToggled: GlobalConfig.bar.clock.showDate = checked
         }
 
         ToggleRow {
-            text: Es.tr("Show icon")
+            text: Tr.tr("Show icon")
             checked: Config.bar.clock.showIcon
             onToggled: GlobalConfig.bar.clock.showIcon = checked
         }
 
         ToggleRow {
             last: true
-            text: Es.tr("Show seconds")
+            text: Tr.tr("Show seconds")
             checked: Config.bar.clock.showSeconds
             onToggled: GlobalConfig.bar.clock.showSeconds = checked
         }

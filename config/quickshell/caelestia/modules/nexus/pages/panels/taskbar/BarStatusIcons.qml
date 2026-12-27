@@ -11,16 +11,16 @@ PageBase {
     id: root
 
     readonly property var builtinIcons: ({
-            lockStatus: Es.tr("Lock keys"),
-            kbLayout: Es.tr("Keyboard layout"),
-            audio: Es.tr("Speakers"),
-            microphone: Es.tr("Microphone"),
-            network: Es.tr("Network"),
-            bluetooth: Es.tr("Bluetooth"),
-            battery: Es.tr("Battery")
+            lockStatus: Tr.tr("Lock keys"),
+            kbLayout: Tr.tr("Keyboard layout"),
+            audio: Tr.tr("Speakers"),
+            microphone: Tr.tr("Microphone"),
+            network: Tr.tr("Network"),
+            bluetooth: Tr.tr("Bluetooth"),
+            battery: Tr.tr("Battery")
         })
 
-    title: Es.tr("Status icons")
+    title: Tr.tr("Status icons")
     isSubPage: true
 
     ColumnLayout {
@@ -32,7 +32,7 @@ PageBase {
         // Visible icons
         SectionHeader {
             first: true
-            text: Es.tr("Visible icons")
+            text: Tr.tr("Visible icons")
         }
 
         ListEditor {
@@ -61,9 +61,9 @@ PageBase {
 
             rootParent: root.flickable
             icon: "add"
-            label: Es.tr("Add entry")
-            header: Es.tr("Add new entry")
-            acceptLabel: Es.trCtx("Add", "button")
+            label: Tr.tr("Add entry")
+            header: Tr.tr("Add new entry")
+            acceptLabel: Tr.trCtx("Add", "button")
 
             model: {
                 const builtins = Object.keys(root.builtinIcons).map(k => ({
@@ -86,14 +86,14 @@ PageBase {
 
         // Behaviour
         SectionHeader {
-            text: Es.tr("Behaviour")
+            text: Tr.tr("Behaviour")
         }
 
         ToggleRow {
             first: true
             last: true
-            text: Es.tr("Popout on hover")
-            subtext: Es.tr("Show a details popout when hovering the status icons")
+            text: Tr.tr("Popout on hover")
+            subtext: Tr.tr("Show a details popout when hovering the status icons")
             checked: Config.bar.popouts.statusIcons
             onToggled: GlobalConfig.bar.popouts.statusIcons = checked
         }

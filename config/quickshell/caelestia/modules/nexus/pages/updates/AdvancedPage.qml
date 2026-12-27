@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import Caelestia.Plugins
+import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
@@ -9,7 +10,7 @@ import qs.modules.nexus.fluent
 PageBase {
     id: root
 
-    title: "Opciones avanzadas"
+    title: L10n.t("Opciones avanzadas")
 
     Process {
         id: orphans
@@ -32,10 +33,10 @@ PageBase {
 
         property var list: []
 
-        title: list.length === 0 ? "No hay paquetes huérfanos" : list.length === 1 ? "¿Quitar 1 paquete huérfano?" : `¿Quitar ${list.length} paquetes huérfanos?`
-        message: list.length === 0 ? "Todas las dependencias instaladas las usa alguien." : `${list.map(p => p.name).join(", ")}.\n\nSe liberarán ${Medidas.bytes(list.reduce((a, p) => a + p.size, 0))}.`
-        acceptLabel: list.length > 0 ? "Quitar" : ""
-        cancelLabel: list.length > 0 ? "Cancelar" : "Cerrar"
+        title: list.length === 0 ? L10n.t("No hay paquetes huérfanos") : list.length === 1 ? L10n.t("¿Quitar 1 paquete huérfano?") : L10n.t("¿Quitar %1 paquetes huérfanos?").arg(list.length)
+        message: list.length === 0 ? L10n.t("Todas las dependencias instaladas las usa alguien.") : L10n.t("%1.\n\nSe liberarán %2.").arg(list.map(p => p.name).join(", ")).arg(Medidas.bytes(list.reduce((a, p) => a + p.size, 0)))
+        acceptLabel: list.length > 0 ? L10n.t("Quitar") : ""
+        cancelLabel: list.length > 0 ? L10n.t("Cancelar") : L10n.t("Cerrar")
         accentCancel: true
         onAccepted: Paquetes.start("huerfanos")
     }
@@ -45,8 +46,8 @@ PageBase {
 
         ToggleRow {
             icon: "extension"
-            text: "Actualizar las extensiones del shell automáticamente"
-            subtext: "Solo las que se instalaron desde esta ventana"
+            text: L10n.t("Actualizar las extensiones del shell automáticamente")
+            subtext: L10n.t("Solo las que se instalaron desde esta ventana")
             checked: Plugins.autoUpdate
             onToggled: Plugins.autoUpdate = checked
         }
@@ -57,36 +58,51 @@ PageBase {
         }
 
         SectionHeader {
-            text: "Mantenimiento"
+            text: L10n.t("Mantenimiento")
         }
 
         Task {
             icon: "speed"
-            label: "Elegir los servidores más rápidos"
-            subtext: "Mide los espejos de Arch y CachyOS y los ordena"
-            action: "Medir"
+            label: L10n.t("Elegir los servidores más rápidos")
+            subtext: L10n.t("Mide los espejos de Arch y CachyOS y los ordena")
+            action: L10n.t("Medir")
             onRun: Paquetes.start("espejos")
         }
         Task {
             icon: "cleaning_services"
-            label: "Quitar paquetes huérfanos"
-            subtext: "Dependencias que ya no usa nadie. Verás la lista antes de confirmar."
-            action: "Revisar"
+            label: L10n.t("Quitar paquetes huérfanos")
+            subtext: L10n.t("Dependencias que ya no usa nadie. Verás la lista antes de confirmar.")
+            action: L10n.t("Revisar")
             onRun: orphans.reload()
         }
-        Task {
+        NavRow {
             icon: "difference"
-            label: "Archivos de configuración nuevos"
-            subtext: "Compara los .pacnew que dejan las actualizaciones"
-            action: "Buscar"
-            command: "if [ -z \"$(pacdiff -o)\" ]; then echo 'No hay archivos .pacnew pendientes.'; else pacdiff -o; echo; echo 'Para revisarlos uno a uno: sudo pacdiff'; fi"
+            text: L10n.t("Archivos de configuración nuevos")
+            subtext: L10n.t("Compara los .pacnew que dejan las actualizaciones y elige con cuál quedarte")
+            onClicked: root.nState.openSubPage("act.pacnew")
         }
-        Task {
+        NavRow {
             icon: "developer_board"
-            label: "Actualizaciones de firmware"
-            subtext: "BIOS y dispositivos compatibles, con fwupd"
-            action: "Buscar"
-            command: "if command -v fwupdmgr >/dev/null; then fwupdmgr refresh; fwupdmgr get-updates; else echo 'Hace falta fwupd'; fi"
+            text: L10n.t("Actualizaciones de firmware")
+            subtext: L10n.t("BIOS y dispositivos compatibles, con fwupd")
+            onClicked: root.nState.openSubPage("act.firmware")
+        }
+
+        SectionHeader {
+            text: L10n.t("Recuperación")
+        }
+
+        NavRow {
+            icon: "settings_backup_restore"
+            text: L10n.t("Puntos de restauración")
+            subtext: L10n.t("Vuelve el sistema a como estaba antes de una instalación o de otra fecha")
+            onClicked: root.nState.openSubPage("act.puntos")
+        }
+        NavRow {
+            icon: "undo"
+            text: L10n.t("Revertir una actualización")
+            subtext: L10n.t("Reinstala la versión anterior de un paquete desde la caché de pacman")
+            onClicked: root.nState.openSubPage("act.versiones")
         }
     }
 
@@ -94,7 +110,6 @@ PageBase {
         id: task
 
         property string action
-        property string command
 
         signal run
 
@@ -102,7 +117,7 @@ PageBase {
             type: TextButton.Tonal
             disabled: Paquetes.running
             text: task.action
-            onClicked: task.command ? Terminal.run(task.command, task.label) : task.run()
+            onClicked: task.run()
         }
     }
 }

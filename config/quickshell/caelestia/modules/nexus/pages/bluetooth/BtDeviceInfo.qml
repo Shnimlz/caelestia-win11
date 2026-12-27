@@ -26,10 +26,10 @@ PageBase {
             return "";
         if (connected && device.batteryAvailable)
             // TRANSLATORS: %1 = battery level, already formatted as a percentage
-            return Es.trCtx("Connected • %1", "bluetooth device state with battery").arg(Strings.percentOne(device.battery));
+            return Tr.trCtx("Connected • %1", "bluetooth device state with battery").arg(Strings.percentOne(device.battery));
         if (connected)
-            return Es.trCtx("Connected", "bluetooth device state");
-        return device.paired ? Es.trCtx("Paired", "bluetooth device state") : Es.trCtx("Not paired", "bluetooth device state");
+            return Tr.trCtx("Connected", "bluetooth device state");
+        return device.paired ? Tr.trCtx("Paired", "bluetooth device state") : Tr.trCtx("Not paired", "bluetooth device state");
     }
 
     onDeviceChanged: {
@@ -38,7 +38,7 @@ PageBase {
             nState.closeSubPage();
     }
 
-    title: device?.name ?? Es.trCtx("Device", "unnamed bluetooth device")
+    title: device?.name ?? Tr.trCtx("Device", "unnamed bluetooth device")
     isSubPage: true
 
     ColumnLayout {
@@ -51,21 +51,26 @@ PageBase {
         Card {
             Layout.bottomMargin: 12
             icon: Icons.getBluetoothIcon(root.device?.icon ?? "")
-            label: root.device?.name ?? "Dispositivo"
-            subtext: root.connected ? "Conectado" : "No conectado"
+            label: root.device?.name ?? L10n.t("Dispositivo")
+            subtext: root.connected ? L10n.t("Conectado") : L10n.t("No conectado")
 
+            BatteryGlyph {
+                Layout.rightMargin: 8
+                visible: root.connected && (root.device?.batteryAvailable ?? false)
+                level: root.device?.battery ?? 0
+            }
             LoadingIndicator {
                 visible: root.loading
             }
             TextButton {
                 disabled: root.loading
                 type: root.connected ? TextButton.Tonal : TextButton.Filled
-                text: root.connected ? "Desconectar" : "Conectar"
+                text: root.connected ? L10n.t("Desconectar") : L10n.t("Conectar")
                 onClicked: root.device.connected = !root.connected
             }
             TextButton {
                 type: TextButton.Tonal
-                text: "Quitar dispositivo"
+                text: L10n.t("Quitar dispositivo")
                 onClicked: {
                     root.device?.forget();
                     root.nState.closeSubPage();
@@ -77,8 +82,8 @@ PageBase {
         ToggleRow {
             verticalPadding: Tokens.padding.large
             first: true
-            text: Es.trCtx("Trusted", "bluetooth device state")
-            subtext: Es.tr("Allow this device to connect automatically")
+            text: Tr.trCtx("Trusted", "bluetooth device state")
+            subtext: Tr.tr("Allow this device to connect automatically")
             checked: root.device?.trusted ?? false
             onToggled: {
                 if (root.device)
@@ -88,8 +93,8 @@ PageBase {
 
         ToggleRow {
             verticalPadding: Tokens.padding.large
-            text: Es.trCtx("Blocked", "bluetooth device state")
-            subtext: Es.tr("Prevent this device from connecting")
+            text: Tr.trCtx("Blocked", "bluetooth device state")
+            subtext: Tr.tr("Prevent this device from connecting")
             checked: root.device?.blocked ?? false
             onToggled: {
                 if (root.device)
@@ -100,8 +105,8 @@ PageBase {
         ToggleRow {
             verticalPadding: Tokens.padding.large
             last: true
-            text: Es.tr("Wake allowed")
-            subtext: Es.tr("Allow this device to wake the system")
+            text: Tr.tr("Wake allowed")
+            subtext: Tr.tr("Allow this device to wake the system")
             checked: root.device?.wakeAllowed ?? false
             onToggled: {
                 if (root.device)
@@ -131,11 +136,11 @@ PageBase {
 
                     StyledText {
                         Layout.fillWidth: true
-                        text: Es.tr("Battery")
+                        text: Tr.tr("Battery")
                     }
 
                     StyledText {
-                        text: root.device?.batteryAvailable ? Strings.percentOne(root.device.battery) : Es.trCtx("Unavailable", "bluetooth device state")
+                        text: root.device?.batteryAvailable ? Strings.percentOne(root.device.battery) : Tr.trCtx("Unavailable", "bluetooth device state")
                         color: Fluent.palette.outline
                         font: Fluent.font(14)
                     }
@@ -171,7 +176,7 @@ PageBase {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: Es.trCtx("Address", "bluetooth MAC address")
+                    text: Tr.trCtx("Address", "bluetooth MAC address")
                 }
 
                 StyledText {

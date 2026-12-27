@@ -1,4 +1,5 @@
 import Caelestia.Plugins
+import qs.services
 
 SettingsObject {
     property bool lamp: true
@@ -10,28 +11,28 @@ SettingsObject {
     property string saver: "random"
 
     SettingMeta on lamp {
-        label: "Lámpara mágica"
-        description: "Minimizar deforma la ventana hacia su icono. Apagado: se encoge y desvanece, como en Windows 7."
+        label: L10n.t("Lámpara mágica")
+        description: L10n.t("Minimizar deforma la ventana hacia su icono. Apagado: se encoge y desvanece, como en Windows 7.")
         icon: "animation"
         inputType: SettingMeta.Switch
     }
 
     SettingMeta on flipHidesWindows {
-        label: "Flip 3D sobre el escritorio"
-        description: "Oculta las ventanas reales mientras giras la pila, para que se vea tu fondo."
+        label: L10n.t("Flip 3D sobre el escritorio")
+        description: L10n.t("Oculta las ventanas reales mientras giras la pila, para que se vea tu fondo.")
         icon: "view_in_ar"
         inputType: SettingMeta.Switch
     }
 
     SettingMeta on sounds {
-        label: "Sonidos"
-        description: "Bienvenida, minimizar y restaurar."
+        label: L10n.t("Sonidos")
+        description: L10n.t("Bienvenida, minimizar y restaurar.")
         icon: "music_note"
         inputType: SettingMeta.Switch
     }
 
     SettingMeta on volume {
-        label: "Volumen de los sonidos"
+        label: L10n.t("Volumen de los sonidos")
         icon: "volume_up"
         inputType: SettingMeta.Slider
         min: 0
@@ -40,15 +41,15 @@ SettingsObject {
     }
 
     SettingMeta on welcome {
-        label: "Pantalla de bienvenida"
-        description: "Una vez por inicio de sesión. Cualquier tecla o clic la salta."
+        label: L10n.t("Pantalla de bienvenida")
+        description: L10n.t("Una vez por inicio de sesión. Cualquier tecla o clic la salta.")
         icon: "waving_hand"
         inputType: SettingMeta.Switch
     }
 
     SettingMeta on saverMinutes {
-        label: "Salvapantallas (minutos)"
-        description: "Minutos sin actividad. 0 lo desactiva. El bloqueo de Caelestia salta a los 3."
+        label: L10n.t("Salvapantallas (minutos)")
+        description: L10n.t("Minutos sin actividad. 0 lo desactiva. El bloqueo de Caelestia salta a los 3.")
         icon: "timer"
         inputType: SettingMeta.SpinBox
         min: 0
@@ -57,8 +58,8 @@ SettingsObject {
     }
 
     SettingMeta on saver {
-        label: "Cuál salvapantallas"
-        description: "random elige uno distinto cada vez."
+        label: L10n.t("Cuál salvapantallas")
+        description: L10n.t("random elige uno distinto cada vez.")
         icon: "blur_on"
         inputType: SettingMeta.Dropdown
         options: ["random", "pipes", "mystify", "stars", "bubbles"]

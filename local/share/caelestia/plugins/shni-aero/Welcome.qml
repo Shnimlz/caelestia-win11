@@ -205,7 +205,7 @@ StyledWindow {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Te damos la bienvenida"
+                text: L10n.t("Te damos la bienvenida")
                 color: Qt.alpha("white", 0.75)
                 font.family: Tokens.font.body.medium.family
                 font.pixelSize: 21
