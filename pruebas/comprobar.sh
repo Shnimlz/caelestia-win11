@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 mal=0
 paso() { local n=$1; shift; if s=$("$@" 2>&1); then echo "bien  $n"; else echo "MAL   $n"; echo "$s" | head -${LINEAS:-25}; mal=1; fi; }
-guiones() { git ls-files -co --exclude-standard | while IFS= read -r f; do [[ -f $f ]] && head -c 40 "$f" | grep -aqE "^#!.*\b(ba)?sh\b" && echo "$f"; done; }
+guiones() { local f l; git ls-files -co --exclude-standard | while IFS= read -r f; do l=""; [[ -f $f ]] && { IFS= read -r l <"$f"; } 2>/dev/null; [[ $l =~ ^\#!.*[/\ ](ba)?sh$ ]] && echo "$f"; done; }
 sintaxis_sh() { local r=0 f; while IFS= read -r f; do bash -n "$f" || r=1; done < <(guiones); return $r; }
 cuidado_sh() { guiones | tr '\n' '\0' | xargs -0 shellcheck -S warning -e SC2034,SC2088,SC2154; }
 sintaxis_py() { git ls-files -co --exclude-standard '*.py' | python3 -I -c 'import sys,ast

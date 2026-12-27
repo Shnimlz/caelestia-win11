@@ -75,7 +75,7 @@ aplicacion() { # fotos o notas, con un archivo
     QML_IMPORT_PATH="$HOME/.config/quickshell/caelestia/qml" CAELESTIA_ABRIR=$2 qs -p "$HOME/.config/quickshell/caelestia/$1.qml" >"$reg" 2>&1 & p=$!; pids+=("$p")
     for _ in {1..60}; do grep -aqE 'Configuration Loaded|Failed to load' "$reg" && break; sleep 0.2; done; sleep 1.5
     grim "$sale/$1.png" 2>/dev/null
-    if grep -aq 'Configuration Loaded' "$reg" && kill -0 "$p" 2>/dev/null && ! limpio "$reg" | grep -aqE 'TypeError|ReferenceError'; then echo "bien  $1"; else echo "MAL   $1"; limpio "$reg" | grep -aE 'ERROR|Error|caused' | tail -8; mal=1; fi
+    if grep -aq 'Configuration Loaded' "$reg" && kill -0 "$p" 2>/dev/null && ! grep -aqE 'TypeError|ReferenceError' <<<"$(limpio "$reg")"; then echo "bien  $1"; else echo "MAL   $1"; limpio "$reg" | grep -aE 'ERROR|Error|caused' | tail -8; mal=1; fi
     kill "$p"
 }
 for i in ${IDIOMAS:-es en}; do recorre "$i"; done
