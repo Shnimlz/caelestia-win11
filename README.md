@@ -179,7 +179,8 @@ git clone https://github.com/Shnimlz/caelestia-win11 ~/Github/caelestia-win11
 
 Later versions arrive in **Settings > Linux Update**. If one doesn't start, it goes back to the previous one by itself.
 
-**It comes in English.** Spanish, Portuguese (Brazil) and French are in Settings > Time & language > Language & region.
+**It comes in English.** Spanish, Portuguese (Brazil), French, German, Italian, Russian, Japanese, Korean and
+Simplified Chinese are in Settings > Time & language > Language & region.
 
 To remove everything and get back what you had:
 

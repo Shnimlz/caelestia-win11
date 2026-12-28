@@ -219,7 +219,8 @@ pruebas/                       lo que se comprueba en cada commit
 En cada commit se revisa la sintaxis, los idiomas y el instalador, y se arranca el shell sin pantalla para abrir todas
 las páginas en los dos idiomas. Si pasa y es de `main`, se publica una versión.
 
-El inglés viene puesto; el español, el portugués de Brasil y el francés se descargan en Configuración > Idioma y región.
+El inglés viene puesto; el español, el portugués de Brasil, el francés, el alemán, el italiano, el ruso, el
+japonés, el coreano y el chino simplificado se descargan en Configuración > Idioma y región.
 **Para añadir otro**, copia `idiomas/pt.xml` con el código del tuyo y tradúcelo: es el formato de Qt Linguist, con una
 parte de estos dots (desde el español) y otra de Caelestia (desde el inglés). `pruebas/idiomas.py` dice si falta algo.
 
