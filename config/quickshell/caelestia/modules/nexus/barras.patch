@@ -1,0 +1,93 @@
+Tres añadidos a hyprbars (licencia BSD-3-Clause, https://github.com/hyprwm/hyprland-plugins) que usa ventanas.lua:
+avisar al terminar de arrastrar por la barra, reenviar la petición de minimizar de las propias aplicaciones (Hyprland la
+descarta) y `set_maximized`, para decirle a una ventana si está maximizada o no.
+
+--- a/hyprbars/barDeco.cpp
++++ b/hyprbars/barDeco.cpp
+@@ -37,9 +37,25 @@
+     return CHyprColor{sc<uint64_t>(color)};
+ }
+ 
++SP<CXDGToplevelResource> toplevelOf(PHLWINDOW window) {
++    const auto SURF = window && window->wlSurface() ? window->wlSurface()->resource() : nullptr;
++    if (!SURF || !SURF->m_role || SURF->m_role->role() != SURFACE_ROLE_XDG_SHELL)
++        return nullptr;
++
++    const auto XDG = dynamic_cast<CXDGSurfaceRole*>(SURF->m_role.get());
++    return XDG && XDG->m_xdgSurface ? XDG->m_xdgSurface->m_toplevel.lock() : nullptr;
++}
++
+ CHyprBar::CHyprBar(PHLWINDOW pWindow) : IHyprWindowDecoration(pWindow) {
+     m_pWindow = pWindow;
+ 
++    // Hyprland drops the minimize requests of the apps themselves: pass them on
++    if (const auto TOPLEVEL = toplevelOf(pWindow))
++        m_pStateRequest = TOPLEVEL->m_events.stateChanged.listen([this, toplevel = WP<CXDGToplevelResource>(TOPLEVEL)] {
++            if (toplevel && toplevel->m_state.requestsMinimize.value_or(false) && validMapped(m_pWindow))
++                Event::bus()->m_events.window.minimize.emit(m_pWindow.lock(), true);
++        });
++
+     const auto PMONITOR         = pWindow->m_monitor.lock();
+     PMONITOR->m_scheduledRecalc = true;
+ 
+@@ -128,6 +144,13 @@
+ }
+ 
+ void CHyprBar::onMouseButton(Event::SCallbackInfo& info, IPointer::SButtonEvent e) {
++    // End the drag wherever the release lands (a layer at the screen edge included), and tell the configuration
++    if (e.state != WL_POINTER_BUTTON_STATE_PRESSED && m_bDraggingThis) {
++        handleUpEvent(info);
++        Config::Supplementary::executor()->spawn("hyprctl eval 'require(\"ventanas\").dropped()'");
++        return;
++    }
++
+     if (!inputIsValid())
+         return;
+ 
+--- a/hyprbars/barDeco.hpp
++++ b/hyprbars/barDeco.hpp
+@@ -11,8 +11,11 @@
+ #include <hyprland/src/helpers/AnimatedVariable.hpp>
+ #include <hyprland/src/helpers/time/Time.hpp>
+ #include <hyprland/src/helpers/signal/Signal.hpp>
++#include <hyprland/src/protocols/XDGShell.hpp>
+ #include "globals.hpp"
+ 
++SP<CXDGToplevelResource> toplevelOf(PHLWINDOW window);
++
+ #define private public
+ #include <hyprland/src/managers/input/InputManager.hpp>
+ #undef private
+@@ -86,6 +89,8 @@
+     void renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, const float scale, const float a);
+     void damageOnButtonHover();
+ 
++    CHyprSignalListener m_pStateRequest;
++
+     bool inputIsValid();
+     void onMouseButton(Event::SCallbackInfo& info, IPointer::SButtonEvent e);
+     void onTouchDown(Event::SCallbackInfo& info, ITouch::SDownEvent e);
+--- a/hyprbars/main.cpp
++++ b/hyprbars/main.cpp
+@@ -153,6 +153,13 @@
+     return 0;
+ }
+ 
++// Hyprland tells every app that it is maximized. Chromium and Electron then lose track of their own buttons
++int setLuaMaximized(lua_State* L) {
++    if (const auto TOPLEVEL = toplevelOf(Config::Lua::Bindings::Internal::windowFromLuaSelectorOrObject(L, 1, "hl.plugin.hyprbars.set_maximized")))
++        TOPLEVEL->setMaximized(lua_toboolean(L, 2));
++    return 0;
++}
++
+ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
+     PHANDLE = handle;
+ 
+@@ -219,6 +226,7 @@
+ 
+     HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "add_button", ::newLuaButton);
+     HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "set_title", ::setLuaTitle);
++    HyprlandAPI::addLuaFunction(PHANDLE, "hyprbars", "set_maximized", ::setLuaMaximized);
+ 
+     static auto P4 = Event::bus()->m_events.config.preReload.listen([&] { onPreConfigReload(); });
+     static auto P5 = Event::bus()->m_events.config.reloaded.listen([&] { onConfigReloaded(); });

@@ -91,7 +91,11 @@ Pinned, recommended, all apps, and a search that also finds settings.
 ### Windows
 
 Three modes in Settings > System > Multitasking: **Normal** (Hyprland's tiling), **Hybrid** (tiling plus floating) and
-**Windows**: title bars on every app, resize from any edge, and snap by dragging to the sides.
+**Windows**: a title bar with — ☐ ✕ on every app, resize from any edge, and snap by dragging to the sides.
+
+Those bars are drawn by [hyprbars](https://github.com/hyprwm/hyprland-plugins), Hyprland's own plugin. The first time, and
+after each Hyprland update, it's compiled in the background for your exact version (about 30 seconds, needs `base-devel`).
+Until then, or if it can't, the bars have no buttons. In the other two modes nothing is loaded.
 
 ![Windows mode, with title bars on every app](media/captura-modos.webp)
 
@@ -226,6 +230,7 @@ along with `hypr-settings.json`, to go back to your configuration.
 
 - [Caelestia](https://github.com/caelestia-dots): the shell and dots all this comes from.
 - The plugin edition and several extensions are by [deeadly137](https://github.com/deeadly137/caelestia-plugins).
+- Title bars: [hyprbars](https://github.com/hyprwm/hyprland-plugins), BSD-3-Clause, with a small patch of ours.
 - [Selawik](https://github.com/microsoft/Selawik) typeface, by Microsoft (installed separately). Status icons: Material
   Symbols. The colored icons, sounds and shaders are our own.
 

@@ -22,6 +22,9 @@ if [[ ${1:-} != --si ]]; then
 fi
 [[ -x $propio/modules/nexus/selector.py ]] && "$propio/modules/nexus/selector.py" desactivar >/dev/null 2>&1 || true
 [[ -x $propio/modules/nexus/exe.py ]] && "$propio/modules/nexus/exe.py" desactivar >/dev/null 2>&1 || true
+# Los botones que el modo Windows añade a las apps con barra propia
+[[ $(gsettings get org.gnome.desktop.wm.preferences button-layout 2>/dev/null) != "'appmenu:minimize,maximize,close'" ]] ||
+    gsettings reset org.gnome.desktop.wm.preferences button-layout 2>/dev/null || true
 for c in "${copias[@]}"; do "$aqui/instalar.sh" --volver "$c" >/dev/null; done
 
 # Si solo quedan enlaces al paquete, tampoco estaban antes
@@ -31,4 +34,5 @@ if [[ -d $propio && -z $(find "$propio" -type f -print -quit) ]]; then
 fi
 mkdir -p "${copias[-1]}/.quitados"
 mv -- "$datos" "${copias[-1]}/.quitados/win11"
+[[ ! -d ${datos%/*}/hyprbars ]] || mv -- "${datos%/*}/hyprbars" "${copias[-1]}/.quitados/hyprbars"
 echo "Done. Restart the shell:  caelestia shell restart -d"

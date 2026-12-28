@@ -60,8 +60,8 @@ Singleton {
             id: win
 
             readonly property NexusState nState: nexus.nState
-            // Hasta que el compositor la coloca, la ventana no tiene pantalla
-            readonly property ShellScreen shownScreen: win.screen ?? Quickshell.screens.find(s => s.name === Hypr.focusedMonitor?.name) ?? Quickshell.screens[0] ?? null
+            // Hasta que el compositor la coloca, `screen` es la primera pantalla, que puede no ser esta
+            readonly property ShellScreen shownScreen: (win.backingWindowVisible ? win.screen : null) ?? Quickshell.screens.find(s => s.name === Hypr.focusedMonitor?.name) ?? Quickshell.screens[0] ?? null
 
             color: Fluent.mica
             title: L10n.t("Configuración")

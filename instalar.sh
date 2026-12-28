@@ -88,7 +88,7 @@ if ((paquetes && !simular)); then
     ayudante=$(command -v paru || command -v yay || true)
     [[ -n $ayudante ]] || { echo "paru or yay is needed." >&2; exit 1; }
     "$ayudante" -S --needed aur/ftxui # el ftxui-git de CachyOS trae las bibliotecas vacías y el cli no enlaza
-    "$ayudante" -S --needed hyprland caelestia-shell-plugins-git caelestia-cli-git quickshell-git ttf-selawik \
+    "$ayudante" -S --needed base-devel hyprland caelestia-shell-plugins-git caelestia-cli-git quickshell-git ttf-selawik \
         jq rsync grim slurp wl-clipboard cliphist pacman-contrib expac xdg-utils xdg-user-dirs polkit-gnome python \
         python-gobject accountsservice imagemagick libpulse iproute2 util-linux xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
         ghostty fish starship fastfetch mpv pwvucontrol

@@ -95,8 +95,12 @@ Anclados, recomendados, todas las aplicaciones y un buscador que también encuen
 ### Ventanas
 
 Tres modos en Configuración > Sistema > Multitarea: **Normal** (el mosaico de Hyprland), **Híbrido** (mosaico y
-flotantes) y **Windows**: barra de título en todas las aplicaciones, tamaño libre desde cualquier borde y acople al
-arrastrar a los lados.
+flotantes) y **Windows**: barra de título con — ☐ ✕ en todas las aplicaciones, tamaño libre desde cualquier borde y
+acople al arrastrar a los lados.
+
+Esas barras las dibuja [hyprbars](https://github.com/hyprwm/hyprland-plugins), el complemento de la propia Hyprland. La
+primera vez, y tras cada actualización de Hyprland, se compila en segundo plano para tu versión exacta (unos 30 segundos;
+necesita `base-devel`). Mientras tanto, o si no se puede, las barras salen sin botones. En los otros dos modos no se carga.
 
 ![Modo Windows, con barra de título en todas las aplicaciones](media/captura-modos.webp)
 
@@ -244,6 +248,7 @@ claves y correos antes de publicar.
 
 - [Caelestia](https://github.com/caelestia-dots): el shell y los dots de los que sale todo esto.
 - La edición con plugins y varias extensiones son de [deeadly137](https://github.com/deeadly137/caelestia-plugins).
+- Barras de título: [hyprbars](https://github.com/hyprwm/hyprland-plugins), BSD-3-Clause, con un pequeño parche nuestro.
 - Tipografía [Selawik](https://github.com/microsoft/Selawik), de Microsoft (se instala aparte). Iconos de estado:
   Material Symbols. Los iconos de colores, los sonidos y los sombreadores son propios.
 
