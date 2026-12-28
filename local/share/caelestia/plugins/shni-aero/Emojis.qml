@@ -27,7 +27,7 @@ StyledWindow {
     readonly property var tabs: [
         { icon: "😀", name: "Emojis" },
         { icon: ";-)", name: "Kaomojis" },
-        { icon: "Ω", name: "Símbolos" }
+        { icon: "Ω", name: L10n.t("Símbolos") }
     ]
 
     property bool open
@@ -47,6 +47,8 @@ StyledWindow {
     readonly property int cell: 44
     readonly property int columns: tab === 1 ? 2 : 8
     readonly property string search: plain(query.trim())
+    // Los datos traen el nombre en español y en inglés; los demás idiomas usan el inglés
+    readonly property bool spanish: L10n.language === "es"
 
     // Filas: { title } o { items }. `group` marca dónde empieza cada categoría
     readonly property var rows: {
@@ -58,14 +60,14 @@ StyledWindow {
             for (let i = 0; i < items.length; i += columns)
                 out.push({ items: items.slice(i, i + columns), group: group });
         };
-        const source = tab === 0 ? groups.map(g => ({ nombre: g.nombre, items: g.emojis })) : (tab === 1 ? others.kaomojis : others.simbolos) ?? [];
+        const source = tab === 0 ? groups.map(g => ({ nombre: g.nombre, en: g.en, items: g.emojis })) : (tab === 1 ? others.kaomojis : others.simbolos) ?? [];
         if (search) {
             const words = search.split(/\s+/);
             const found = [];
             for (const g of source)
                 for (const e of g.items) {
-                    const name = plain(e[1]);
-                    const all = `${name} ${plain(e[2] ?? "")}`;
+                    const name = plain(nameOf(e));
+                    const all = `${name} ${plain(`${e[1]} ${e[2] ?? ""}`)}`;
                     if (!words.every(w => all.includes(w)))
                         continue;
                     // Primero lo que empieza por lo escrito, luego el nombre, luego las palabras clave
@@ -78,13 +80,17 @@ StyledWindow {
         }
         if (tab === 0)
             add(L10n.t("Usados recientemente"), recent, -1);
-        source.forEach((g, i) => add(g.nombre, g.items, i));
+        source.forEach((g, i) => add(spanish ? g.nombre : g.en, g.items, i));
         return out;
     }
     readonly property int currentGroup: rows[Math.max(0, list.indexAt(10, list.contentY + 40))]?.group ?? -1
 
     function plain(s: string): string {
         return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function nameOf(item: var): string {
+        return (!spanish && (item[4] ?? (tab > 0 && item[2]))) || item[1];
     }
 
     function show(item: var): string {
@@ -460,7 +466,7 @@ StyledWindow {
 
                             width: list.width / root.columns
                             height: root.cell
-                            tip: modelData[1]
+                            tip: root.nameOf(modelData)
                             glyph: root.show(modelData)
                             glyphSize: root.tab === 0 ? 25 : root.tab === 1 ? 14 : 19
                             emoji: root.tab === 0
@@ -510,7 +516,7 @@ StyledWindow {
                 anchors.centerIn: parent
 
                 Repeater {
-                    model: [{ icono: "🕒", nombre: L10n.t("Usados recientemente"), group: -1 }, ...root.groups.map((g, i) => ({ icono: g.icono, nombre: g.nombre, group: i }))]
+                    model: [{ icono: "🕒", nombre: L10n.t("Usados recientemente"), group: -1 }, ...root.groups.map((g, i) => ({ icono: g.icono, nombre: root.spanish ? g.nombre : g.en, group: i }))]
 
                     Tile {
                         id: groupTile

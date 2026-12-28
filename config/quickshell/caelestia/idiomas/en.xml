@@ -6140,6 +6140,10 @@ Se liberarán %2.</source>
         <translation>Yes</translation>
     </message>
     <message>
+        <source>Símbolos</source>
+        <translation>Symbols</translation>
+    </message>
+    <message>
         <source>TPM 2.0 disponible</source>
         <translation>TPM 2.0 available</translation>
     </message>
