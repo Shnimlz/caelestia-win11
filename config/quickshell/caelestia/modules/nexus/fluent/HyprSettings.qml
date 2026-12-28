@@ -113,6 +113,8 @@ Singleton {
             }
         if (want("windows")) {
             const w = data.windows;
+            for (const [app, on] of Object.entries(w.bars ?? {}))
+                out.push(`require("ventanas").bar(${str(app)}, ${!!on})`);
             if (["normal", "hybrid", "windows"].includes(w.mode))
                 out.push(`require("ventanas").set(${str(w.mode)})`);
             if (w.wobble !== undefined)

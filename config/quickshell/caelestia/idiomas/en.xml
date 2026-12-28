@@ -5120,6 +5120,10 @@ Se liberarán %2.</source>
         <translation>Caelestia plugins: install, enable and update</translation>
     </message>
     <message>
+        <source>Poner la barra de título</source>
+        <translation>Add a title bar</translation>
+    </message>
+    <message>
         <source>Por categoría</source>
         <translation>By category</translation>
     </message>
@@ -5414,6 +5418,10 @@ Se liberarán %2.</source>
     <message>
         <source>Quitar esta cuenta</source>
         <translation>Remove this account</translation>
+    </message>
+    <message>
+        <source>Quitar la barra de título</source>
+        <translation>Remove the title bar</translation>
     </message>
     <message>
         <source>Quitar paquetes huérfanos</source>

@@ -11,6 +11,7 @@ import qs.services
 import qs.utils
 import qs.modules.bar.components
 import qs.modules.launcher.services
+import qs.modules.nexus.fluent
 
 Item {
     id: root
@@ -34,6 +35,15 @@ Item {
     }
 
     readonly property int pinnedCount: (TaskbarPins.apps ?? []).length
+
+    // Barra de título con — ☐ ✕ (solo en el modo Windows): si se adivinó mal, aquí se corrige para esa aplicación
+    readonly property string windowClass: winList[0]?.lastIpcObject?.class ?? ""
+    readonly property bool hasBar: HyprSettings.get("windows.bars", {})[windowClass] ?? (winList[0]?.lastIpcObject?.tags ?? []).some(t => t.replace("*", "") === "modo_barra")
+
+    function toggleBar(): void {
+        HyprSettings.set("windows.bars", Object.assign({}, HyprSettings.get("windows.bars", {}), { [windowClass]: !hasBar }));
+        closeMenu();
+    }
 
     function closeMenu(): void {
         root.popouts.hasCurrent = false;
@@ -140,6 +150,13 @@ Item {
             iconName: "arrow_forward"
             label: L10n.t("Mover a la derecha")
             onTriggered: root.movePin(1)
+        }
+
+        MenuOption {
+            visible: root.windowClass !== "" && HyprSettings.get("windows.mode", "normal") === "windows"
+            iconName: "toolbar"
+            label: root.hasBar ? L10n.t("Quitar la barra de título") : L10n.t("Poner la barra de título")
+            onTriggered: root.toggleBar()
         }
 
         Rectangle {

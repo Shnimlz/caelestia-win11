@@ -10,9 +10,10 @@ local BAR = 32
 local bars = hl.plugin.hyprbars
 
 -- ¿Dibuja la aplicación su propia barra? Se sabe por las bibliotecas que tiene cargadas. Lo segundo, si es Chromium
-local function own_bar(w)
+local custom = {} -- clase → si lleva nuestra barra, cuando la persona lo ha decidido (clic derecho en la barra de tareas)
+local function guess(w)
     if w.class:match("ghostty") then return false end -- es GTK, pero sus dots le quitan la barra
-    if w.class:match("quickshell") or w.class:match("^caelestia%-") or w.class:match("Arke") or w.class:match("^steam") or w.class == "gamescope" then return true end
+    if w.class:match("quickshell") or w.class:match("^caelestia%-") or w.class:match("Arke") or w.class:match("^steam") or w.class:match("waywallen") or w.class == "gamescope" then return true end
     local f = io.open("/proc/" .. w.pid .. "/maps")
     if not f then return true end
     local maps = f:read("a")
@@ -22,6 +23,12 @@ local function own_bar(w)
         if maps:match(lib) then return true end
     end
     return false
+end
+
+local function own_bar(w)
+    local own, chromium = guess(w)
+    if custom[w.class] ~= nil then own = not custom[w.class] end
+    return own, chromium
 end
 
 -- Lo que cambia el modo se apunta en la propia ventana, así que sigue ahí si se recarga la configuración
@@ -218,6 +225,22 @@ local function title_bars()
     end
     -- Una sola regla: con dos, al cambiar la ventana de clase o de título Hyprland reaplica solo una y se pisan
     hl.window_rule({ name = "modo-sin-barra", match = { tag = "negative:modo_barra" }, ["hyprbars:no_bar"] = true })
+end
+
+-- Con barra o sin ella, para todas las ventanas de una aplicación
+function M.bar(class, on)
+    custom[class] = on
+    if M.mode ~= "windows" then return end
+    for _, w in ipairs(hl.get_windows()) do
+        if w.class == class then
+            if not on and has(w, "modo_barra") then
+                if w.group then hl.dispatch(hl.dsp.group.toggle({ window = w })) end
+                mark(w, "-modo_barra")
+            end
+            adopt(w)
+            if maximized(w) then place(w, room(w, w.monitor)) end
+        end
+    end
 end
 
 function M.set(mode)
