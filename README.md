@@ -1,4 +1,5 @@
-# caelestia-win11
+<div align="center">
+<p align="center"><img src="media/logo.webp" alt="Caelestia" width="560"></p>
 
 Hyprland with the look of Windows 11 and the best of an Arch rice, for people who want CachyOS without living in the
 terminal: Start menu, taskbar, **Settings** and **Task Manager** modelled on Windows, plus Flip 3D, Alt+Tab with live
@@ -11,9 +12,10 @@ thumbnails, the genie effect and the old screen savers. These are my PC's dots, 
 
 <a href="media/configuracion.mp4"><img src="media/configuracion.webp" alt="Tour of Settings: opened from Start, changes the theme and checks for updates" width="100%"></a>
 
-<sub>Click any preview for the full video. They were recorded in a test session, with sample networks and updates.</sub>
+<sub>Click any preview for the full video. They were recorded in a test session, with sample networks and
+updates.</sub>
 
-## What's inside
+</div>
 
 ### Settings
 
@@ -21,18 +23,19 @@ The Windows 11 settings window, with Linux things that really work. No option op
 
 | Section | What it does |
 |---|---|
-| System | **Window mode** (tiled, hybrid or floating like Windows), display (an unconfirmed change reverts after 15 s), sound and the codec of each device, power, storage, clipboard |
+| System | **Window mode** (tiled, hybrid or floating like Windows), codec of each sound device. Display (an unconfirmed change reverts after 15 s), sound, notifications, power, storage, multitasking, Btrfs snapshots, clipboard |
 | Bluetooth & devices | Pair and see the battery, printers, device manager, mouse buttons and DPI |
+| Privacy & security | Firewall and SSH from start to finish, secure boot, encryption, and who is using the microphone or camera |
 | Network & internet | Wi-Fi, Ethernet, VPN, proxy, IP and DNS (if you lose the connection, it rolls back), diagnostics and active connections |
 | Personalization | Background, colors, themes, fonts (drop them to install), lock screen, Start, taskbar and panels |
 | Apps | Uninstall, defaults by category or extension, Windows programs, recommended apps, extensions |
-| Accounts · Time & language | Picture, password, add and remove users, time zone, keyboard and downloadable languages |
-| Gaming · Accessibility | Game mode, what your graphics card is missing to give all it can, recording, text size, color filters |
-| Privacy & security | Firewall and SSH from start to finish, secure boot, encryption, and who is using the microphone or camera |
+| Accounts · Time & language | Picture, password, add and remove users, time zone, keyboard and language packs |
+| Gaming · Accessibility | Game mode, what your graphics card is missing to give all it can, recording, text size, color blindness filters |
 | Linux Update | Repositories, AUR and **these dots**; history, restore points, firmware, `.pacnew` and going back to another version |
 
 Updating and uninstalling happen in the window itself, with their progress. The password is asked for right there (or
-in a dialog of its own if you're doing something else) and goes straight to polkit: it's never stored or logged. If you restart the shell halfway, `pacman` carries on.
+in a dialog of its own if you're doing something else) and goes straight to polkit: it's never stored or logged. If you
+restart the shell halfway, `pacman` carries on and the panel picks it up again.
 
 <a href="media/actualizar.mp4"><img src="media/actualizar.webp" alt="Linux Update installing packages with progress" width="100%"></a>
 
@@ -68,8 +71,9 @@ anything that needs its own drivers don't work, and it's **not a sandbox**: the 
 
 ### Open and save
 
-The dialog programs show when they ask for a file, in Windows 11 style, with thumbnails and drag and drop. It's an
-`xdg-desktop-portal` backend; turn it on in Default apps. If the shell doesn't answer, the GTK one appears.
+The dialog programs show when they ask for a file, in Windows 11 style, with thumbnails and the option
+of dropping files on it from the file explorer. It's an `xdg-desktop-portal` backend; turn it on in Default apps. If the
+shell doesn't answer, the GTK one appears.
 
 ![File dialog](media/captura-archivos.webp)
 
@@ -109,8 +113,8 @@ Minimize with the genie effect, taskbar previews, Aero Peek and show desktop.
 
 ### Emoji
 
-`Super+.` opens the Windows panel: a grid by category, the name on hover and copy on click. It remembers recent ones and
-has skin tones, kaomoji and symbols.
+`Super+.` opens the Windows panel: a grid by category, the name on hover and copy on click. It searches in
+English or Spanish, remembers recent ones and has skin tones, kaomoji and symbols. `Shift` + click collects several.
 
 <a href="media/emojis.mp4"><img src="media/emojis.webp" alt="Emoji panel: search, pick and paste" width="100%"></a>
 
@@ -126,13 +130,14 @@ has skin tones, kaomoji and symbols.
 |---|---|
 | `Super` | Start menu |
 | `Alt+Tab` / `Super+Tab` | Switch windows / Flip 3D |
+| `Super+H` / `Super+Shift+H` | Minimize / restore the last one |
+| `Super+Alt+D` | Show desktop |
+| `Super+.` | Emoji panel |
 | `Super+X` / `Super+R` | Quick links / Run |
 | `Super+I` / `Super+A` / `Super+E` | Settings / Quick settings / File Explorer |
 | `Ctrl+Shift+Esc` | Task Manager |
 | `Super+Shift+S` | Snip: pick an area, draw on it, copy or save |
-| `Super+.` | Emoji panel |
-| `Super+H` / `Super+Shift+H` | Minimize / restore the last one |
-| `Super+Alt+D` | Show desktop |
+| `Print Screen` | Copy an area to the clipboard |
 
 The rest are [Caelestia's](https://github.com/caelestia-dots/caelestia), in `config/hypr/hyprland/keybinds.lua`.
 
@@ -143,7 +148,8 @@ Tested on CachyOS with Hyprland 0.57 (Lua configuration), Quickshell 0.3.2, `cae
 
 > [!WARNING]
 > **It needs shell r378 or later and the C++ cli.** With older versions it won't start, and the installer refuses. A newer
-> version may also remove parts used here: Linux Update holds those two packages back, but the terminal doesn't.
+> version may also remove parts used here: Linux Update holds those two packages back
+> (`modules/nexus/retenidos`), but the terminal doesn't.
 
 Installing is the only thing you do in the terminal. It downloads the latest release, checks its checksum and installs it
 with the packages it needs:
@@ -179,9 +185,6 @@ git clone https://github.com/Shnimlz/caelestia-win11 ~/Github/caelestia-win11
 
 Later versions arrive in **Settings > Linux Update**. If one doesn't start, it goes back to the previous one by itself.
 
-**It comes in English.** Spanish, Portuguese (Brazil), French, German, Italian, Russian, Japanese, Korean and
-Simplified Chinese are in Settings > Time & language > Language & region.
-
 To remove everything and get back what you had:
 
 ```bash
@@ -192,12 +195,20 @@ caelestia-win11 uninstall
 
 ```
 config/quickshell/caelestia/   what changes in the shell (the rest is linked to the package)
-  modules/nexus/               Settings; its scripts are the only thing that runs as root, and accept few orders
+  modules/nexus/               Settings
+    fluent/                    WinUI colors, sizes and text styles, and the Hyprland settings
+    controls/  common/         controls and cards
+    pages/                     one per section
+    datos.sh                   reads the system; changes nothing
+    paquetes.sh                installs and removes packages, with pkexec
+    instantaneas.py red.sh …   what needs root: they accept a few orders and nothing else
+    exe.py selector.py apps.py Windows programs, file dialog and recommended apps
   modules/taskmgr/             Task Manager
   modules/win11/               Win+X, Run, quick settings and prompts
   modules/apps/                Photos and Notepad, each in its own process
-  modules/launcher/  bar/      Start menu and taskbar
-config/caelestia/              shell and Hyprland settings; ventanas.lua has the window modes
+  modules/launcher/            Start menu
+  modules/bar/                 taskbar and previews
+config/caelestia/              our own shell and Hyprland settings
 local/share/caelestia/plugins/shni-aero/   Flip 3D, minimize, screen savers, welcome screen
 idiomas/                       one XML per language, published separately
 equipo/                        only for my PC
@@ -207,25 +218,35 @@ pruebas/                       what is checked on every commit
 Every commit checks syntax, languages and the installer, and starts the shell without a screen to open every page in both
 languages. If it passes and it's on `main`, a version is published.
 
-**To add a language**, copy `idiomas/pt.xml` with your language code and translate it: it's Qt Linguist's format, with one
-part for these dots (from Spanish) and another for Caelestia (from English). `pruebas/idiomas.py` tells you if something is missing. The strings in the code
-are in Spanish, which is why `es.xml` only has Caelestia's.
+English comes built in; Spanish, Portuguese (Brazil), French, German, Italian, Russian, Japanese, Korean and Simplified
+Chinese are downloaded in Settings > Language & region.
+**To add another**, copy `idiomas/pt.xml` with your language code and translate it: it's Qt Linguist's format, with one
+part for these dots (from Spanish) and another for Caelestia (from English). `pruebas/idiomas.py` tells you if something
+is missing.
 
 What you change in Settings about Hyprland is saved in `~/.config/caelestia/hypr-settings.lua`, loaded last. Delete it,
 along with `hypr-settings.json`, to go back to your configuration.
+
+`sincronizar.sh` brings the PC's changes into the repo (only what `archivos.txt` lists) and `revisar.sh` looks for keys and
+email addresses before publishing.
 
 ## Known limits
 
 - If Chrome, Chromium or Brave is installed and closed, `caelestia-lib` 0.1.0 opens it hidden when the theme changes and
   waits forever. That's why `config/caelestia/config.json` turns that target off.
+- Emoji names come from Unicode's CLDR data, which GTK 4 ships. For another language: `python3 datos/generar.py fr`, inside
+  the plugin.
 - Mouse DPI only works with Redragon and other Holtek mice (`04d9:fcXX`). The protocol was reverse engineered by
   [mouse_m908](https://github.com/dokutan/mouse_m908) and
   [redragon-mouse-linux](https://github.com/sekhnat/redragon-mouse-linux). Changing buttons works with any mouse.
-- In floating mode, apps without their own title bar get Hyprland's group bar: it moves and maximizes, but has no buttons.
 - Wi-Fi, Ethernet and airplane mode need NetworkManager. With systemd-networkd or iwd you only see the connection.
-- When installing, `pacman` answers with its defaults. If a conflict needs a choice, it stops without changing anything.
+- When installing, `pacman` answers with its defaults. If a conflict needs a choice, it stops without changing anything and
+  you have to solve it in the terminal.
+- Network usage per process needs the running kernel to be the installed one: after updating it, restart.
+- Some Bluetooth headphones only report their battery with call mode (HFP) on; there's a button for it.
 - Restoring a point brings back the system, not your home folder, and doesn't replace a backup.
 - Night light and color filters use a screen shader: turn them off to play.
+- Hyprland doesn't run `autostart` programs by itself; the Startup page tells you so.
 
 ## Credits and license
 

@@ -1,4 +1,6 @@
-# caelestia-win11
+<div align="center">
+<p align="center"><img src="media/logo.webp" alt="Caelestia" width="560"></p>
+
 
 Hyprland con el aspecto de Windows 11 y lo bueno de un rice de Arch, para quien quiere CachyOS sin vivir en la
 terminal: menú Inicio, barra de tareas, **Configuración** y **Administrador de tareas** calcados de Windows, más
@@ -14,7 +16,8 @@ shell [Caelestia](https://github.com/caelestia-dots/shell).
 <sub>Pulsa cualquier vista para abrir el vídeo completo. Se grabaron en una sesión de pruebas, con redes y
 actualizaciones de ejemplo.</sub>
 
-## Qué trae
+
+</div>
 
 ### Configuración
 
@@ -34,8 +37,8 @@ terminal:
 | Linux Update | Repositorios, AUR y **estos dots**; historial, puntos de restauración, firmware, `.pacnew` y volver a otra versión |
 
 Actualizar y desinstalar se hace en la propia ventana, con su progreso. La contraseña se escribe ahí mismo (o en
-un cuadro aparte si estás en otra cosa) y va directa a polkit: no se guarda ni queda en ningún registro. Si reinicias el shell a mitad, `pacman` sigue y el panel vuelve a
-engancharse.
+un cuadro aparte si estás en otra cosa) y va directa a polkit: no se guarda ni queda en ningún registro. Si reinicias el
+shell a mitad, `pacman` sigue y el panel vuelve a engancharse.
 
 <a href="media/actualizar.mp4"><img src="media/actualizar.webp" alt="Linux Update instalando paquetes con su progreso" width="100%"></a>
 
@@ -138,7 +141,8 @@ vas juntando varios.
 | `Super+X` / `Super+R` | Vínculos rápidos / Ejecutar |
 | `Super+I` / `Super+A` / `Super+E` | Configuración / Configuración rápida / Explorador |
 | `Ctrl+Mayús+Esc` | Administrador de tareas |
-| `Super+Mayús+S`, `Impr Pant` | Captura de una región |
+| `Super+Mayús+S` | Recorte: elige una zona, dibuja encima, copia o guarda |
+| `Impr Pant` | Copiar una zona al portapapeles |
 
 El resto son los de [Caelestia](https://github.com/caelestia-dots/caelestia), en `config/hypr/hyprland/keybinds.lua`.
 
@@ -236,6 +240,9 @@ claves y correos antes de publicar.
   se queda esperando para siempre. Por eso `config/caelestia/config.json` desactiva ese destino.
 - El nombre de los emojis sale de los datos CLDR de Unicode que trae GTK 4. Para otro idioma:
   `python3 datos/generar.py fr`, dentro del plugin.
+- Los DPI del mouse solo se cambian en los Redragon y otros con chip Holtek (`04d9:fcXX`). El protocolo lo descifraron
+  [mouse_m908](https://github.com/dokutan/mouse_m908) y
+  [redragon-mouse-linux](https://github.com/sekhnat/redragon-mouse-linux). Los botones se cambian en cualquiera.
 - Wi-Fi, Ethernet y modo avión necesitan NetworkManager. Con systemd-networkd o iwd solo se ve la conexión.
 - Al instalar, `pacman` responde solo con sus opciones por defecto. Si hay un conflicto que exige elegir, se
   detiene sin cambiar nada y hay que resolverlo en la terminal.
