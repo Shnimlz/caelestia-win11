@@ -9,6 +9,8 @@ import qs.modules.taskmgr
 
 // Atajos y órdenes de las piezas de Windows que no dependen de un plugin
 Scope {
+    AuthDialog {}
+
     // qmllint disable unresolved-type
     CustomShortcut {
         name: "winMenu"

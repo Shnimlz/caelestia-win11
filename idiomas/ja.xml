@@ -1844,6 +1844,14 @@ Se liberarán %2.</source>
         <translation>パスワードを変更しました</translation>
     </message>
     <message>
+        <source>Contraseña de %1</source>
+        <translation>%1 のパスワード</translation>
+    </message>
+    <message>
+        <source>Contraseña incorrecta. Vuelve a intentarlo.</source>
+        <translation>パスワードが違います。もう一度お試しください。</translation>
+    </message>
+    <message>
         <source>Contraseña nueva</source>
         <translation>新しいパスワード</translation>
     </message>
@@ -7522,6 +7530,10 @@ Se liberarán %2.</source>
     <message>
         <source>¿Instalar 1 paquete del AUR?</source>
         <translation>1 個の AUR パッケージをインストールしますか?</translation>
+    </message>
+    <message>
+        <source>¿Permitir cambios en este equipo?</source>
+        <translation>この PC への変更を許可しますか?</translation>
     </message>
     <message>
         <source>¿Quieres ejecutar este programa de Windows?</source>

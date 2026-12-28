@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Instala, actualiza y quita paquetes para Configuración, sin terminal. La contraseña la pide el sistema (polkit):
-# ni este script ni la ventana la ven.
+# Instala, actualiza y quita paquetes para Configuración, sin terminal. La contraseña la pide polkit y se escribe
+# en el shell (fluent/Auth.qml), que se la pasa directamente: este script no la ve ni queda en su registro.
 #
 #   paquetes.sh lanzar <repos|aur|todo|instalar|quitar|huerfanos|cache|espejos|version|firmware> [paquete…]
 #                                    con aur y todo, los paquetes son los que hay que saltarse

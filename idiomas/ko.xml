@@ -1844,6 +1844,14 @@ Se liberarán %2.</source>
         <translation>암호 변경됨</translation>
     </message>
     <message>
+        <source>Contraseña de %1</source>
+        <translation>%1의 비밀번호</translation>
+    </message>
+    <message>
+        <source>Contraseña incorrecta. Vuelve a intentarlo.</source>
+        <translation>비밀번호가 틀렸습니다. 다시 시도하세요.</translation>
+    </message>
+    <message>
         <source>Contraseña nueva</source>
         <translation>새 암호</translation>
     </message>
@@ -7522,6 +7530,10 @@ Se liberarán %2.</source>
     <message>
         <source>¿Instalar 1 paquete del AUR?</source>
         <translation>AUR 패키지 1개를 설치하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>¿Permitir cambios en este equipo?</source>
+        <translation>이 PC를 변경하도록 허용하시겠습니까?</translation>
     </message>
     <message>
         <source>¿Quieres ejecutar este programa de Windows?</source>

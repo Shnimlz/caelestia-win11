@@ -1844,6 +1844,14 @@ Se liberarán %2.</source>
         <translation>密码已更改</translation>
     </message>
     <message>
+        <source>Contraseña de %1</source>
+        <translation>%1 的密码</translation>
+    </message>
+    <message>
+        <source>Contraseña incorrecta. Vuelve a intentarlo.</source>
+        <translation>密码错误，请重试。</translation>
+    </message>
+    <message>
         <source>Contraseña nueva</source>
         <translation>新密码</translation>
     </message>
@@ -7522,6 +7530,10 @@ Se liberarán %2.</source>
     <message>
         <source>¿Instalar 1 paquete del AUR?</source>
         <translation>要安装 1 个 AUR 软件包吗?</translation>
+    </message>
+    <message>
+        <source>¿Permitir cambios en este equipo?</source>
+        <translation>要允许更改此电脑吗？</translation>
     </message>
     <message>
         <source>¿Quieres ejecutar este programa de Windows?</source>

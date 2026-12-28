@@ -31,8 +31,8 @@ The Windows 11 settings window, with Linux things that really work. No option op
 | Privacy & security | Firewall and SSH from start to finish, secure boot, encryption, and who is using the microphone or camera |
 | Linux Update | Repositories, AUR and **these dots**; history, restore points, firmware, `.pacnew` and going back to another version |
 
-Updating and uninstalling happen in the window itself, with their progress. The password is asked for by the system's
-own prompt (polkit): the window never sees it. If you restart the shell halfway, `pacman` carries on.
+Updating and uninstalling happen in the window itself, with their progress. The password is asked for right there (or
+in a dialog of its own if you're doing something else) and goes straight to polkit: it's never stored or logged. If you restart the shell halfway, `pacman` carries on.
 
 <a href="media/actualizar.mp4"><img src="media/actualizar.webp" alt="Linux Update installing packages with progress" width="100%"></a>
 

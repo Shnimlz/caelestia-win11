@@ -33,8 +33,8 @@ terminal:
 | Juegos · Accesibilidad | Modo de juego, qué le falta a tu tarjeta gráfica para rendir al máximo, grabación, tamaño del texto, filtros para daltonismo |
 | Linux Update | Repositorios, AUR y **estos dots**; historial, puntos de restauración, firmware, `.pacnew` y volver a otra versión |
 
-Actualizar y desinstalar se hace en la propia ventana, con su progreso. La contraseña la pide el cuadro del
-sistema (polkit): la ventana nunca la ve. Si reinicias el shell a mitad, `pacman` sigue y el panel vuelve a
+Actualizar y desinstalar se hace en la propia ventana, con su progreso. La contraseña se escribe ahí mismo (o en
+un cuadro aparte si estás en otra cosa) y va directa a polkit: no se guarda ni queda en ningún registro. Si reinicias el shell a mitad, `pacman` sigue y el panel vuelve a
 engancharse.
 
 <a href="media/actualizar.mp4"><img src="media/actualizar.webp" alt="Linux Update instalando paquetes con su progreso" width="100%"></a>

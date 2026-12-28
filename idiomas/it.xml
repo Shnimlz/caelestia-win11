@@ -1844,6 +1844,14 @@ Verranno liberati %2.</translation>
         <translation>Password cambiata</translation>
     </message>
     <message>
+        <source>Contraseña de %1</source>
+        <translation>Password di %1</translation>
+    </message>
+    <message>
+        <source>Contraseña incorrecta. Vuelve a intentarlo.</source>
+        <translation>Password errata. Riprova.</translation>
+    </message>
+    <message>
         <source>Contraseña nueva</source>
         <translation>Nuova password</translation>
     </message>
@@ -7522,6 +7530,10 @@ Verranno liberati %2.</translation>
     <message>
         <source>¿Instalar 1 paquete del AUR?</source>
         <translation>Installare 1 pacchetto AUR?</translation>
+    </message>
+    <message>
+        <source>¿Permitir cambios en este equipo?</source>
+        <translation>Consentire modifiche a questo PC?</translation>
     </message>
     <message>
         <source>¿Quieres ejecutar este programa de Windows?</source>

@@ -15,6 +15,16 @@ ConnectedRect {
     readonly property bool mild: Paquetes.denied || Paquetes.unbuilt.length > 0
     readonly property bool mine: Paquetes.active && (kinds.length === 0 || kinds.includes(Paquetes.kind))
 
+    // Aquí dentro se pide la contraseña mientras la tarjeta esté a la vista
+    readonly property bool hosting: visible && Paquetes.running
+
+    onHostingChanged: {
+        if (hosting)
+            Auth.host = root;
+        else if (Auth.host === root)
+            Auth.host = null;
+    }
+
     Layout.fillWidth: true
     Layout.bottomMargin: 8
     visible: mine
@@ -98,6 +108,14 @@ ConnectedRect {
                 text: L10n.t("Cerrar")
                 onClicked: Paquetes.dismiss()
             }
+        }
+
+        Loader {
+            Layout.fillWidth: true
+            Layout.leftMargin: 38
+            active: Auth.embedded && Auth.flow !== null && Auth.host === root
+            visible: active
+            sourceComponent: AuthPrompt {}
         }
 
         StyledProgressBar {

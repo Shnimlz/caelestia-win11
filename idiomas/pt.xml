@@ -1844,6 +1844,14 @@ Se liberarán %2.</source>
         <translation>Senha alterada</translation>
     </message>
     <message>
+        <source>Contraseña de %1</source>
+        <translation>Senha de %1</translation>
+    </message>
+    <message>
+        <source>Contraseña incorrecta. Vuelve a intentarlo.</source>
+        <translation>Senha incorreta. Tente novamente.</translation>
+    </message>
+    <message>
         <source>Contraseña nueva</source>
         <translation>Nova senha</translation>
     </message>
@@ -7522,6 +7530,10 @@ Se liberarán %2.</source>
     <message>
         <source>¿Instalar 1 paquete del AUR?</source>
         <translation>Instalar 1 pacote do AUR?</translation>
+    </message>
+    <message>
+        <source>¿Permitir cambios en este equipo?</source>
+        <translation>Permitir alterações neste computador?</translation>
     </message>
     <message>
         <source>¿Quieres ejecutar este programa de Windows?</source>
