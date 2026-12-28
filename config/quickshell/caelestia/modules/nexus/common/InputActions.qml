@@ -8,13 +8,21 @@ import qs.modules.nexus.controls
 import qs.modules.nexus.fluent
 
 // Otra función para un botón del mouse o una tecla. Lo hace Hyprland, así que vale para cualquier marca y no
-// escribe nada en el aparato. Los botones de DPI no se ven: los gestiona el propio mouse por dentro.
+// escribe nada en el aparato. Los que gestiona el propio mouse por dentro (disparo, DPI) no se ven desde aquí: se
+// ceden al equipo en MouseMemory y entonces llegan como F13 a F17.
 ColumnLayout {
     id: root
 
     property bool mouse
     readonly property var keys: HyprSettings.get("keys", {})
-    readonly property var mine: Object.keys(keys).filter(k => k.startsWith("mouse:") === mouse && keys[k])
+    readonly property var internal: ({ // código de tecla → botón
+            "code:191": L10n.t("Botón de disparo (junto al clic izquierdo)"),
+            "code:192": L10n.t("Botón de subir DPI"),
+            "code:193": L10n.t("Botón de bajar DPI"),
+            "code:194": L10n.t("Botón de las luces"),
+            "code:195": L10n.t("Botón de cambiar de perfil")
+        })
+    readonly property var mine: Object.keys(keys).filter(k => (k.startsWith("mouse:") || k in internal) === mouse && keys[k])
 
     readonly property var actions: [
         { text: L10n.t("Copiar"), value: "combo:CTRL|C" },
@@ -38,7 +46,12 @@ ColumnLayout {
     ]
 
     function put(key: string, value: var): void {
-        HyprSettings.set("keys", Object.assign({}, keys, { [key]: value }));
+        const next = Object.assign({}, keys);
+        if (value)
+            next[key] = value;
+        else
+            delete next[key]; // con `undefined` dentro, guardar fallaría y seguiría ahí
+        HyprSettings.set("keys", next);
     }
 
     spacing: 4
@@ -57,7 +70,7 @@ ColumnLayout {
 
             icon: root.mouse ? "mouse" : "keyboard"
             // El nombre se traduce al mostrarlo: guardado se quedaría en el idioma de aquel día
-            label: root.mouse ? L10n.t("Botón %1").arg(modelData.slice(6) - 271) : key.label || L10n.t("Tecla %1").arg(modelData.slice(5))
+            label: root.internal[modelData] ?? (root.mouse ? L10n.t("Botón %1").arg(modelData.slice(6) - 271) : key.label || L10n.t("Tecla %1").arg(modelData.slice(5)))
             options: own ? [{ text: key.text ?? "", value: key.do }, ...root.actions] : root.actions
             current: key.do
             onChosen: v => {
@@ -100,7 +113,7 @@ ColumnLayout {
         id: pick
 
         title: root.mouse ? L10n.t("Pulsa aquí el botón del mouse") : L10n.t("Pulsa la tecla")
-        message: root.mouse ? L10n.t("Si no pasa nada, ese botón ya está en la lista o lo gestiona el propio mouse (los de DPI, por ejemplo).") : ""
+        message: root.mouse ? L10n.t("Si no pasa nada, ese botón ya está en la lista o lo gestiona el propio mouse (el de disparo o los de DPI, por ejemplo). Si el tuyo guarda sus ajustes, más abajo puedes cedérselos al equipo.") : ""
         acceptLabel: ""
         content: Rectangle {
             implicitHeight: 110

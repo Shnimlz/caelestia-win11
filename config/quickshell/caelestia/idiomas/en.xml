@@ -1188,6 +1188,26 @@ Se liberarán %2.</source>
         <translation>Button %1</translation>
     </message>
     <message>
+        <source>Botón de bajar DPI</source>
+        <translation>DPI down button</translation>
+    </message>
+    <message>
+        <source>Botón de cambiar de perfil</source>
+        <translation>Profile button</translation>
+    </message>
+    <message>
+        <source>Botón de disparo (junto al clic izquierdo)</source>
+        <translation>Fire button (next to left click)</translation>
+    </message>
+    <message>
+        <source>Botón de las luces</source>
+        <translation>Lighting button</translation>
+    </message>
+    <message>
+        <source>Botón de subir DPI</source>
+        <translation>DPI up button</translation>
+    </message>
+    <message>
         <source>Botón principal del mouse</source>
         <translation>Primary mouse button</translation>
     </message>
@@ -2036,8 +2056,8 @@ Se liberarán %2.</source>
         <translation>Encrypted DNS (DNS over TLS)</translation>
     </message>
     <message>
-        <source>DPI y frecuencia guardados en el mouse</source>
-        <translation>DPI and polling rate stored in the mouse</translation>
+        <source>DPI, frecuencia y botones guardados en el mouse</source>
+        <translation>DPI, polling rate and buttons stored in the mouse</translation>
     </message>
     <message>
         <source>Da prioridad al programa y sube el procesador y la gráfica mientras está abierto (gamemoderun)</source>
@@ -2222,6 +2242,10 @@ Se liberarán %2.</source>
     <message>
         <source>Deteniéndose</source>
         <translation>Stopping</translation>
+    </message>
+    <message>
+        <source>Devuelve al mouse todo lo que guardaba antes del primer cambio hecho aquí</source>
+        <translation>Gives the mouse back everything it stored before the first change made here</translation>
     </message>
     <message>
         <source>Diagnóstico de red</source>
@@ -3974,6 +3998,14 @@ Se liberarán %2.</source>
     <message>
         <source>Lo están usando ahora</source>
         <translation>They're using it now</translation>
+    </message>
+    <message>
+        <source>Lo gestiona el equipo: elige su función arriba, en Botones</source>
+        <translation>Handled by the PC: choose what it does above, in Buttons</translation>
+    </message>
+    <message>
+        <source>Lo gestiona el mouse. Actívalo para darle tú la función</source>
+        <translation>Handled by the mouse. Turn it on to choose what it does</translation>
     </message>
     <message>
         <source>Lo hace el plugin Auto Game Mode</source>
@@ -5908,8 +5940,8 @@ Se liberarán %2.</source>
         <translation>If you end it, your session may close or become unusable, and you'll lose unsaved work.</translation>
     </message>
     <message>
-        <source>Si no pasa nada, ese botón ya está en la lista o lo gestiona el propio mouse (los de DPI, por ejemplo).</source>
-        <translation>If nothing happens, that button is already in the list or is handled by the mouse itself (the DPI ones, for example).</translation>
+        <source>Si no pasa nada, ese botón ya está en la lista o lo gestiona el propio mouse (el de disparo o los de DPI, por ejemplo). Si el tuyo guarda sus ajustes, más abajo puedes cedérselos al equipo.</source>
+        <translation>If nothing happens, that button is already in the list or the mouse handles it itself (the fire or DPI ones, for example). If yours stores its settings, you can hand them over to the PC further down.</translation>
     </message>
     <message>
         <source>Si tienes problemas con el equipo, estas opciones pueden ayudar.</source>
@@ -6834,6 +6866,10 @@ Se liberarán %2.</source>
     <message>
         <source>Volver a buscar</source>
         <translation>Check again</translation>
+    </message>
+    <message>
+        <source>Volver a como estaba</source>
+        <translation>Put it back as it was</translation>
     </message>
     <message>
         <source>Volver a comprobar</source>
