@@ -82,6 +82,10 @@ predeterminadas y, si el shell no contesta, sale el de GTK.
 Dos aplicaciones propias: **Fotos** ve imágenes y vídeos, recorta, gira y tiene tira de miniaturas; el **Bloc de notas**
 tiene pestañas, buscar y reemplazar, y conserva la codificación y los fines de línea del archivo.
 
+| | |
+|---|---|
+| ![Fotos](media/captura-fotos.webp) | ![Bloc de notas](media/captura-notas.webp) |
+
 ### Menú Inicio
 
 Anclados, recomendados, todas las aplicaciones y un buscador que también encuentra ajustes.
@@ -89,6 +93,12 @@ Anclados, recomendados, todas las aplicaciones y un buscador que también encuen
 <a href="media/inicio.mp4"><img src="media/inicio.webp" alt="Menú Inicio: todas las aplicaciones y búsqueda" width="100%"></a>
 
 ### Ventanas
+
+Tres modos en Configuración > Sistema > Multitarea: **Normal** (el mosaico de Hyprland), **Híbrido** (mosaico y
+flotantes) y **Windows**: barra de título en todas las aplicaciones, tamaño libre desde cualquier borde y acople al
+arrastrar a los lados.
+
+![Modo Windows, con barra de título en todas las aplicaciones](media/captura-modos.webp)
 
 Flip 3D (`Super+Tab`) y Alt+Tab con miniaturas vivas.
 

@@ -78,6 +78,10 @@ The dialog programs show when they ask for a file, in Windows 11 style, with thu
 Two apps of our own: **Photos** shows pictures and videos, crops, rotates and has a filmstrip; **Notepad** has tabs, find
 and replace, and keeps each file's encoding and line endings.
 
+| | |
+|---|---|
+| ![Photos](media/captura-fotos.webp) | ![Notepad](media/captura-notas.webp) |
+
 ### Start menu
 
 Pinned, recommended, all apps, and a search that also finds settings.
@@ -85,6 +89,11 @@ Pinned, recommended, all apps, and a search that also finds settings.
 <a href="media/inicio.mp4"><img src="media/inicio.webp" alt="Start menu: all apps and search" width="100%"></a>
 
 ### Windows
+
+Three modes in Settings > System > Multitasking: **Normal** (Hyprland's tiling), **Hybrid** (tiling plus floating) and
+**Windows**: title bars on every app, resize from any edge, and snap by dragging to the sides.
+
+![Windows mode, with title bars on every app](media/captura-modos.webp)
 
 Flip 3D (`Super+Tab`) and Alt+Tab with live thumbnails.
 
