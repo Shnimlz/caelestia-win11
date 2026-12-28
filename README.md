@@ -179,7 +179,7 @@ git clone https://github.com/Shnimlz/caelestia-win11 ~/Github/caelestia-win11
 
 Later versions arrive in **Settings > Linux Update**. If one doesn't start, it goes back to the previous one by itself.
 
-**It comes in English.** Get other languages in Settings > Time & language > Language & region.
+**It comes in English.** Spanish, Portuguese (Brazil) and French are in Settings > Time & language > Language & region.
 
 To remove everything and get back what you had:
 
@@ -206,8 +206,8 @@ pruebas/                       what is checked on every commit
 Every commit checks syntax, languages and the installer, and starts the shell without a screen to open every page in both
 languages. If it passes and it's on `main`, a version is published.
 
-**To add a language**, copy `config/quickshell/caelestia/idiomas/en.xml` to `idiomas/` with your language code and
-translate it: it's Qt Linguist's format. `pruebas/idiomas.py` tells you if something is missing. The strings in the code
+**To add a language**, copy `idiomas/pt.xml` with your language code and translate it: it's Qt Linguist's format, with one
+part for these dots (from Spanish) and another for Caelestia (from English). `pruebas/idiomas.py` tells you if something is missing. The strings in the code
 are in Spanish, which is why `es.xml` only has Caelestia's.
 
 What you change in Settings about Hyprland is saved in `~/.config/caelestia/hypr-settings.lua`, loaded last. Delete it,

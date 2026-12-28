@@ -219,9 +219,9 @@ pruebas/                       lo que se comprueba en cada commit
 En cada commit se revisa la sintaxis, los idiomas y el instalador, y se arranca el shell sin pantalla para abrir todas
 las páginas en los dos idiomas. Si pasa y es de `main`, se publica una versión.
 
-El inglés viene puesto; los demás idiomas se descargan en Configuración > Idioma y región. **Para añadir otro**, copia
-`config/quickshell/caelestia/idiomas/en.xml` en `idiomas/` con el código del tuyo y tradúcelo: es el formato de Qt
-Linguist. `pruebas/idiomas.py` dice si falta algo.
+El inglés viene puesto; el español, el portugués de Brasil y el francés se descargan en Configuración > Idioma y región.
+**Para añadir otro**, copia `idiomas/pt.xml` con el código del tuyo y tradúcelo: es el formato de Qt Linguist, con una
+parte de estos dots (desde el español) y otra de Caelestia (desde el inglés). `pruebas/idiomas.py` dice si falta algo.
 
 Lo que cambias en Configuración sobre Hyprland se guarda en `~/.config/caelestia/hypr-settings.lua`, que se
 carga al final. Bórralo, junto con `hypr-settings.json`, para volver a tu configuración.
