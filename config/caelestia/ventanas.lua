@@ -48,9 +48,49 @@ local function reserved(m)
     return r[1] or r.left or 0, r[2] or r.top or 0, r[3] or r.right or 0, r[4] or r.bottom or 0
 end
 
+-- El hueco de una ventana maximizada, sin contar su barra de título
+local function room(w, m)
+    local left, up, right, down = reserved(m)
+    local top = has(w, "modo_barra") and BAR or 0
+    return { x = m.x + left, y = m.y + up + top, w = m.width / m.scale - left - right, h = m.height / m.scale - up - down - top }
+end
+local function place(w, b)
+    hl.dispatch(hl.dsp.window.resize({ x = b.w, y = b.h, window = w }))
+    hl.dispatch(hl.dsp.window.move({ x = b.x, y = b.y, window = w }))
+end
+
+local function fills(w)
+    local b = w.monitor and room(w, w.monitor)
+    return b and w.size.x >= b.w - 8 and w.size.y >= b.h - 8
+end
+
+-- Maximizar es ocupar ese hueco, nada más. La pantalla completa de Hyprland no vale: deja las demás ventanas siempre
+-- delante y sin poder moverlas. El sitio de antes se apunta en una etiqueta, así que sobrevive a una recarga
+local function maximized(w)
+    for _, t in ipairs(type(w.tags) == "table" and w.tags or { w.tags }) do
+        local x, y, sw, sh = t:match("^modo_max_(%-?%d+)_(%-?%d+)_(%d+)_(%d+)")
+        if x then return { x = tonumber(x), y = tonumber(y), w = tonumber(sw), h = tonumber(sh) }, t:gsub("%*$", "") end
+    end
+end
+local function maximize(w, on)
+    local old, tag = maximized(w)
+    if not w.monitor or on == (old ~= nil) then return end
+    if old then
+        mark(w, "-" .. tag)
+        return place(w, old)
+    end
+    local b = room(w, w.monitor)
+    local x, y, sw, sh = w.at.x, math.max(w.at.y, b.y), w.size.x, w.size.y -- que al volver no quede la barra fuera
+    if fills(w) then x, y, sw, sh = b.x + b.w * 0.2, b.y + b.h * 0.15, b.w * 0.6, b.h * 0.65 end
+    mark(w, ("+modo_max_%d_%d_%d_%d"):format(math.floor(x), math.floor(y), math.floor(sw), math.floor(sh)))
+    place(w, b)
+end
+
 -- `opened`: acaba de abrirse y la regla ya la puso a flotar con el tamaño que pidió
 local function adopt(w, opened)
     if M.mode ~= "windows" or not w then return end
+    local full = w.fullscreen == 1 -- maximizada desde otro modo
+    if full then hl.dispatch(hl.dsp.window.fullscreen_state({ internal = 0, client = 0, window = w })) end
     if not w.floating then
         local m = w.monitor
         hl.dispatch(hl.dsp.window.float({ action = "enable", window = w }))
@@ -62,23 +102,26 @@ local function adopt(w, opened)
     end
     local own, chromium = own_bar(w)
     if chromium then mark(w, "+modo_cromo") end
-    if own then return end
-    -- Con hyprbars sobra el grupo de reserva que tuviera
-    if (w.group ~= nil) == (bars ~= nil) and (not bars or has(w, "modo_barra")) then hl.dispatch(hl.dsp.group.toggle({ window = w })) end
-    mark(w, "+modo_barra")
-    -- Recuerda su tamaño de la última vez: si no cabe con la barra, el título quedaría fuera de la pantalla
-    if not opened or w.fullscreen ~= 0 then return end
-    local m = w.monitor
-    local _, up, _, down = reserved(m)
-    local top, room = m.y + up + BAR, m.height / m.scale - up - down - BAR
-    if w.size.y > room then hl.dispatch(hl.dsp.window.resize({ x = w.size.x, y = room, window = w })) end
-    if w.at.y < top then hl.dispatch(hl.dsp.window.move({ x = w.at.x, y = top, window = w })) end
+    if not own then
+        -- Con hyprbars sobra el grupo de reserva que tuviera
+        if (w.group ~= nil) == (bars ~= nil) and (not bars or has(w, "modo_barra")) then hl.dispatch(hl.dsp.group.toggle({ window = w })) end
+        mark(w, "+modo_barra")
+    end
+    -- Muchas recuerdan su tamaño: la que se cerró maximizada se abre maximizada, y ☐ la deja más pequeña
+    if full or opened and w.fullscreen == 0 and fills(w) then return maximize(w, true) end
+    if own or not opened or w.fullscreen ~= 0 then return end
+    -- Si no cabe con la barra, el título quedaría fuera de la pantalla
+    local b = room(w, w.monitor)
+    if w.size.y > b.h then hl.dispatch(hl.dsp.window.resize({ x = w.size.x, y = b.h, window = w })) end
+    if w.at.y < b.y then hl.dispatch(hl.dsp.window.move({ x = w.at.x, y = b.y, window = w })) end
 end
 
 local function release_all()
     for _, w in ipairs(hl.get_windows()) do
         if has(w, "modo_barra") and w.group then hl.dispatch(hl.dsp.group.toggle({ window = w })) end
         if has(w, "modo_flota") and w.floating then hl.dispatch(hl.dsp.window.float({ action = "disable", window = w })) end
+        local _, tag = maximized(w)
+        if tag then mark(w, "-" .. tag) end
         mark(w, "-modo_cromo")
         mark(w, "-modo_barra")
         mark(w, "-modo_flota")
@@ -89,22 +132,23 @@ local function on_title(w, c)
     return w and w.group and w.floating and c.x >= w.at.x and c.x <= w.at.x + w.size.x and c.y < w.at.y and c.y >= w.at.y - BAR - 4
 end
 
--- Acoplar: a la izquierda o a la derecha, media pantalla; arriba, maximizar
+-- Acoplar al soltar: a la izquierda o a la derecha, media pantalla; arriba, maximizar
 local function snap(w)
     local c, m = hl.get_cursor_pos(), hl.get_monitor_at_cursor()
-    if not (w and w.floating and c and m) then return end
-    local x, y, sw, sh = m.x, m.y, m.width / m.scale, m.height / m.scale
-    local top = has(w, "modo_barra") and BAR or 0
-    local left, up, right, down = reserved(m)
-    local half = (sw - left - right) / 2
-    local px
-    if c.y <= y + 2 then
-        return w.fullscreen == 0 and hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", window = w }))
-    elseif c.x <= x + 2 then px = x + left
-    elseif c.x >= x + sw - 3 then px = x + left + half
+    if not (w and w.floating and w.at and c and m) then return end
+    local old, tag = maximized(w)
+    local b = room(w, m)
+    if old then
+        if w.at.x == b.x and w.at.y == b.y then return end -- un clic en la barra, sin moverla
+        -- Arrastrar una maximizada la devuelve a su tamaño, con la barra bajo el puntero
+        mark(w, "-" .. tag)
+        place(w, { x = c.x - old.w * (c.x - w.at.x) / w.size.x, y = w.at.y, w = old.w, h = old.h })
+    end
+    if c.y <= m.y + 2 then return maximize(w, true) end
+    if c.x <= m.x + 2 then b.w = b.w / 2
+    elseif c.x >= m.x + m.width / m.scale - 3 then b.x, b.w = b.x + b.w / 2, b.w / 2
     else return end
-    hl.dispatch(hl.dsp.window.resize({ x = half, y = sh - up - down - top, window = w }))
-    hl.dispatch(hl.dsp.window.move({ x = px, y = y + up + top, window = w }))
+    place(w, b)
 end
 
 -- La ventana de encima cuya barra está bajo el puntero
@@ -115,6 +159,9 @@ local function title_at(c)
     end
     return best
 end
+
+-- El botón ☐ y el doble clic en la barra
+function M.maximize() local w = hl.get_active_window(); if w then maximize(w) end end
 
 -- Lo llama hyprbars al soltar una ventana llevada por su barra
 function M.dropped()
@@ -131,7 +178,7 @@ local function down()
     if not w then return end
     if M.click == w.stable_id then
         M.click = nil
-        return hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", window = w }))
+        return maximize(w)
     end
     M.click = w.stable_id
     hl.timer(function() M.click = nil end, { timeout = 400, type = "oneshot" })
@@ -159,7 +206,7 @@ local function app_buttons(on)
 end
 
 local ready
-local MAXIMIZE = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']]
+local MAXIMIZE = [[hyprctl eval 'require("ventanas").maximize()']]
 local function title_bars()
     if ready then return end -- los botones se suman a los que haya
     ready = true
@@ -215,7 +262,15 @@ M.rule:set_enabled(false)
 -- Se registra una sola vez: al recargar la configuración, Hyprland empieza de cero
 hl.on("window.open", function(w) adopt(w, true) end)
 
-hl.on("window.fullscreen", function(w) if w then unstick(w) end end)
+hl.on("window.fullscreen", function(w)
+    if not w then return end
+    -- Maximizar desde la propia app o con un atajo: Hyprland lo haría a su manera
+    if M.mode == "windows" and w.fullscreen == 1 then
+        hl.dispatch(hl.dsp.window.fullscreen_state({ internal = 0, client = 0, window = w }))
+        maximize(w)
+    end
+    unstick(w)
+end)
 
 -- El botón de minimizar de la propia aplicación (el aviso llega por barras.patch). Los juegos por XWayland también lo
 -- piden al perder el foco, y ahí no se les hace caso

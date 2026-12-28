@@ -11,6 +11,8 @@ sintaxis_py() { git ls-files -co --exclude-standard '*.py' | python3 -I -c 'impo
 for f in sys.stdin.read().split("\n"):
     if f: ast.parse(open(f).read(), f)'; }
 sintaxis_lua() { local l r=0; l=$(command -v luac || command -v luac5.4); while IFS= read -r f; do "$l" -p "$f" || r=1; done < <(git ls-files -co --exclude-standard '*.lua'); return $r; }
+# Usar una función local antes de definirla no es un error de sintaxis: falla en marcha, con un nombre global que no existe
+nombres_lua() { local l m; l=$(command -v luac || command -v luac5.4); m=$(git ls-files -co --exclude-standard '*.lua' | while IFS= read -r f; do "$l" -l -p "$f" | grep -oE '_ENV "[^"]+"' | sort -u | grep -vE '"(hl|require|ipairs|pairs|next|math|type|table|string|io|os|error|tostring|tonumber|pcall|select|package|rawget|setmetatable|print)"' | sed "s|^|$f: |"; done); [[ -z $m ]] || { echo "$m"; return 1; }; }
 sintaxis_json() { local r=0; while IFS= read -r f; do jq empty "$f" || { echo "$f"; r=1; }; done < <(git ls-files -co --exclude-standard '*.json'); return $r; }
 sin_terminal() { ! grep -rnE 'apps\.terminal, *"-e"' config/quickshell/caelestia/modules/{nexus,win11,taskmgr}; }
 sesion_qml() {
@@ -23,6 +25,7 @@ paso "sintaxis de bash" sintaxis_sh
 command -v shellcheck >/dev/null && paso "shellcheck" cuidado_sh
 paso "sintaxis de Python" sintaxis_py
 paso "sintaxis de Lua" sintaxis_lua
+paso "nombres sin definir en Lua" nombres_lua
 paso "JSON" sintaxis_json
 paso "paquetes de idioma" python3 -I pruebas/idiomas.py
 paso "memoria del mouse" python3 -I -B pruebas/raton.py
