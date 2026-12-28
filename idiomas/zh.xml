@@ -182,6 +182,10 @@ No se encuentra el archivo. Comprueba el nombre e inténtalo de nuevo.</source>
         <translation>%1 个 AUR 软件包</translation>
     </message>
     <message>
+        <source>%1 paquetes no se pudieron compilar</source>
+        <translation>%1 个软件包无法编译</translation>
+    </message>
+    <message>
         <source>%1 paquetes retenidos</source>
         <translation>%1 个软件包被保留</translation>
     </message>
@@ -238,6 +242,10 @@ Se liberarán %2.</source>
         <translation>%1。
 
 将释放 %2。</translation>
+    </message>
+    <message>
+        <source>%1. Conservas la versión que tenías. Se aparta 3 días para no estorbar a las demás actualizaciones y luego se vuelve a ofrecer.</source>
+        <translation>%1。你仍保留原来的版本。它会被搁置 3 天，以免妨碍其他更新，之后会再次提供。</translation>
     </message>
     <message>
         <source>%1. Una versión más nueva puede quitar piezas que usan tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal: espera a que los dots la admitan.</source>
@@ -310,6 +318,10 @@ Se liberarán %2.</source>
     <message>
         <source>1 paquete del AUR</source>
         <translation>1 个 AUR 软件包</translation>
+    </message>
+    <message>
+        <source>1 paquete no se pudo compilar</source>
+        <translation>1 个软件包无法编译</translation>
     </message>
     <message>
         <source>1 paquete retenido</source>
@@ -3992,6 +4004,10 @@ Se liberarán %2.</source>
         <translation>第 %1 行，第 %2 列</translation>
     </message>
     <message>
+        <source>Lo demás está instalado.</source>
+        <translation>其他内容均已安装。</translation>
+    </message>
+    <message>
         <source>Lo descargado no coincide con lo publicado, así que no se instaló nada.</source>
         <translation>下载的内容与发布的不一致，因此未安装任何内容。</translation>
     </message>
@@ -5580,6 +5596,10 @@ Se liberarán %2.</source>
         <translation>正在重新安装</translation>
     </message>
     <message>
+        <source>Reintentar</source>
+        <translation>重试</translation>
+    </message>
+    <message>
         <source>Relacionado</source>
         <translation>相关</translation>
     </message>
@@ -6126,6 +6146,10 @@ Se liberarán %2.</source>
     <message>
         <source>Steam en casa</source>
         <translation>家中的 Steam</translation>
+    </message>
+    <message>
+        <source>Su autor publicó una versión a la que le falta código; no es un fallo de tu equipo.</source>
+        <translation>作者发布的版本缺少代码，不是你的电脑出了问题。</translation>
     </message>
     <message>
         <source>Su carpeta personal se borra para siempre</source>

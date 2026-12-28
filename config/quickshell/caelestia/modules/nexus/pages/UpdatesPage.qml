@@ -52,7 +52,7 @@ PageBase {
         title: root.aur.length === 1 ? L10n.t("¿Instalar 1 paquete del AUR?") : L10n.t("¿Instalar %1 paquetes del AUR?").arg(root.aur.length)
         message: L10n.t("%1.\n\nLos publica la comunidad y se compilan en tu equipo con tu usuario, sin que nadie los revise antes. Puede tardar varios minutos.").arg(root.aur.map(u => u.name).join(", "))
         acceptLabel: kind === "todo" ? L10n.t("Instalar todas") : L10n.t("Instalar")
-        onAccepted: Paquetes.start(kind)
+        onAccepted: Paquetes.start(kind, Updates.failed.map(u => u.name))
     }
 
     PageColumn {
@@ -180,6 +180,17 @@ PageBase {
             }
         }
 
+        InfoBar {
+            visible: Updates.failed.length > 0 && !root.busy && Paquetes.unbuilt.length === 0
+            severity: "warning"
+            title: Updates.failed.length === 1 ? L10n.t("1 paquete no se pudo compilar") : L10n.t("%1 paquetes no se pudieron compilar").arg(Updates.failed.length)
+            message: L10n.t("%1. Conservas la versión que tenías. Se aparta 3 días para no estorbar a las demás actualizaciones y luego se vuelve a ofrecer.").arg(Updates.failed.map(u => u.name).join(", "))
+            action: Updates.checking ? "" : L10n.t("Reintentar")
+            onClicked: {
+                Updates.retry();
+                root.install("aur");
+            }
+        }
         InfoBar {
             visible: Updates.waiting.length > 0
             severity: "warning"

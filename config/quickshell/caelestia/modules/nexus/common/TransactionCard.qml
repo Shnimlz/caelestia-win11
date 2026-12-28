@@ -12,6 +12,7 @@ ConnectedRect {
 
     property var kinds: [] // solo estas operaciones; vacío: todas
     property bool showLog
+    readonly property bool mild: Paquetes.denied || Paquetes.unbuilt.length > 0
     readonly property bool mine: Paquetes.active && (kinds.length === 0 || kinds.includes(Paquetes.kind))
 
     Layout.fillWidth: true
@@ -50,11 +51,11 @@ ConnectedRect {
                     width: 20
                     height: 20
                     radius: 10
-                    color: Paquetes.ok ? Fluent.success : Paquetes.denied ? Fluent.caution : Fluent.critical
+                    color: Paquetes.ok ? Fluent.success : root.mild ? Fluent.caution : Fluent.critical
 
                     MaterialIcon {
                         anchors.centerIn: parent
-                        text: Paquetes.ok ? "check" : Paquetes.denied ? "priority_high" : "close"
+                        text: Paquetes.ok ? "check" : root.mild ? "priority_high" : "close"
                         size: 14
                         weight: Font.Bold
                         color: Fluent.light ? "#ffffff" : "#000000"

@@ -182,6 +182,10 @@ File non trovato. Controlla il nome del file e riprova.</translation>
         <translation>%1 pacchetti AUR</translation>
     </message>
     <message>
+        <source>%1 paquetes no se pudieron compilar</source>
+        <translation>Non è stato possibile compilare %1 pacchetti</translation>
+    </message>
+    <message>
         <source>%1 paquetes retenidos</source>
         <translation>%1 pacchetti trattenuti</translation>
     </message>
@@ -238,6 +242,10 @@ Se liberarán %2.</source>
         <translation>%1.
 
 Verranno liberati %2.</translation>
+    </message>
+    <message>
+        <source>%1. Conservas la versión que tenías. Se aparta 3 días para no estorbar a las demás actualizaciones y luego se vuelve a ofrecer.</source>
+        <translation>%1. Mantieni la versione che avevi. Viene messo da parte per 3 giorni per non intralciare gli altri aggiornamenti, poi viene riproposto.</translation>
     </message>
     <message>
         <source>%1. Una versión más nueva puede quitar piezas que usan tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal: espera a que los dots la admitan.</source>
@@ -310,6 +318,10 @@ Verranno liberati %2.</translation>
     <message>
         <source>1 paquete del AUR</source>
         <translation>1 pacchetto AUR</translation>
+    </message>
+    <message>
+        <source>1 paquete no se pudo compilar</source>
+        <translation>Non è stato possibile compilare 1 pacchetto</translation>
     </message>
     <message>
         <source>1 paquete retenido</source>
@@ -3992,6 +4004,10 @@ Verranno liberati %2.</translation>
         <translation>Riga %1, col %2</translation>
     </message>
     <message>
+        <source>Lo demás está instalado.</source>
+        <translation>Tutto il resto è installato.</translation>
+    </message>
+    <message>
         <source>Lo descargado no coincide con lo publicado, así que no se instaló nada.</source>
         <translation>Ciò che è stato scaricato non corrisponde a ciò che è stato pubblicato, quindi non è stato installato nulla.</translation>
     </message>
@@ -5580,6 +5596,10 @@ Verranno liberati %2.</translation>
         <translation>Reinstallazione</translation>
     </message>
     <message>
+        <source>Reintentar</source>
+        <translation>Riprova</translation>
+    </message>
+    <message>
         <source>Relacionado</source>
         <translation>Correlati</translation>
     </message>
@@ -6126,6 +6146,10 @@ Verranno liberati %2.</translation>
     <message>
         <source>Steam en casa</source>
         <translation>Steam in casa</translation>
+    </message>
+    <message>
+        <source>Su autor publicó una versión a la que le falta código; no es un fallo de tu equipo.</source>
+        <translation>L'autore ha pubblicato una versione a cui manca del codice; il tuo PC non c'entra.</translation>
     </message>
     <message>
         <source>Su carpeta personal se borra para siempre</source>

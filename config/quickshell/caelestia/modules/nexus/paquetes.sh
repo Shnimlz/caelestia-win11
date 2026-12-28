@@ -3,6 +3,7 @@
 # ni este script ni la ventana la ven.
 #
 #   paquetes.sh lanzar <repos|aur|todo|instalar|quitar|huerfanos|cache|espejos|version|firmware> [paquete…]
+#                                    con aur y todo, los paquetes son los que hay que saltarse
 #   paquetes.sh estado               ruta del registro si hay algo en marcha
 #   paquetes.sh previa <paquete…>    qué se iría al quitarlos (JSON, no cambia nada)
 #   paquetes.sh huerfanos            dependencias que ya no usa nadie (JSON)
@@ -33,13 +34,15 @@ tarea() { # corre dentro del pseudoterminal, para que pacman dibuje sus barras
     case $1 in
         repos) "${pac[@]}" -Syu ${retenidos:+--ignore "$retenidos"} ;;
         aur)
+            shift
+            retenidos=$(xargs <<<"${retenidos//,/ } $*" | tr ' ' ',')
             h=$(ayudante) || { echo "error: hace falta paru o yay"; return 1; }
             if [[ $h == *paru ]]; then
                 "$h" -Sua ${retenidos:+--ignore "$retenidos"} --noconfirm --skipreview --sudo pkexec --sudoflags=--disable-internal-agent --color never
             else
                 "$h" -Sua ${retenidos:+--ignore "$retenidos"} --noconfirm --answerdiff None --answerclean None --sudo pkexec --sudoflags=--disable-internal-agent --color never
             fi ;;
-        todo) tarea repos && { ayudante >/dev/null || return 0; echo "@@AUR@@"; tarea aur; } ;;
+        todo) shift; tarea repos && { ayudante >/dev/null || return 0; echo "@@AUR@@"; tarea aur "$@"; } ;;
         instalar) shift; "${pac[@]}" -S --needed -- "$@" ;;
         quitar) shift; "${pac[@]}" -Rns -- "$@" ;;
         huerfanos)
@@ -91,5 +94,5 @@ case ${1:-} in
     huerfanos)
         mapfile -t o < <(pacman -Qdtq 2>/dev/null)
         if ((${#o[@]})); then previa "${o[@]}"; else echo '{"error":"","lista":[]}'; fi ;;
-    *) sed -n '2,11s/^# \{0,1\}//p' "$0"; exit 2 ;;
+    *) sed -n '2,12s/^# \{0,1\}//p' "$0"; exit 2 ;;
 esac

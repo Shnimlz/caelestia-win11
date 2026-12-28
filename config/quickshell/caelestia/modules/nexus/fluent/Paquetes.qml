@@ -32,6 +32,8 @@ Singleton {
     property list<string> lines
     property list<string> errors
     property bool denied
+    property list<string> unbuilt // del AUR, los que no compilaron; todo lo demás sí se instaló
+    property bool incomplete // porque su autor enlaza código que no ha publicado
 
     readonly property bool active: running || finished
     readonly property string title: {
@@ -39,6 +41,8 @@ Singleton {
             return ({ instalar: L10n.t("Instalando"), quitar: L10n.t("Desinstalando"), huerfanos: L10n.t("Quitando paquetes huérfanos"), cache: L10n.t("Limpiando paquetes descargados"), espejos: L10n.t("Midiendo servidores") })[kind] ?? L10n.t("Instalando actualizaciones");
         if (denied)
             return L10n.t("No se instaló nada");
+        if (unbuilt.length > 0)
+            return unbuilt.length === 1 ? L10n.t("1 paquete no se pudo compilar") : L10n.t("%1 paquetes no se pudieron compilar").arg(unbuilt.length);
         if (!ok)
             return L10n.t("No se pudo terminar");
         return ({ instalar: L10n.t("Instalado"), quitar: L10n.t("Desinstalado"), huerfanos: L10n.t("Paquetes huérfanos quitados"), cache: L10n.t("Limpieza terminada"), espejos: L10n.t("Servidores ordenados") })[kind] ?? L10n.t("Actualizaciones instaladas");
@@ -65,13 +69,14 @@ Singleton {
     }
 
     function reset(): void {
-        finished = ok = denied = false;
+        finished = ok = denied = incomplete = false;
         error = stage = detail = speed = eta = size = current = "";
         progress = -1;
         total = 0;
         done = {};
         lines = [];
         errors = [];
+        unbuilt = [];
     }
 
     function follow(path: string): void {
@@ -165,6 +170,12 @@ Singleton {
             progress = -1;
         } else if (/not authorized|dismissed|Error executing command as another user/i.test(line)) {
             denied = true;
+        } else if (/not our ref|Direct fetching of that commit failed/.test(line)) {
+            incomplete = true;
+        } else if ((m = line.match(/^error: packages failed to build: (.+)$/))) {
+            // shortcut: solo entiende a paru; con yay sale el error de siempre, hasta que alguien lo use.
+            // Cada uno llega como «base-versión-revisión» y, si la base trae otros paquetes, «(uno dos)»
+            unbuilt = m[1].split("  ").map(p => p.match(/\((.+)\)$/)?.[1] ?? p.replace(/-[^-]+-[^-]+$/, "")).join(" ").split(" ");
         }
         if ((m = line.match(/^(?:==> ERROR|error): (.+)$/)))
             errors = [...errors, m[1]].slice(-6);
@@ -207,6 +218,8 @@ Singleton {
             detail = ({ cache: L10n.t("Se conservan las 2 últimas versiones de cada paquete."), espejos: L10n.t("Las próximas descargas usarán los más rápidos.") })[kind] ?? "";
         else if (denied)
             detail = L10n.t("No escribiste la contraseña, así que no se ha tocado nada.");
+        else if (unbuilt.length > 0)
+            detail = [`${unbuilt.join(", ")}.`, incomplete && unbuilt.length === 1 ? L10n.t("Su autor publicó una versión a la que le falta código; no es un fallo de tu equipo.") : "", Object.keys(done).length > 0 ? L10n.t("Lo demás está instalado.") : ""].filter(t => t).join(" ");
         else if (errors.some(e => /lock database/.test(e)))
             detail = L10n.t("Otro programa está usando pacman. Espera a que termine y vuelve a intentarlo.");
         else
@@ -215,7 +228,7 @@ Singleton {
         if (ok)
             Toaster.toast(title, detail, "check_circle", Toast.Success);
         else if (!denied)
-            Toaster.toast(title, detail.split("\n")[0], "error", Toast.Error);
+            Toaster.toast(title, detail.split("\n")[0], "error", unbuilt.length > 0 ? Toast.Warning : Toast.Error);
     }
 
     Process {

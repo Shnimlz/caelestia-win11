@@ -182,6 +182,10 @@ No se encuentra el archivo. Comprueba el nombre e inténtalo de nuevo.</source>
         <translation>Пакетов AUR: %1</translation>
     </message>
     <message>
+        <source>%1 paquetes no se pudieron compilar</source>
+        <translation>Не удалось собрать пакетов: %1</translation>
+    </message>
+    <message>
         <source>%1 paquetes retenidos</source>
         <translation>Удержано пакетов: %1</translation>
     </message>
@@ -238,6 +242,10 @@ Se liberarán %2.</source>
         <translation>%1.
 
 Будет освобождено: %2.</translation>
+    </message>
+    <message>
+        <source>%1. Conservas la versión que tenías. Se aparta 3 días para no estorbar a las demás actualizaciones y luego se vuelve a ofrecer.</source>
+        <translation>%1. У вас остаётся прежняя версия. Обновление отложено на 3 дня, чтобы не мешать остальным, а затем будет предложено снова.</translation>
     </message>
     <message>
         <source>%1. Una versión más nueva puede quitar piezas que usan tu barra y esta ventana, y no arrancarían. No los actualices tampoco desde la terminal: espera a que los dots la admitan.</source>
@@ -310,6 +318,10 @@ Se liberarán %2.</source>
     <message>
         <source>1 paquete del AUR</source>
         <translation>1 пакет AUR</translation>
+    </message>
+    <message>
+        <source>1 paquete no se pudo compilar</source>
+        <translation>Не удалось собрать 1 пакет</translation>
     </message>
     <message>
         <source>1 paquete retenido</source>
@@ -3992,6 +4004,10 @@ Se liberarán %2.</source>
         <translation>Стр %1, стлб %2</translation>
     </message>
     <message>
+        <source>Lo demás está instalado.</source>
+        <translation>Всё остальное установлено.</translation>
+    </message>
+    <message>
         <source>Lo descargado no coincide con lo publicado, así que no se instaló nada.</source>
         <translation>Загруженное не совпадает с опубликованным, поэтому ничего не установлено.</translation>
     </message>
@@ -5580,6 +5596,10 @@ Se liberarán %2.</source>
         <translation>Переустановка</translation>
     </message>
     <message>
+        <source>Reintentar</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
         <source>Relacionado</source>
         <translation>Связанные</translation>
     </message>
@@ -6126,6 +6146,10 @@ Se liberarán %2.</source>
     <message>
         <source>Steam en casa</source>
         <translation>Steam дома</translation>
+    </message>
+    <message>
+        <source>Su autor publicó una versión a la que le falta código; no es un fallo de tu equipo.</source>
+        <translation>Автор опубликовал версию, в которой не хватает кода; ваш компьютер ни при чём.</translation>
     </message>
     <message>
         <source>Su carpeta personal se borra para siempre</source>

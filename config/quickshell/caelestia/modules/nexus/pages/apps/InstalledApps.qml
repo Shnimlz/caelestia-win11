@@ -134,7 +134,7 @@ PageBase {
             visible: !!row.pkg
             type: TextButton.Tonal
             disabled: Paquetes.running
-            text: Paquetes.running && Paquetes.targets.includes(row.pkg?.pkg) ? L10n.t("Quitando…") : L10n.t("Desinstalar")
+            text: Paquetes.running && Paquetes.kind === "quitar" && Paquetes.targets.includes(row.pkg?.pkg) ? L10n.t("Quitando…") : L10n.t("Desinstalar")
             onClicked: {
                 ask.check(row.app, row.pkg.pkg);
             }
