@@ -72,6 +72,16 @@ actualizaciones)
     err=""; a=""; b=""
     if hay checkupdates; then a=$(timeout 90 checkupdates 2>/dev/null); r=$?; [ $r -ne 0 ] && [ $r -ne 2 ] && err="No se pudo consultar los repositorios"; else err="Falta checkupdates (paquete pacman-contrib)"; fi
     for h in paru yay; do hay $h && { b=$(timeout 90 $h -Qua 2>/dev/null); break; }; done
+    # De un paquete -git, paru recuerda el commit que compiló él: si llegó de otra forma, lo anuncia siempre como nuevo.
+    # Lo que manda es el commit que lleva la versión instalada
+    b=$(while read -r n v x u; do
+        if [[ $u == latest-commit && $v =~ g([0-9a-f]{7,40})(-|$) ]]; then
+            c=${BASH_REMATCH[1]}
+            read -r url rama < <(awk -v p="[[$n]]" -F'"' '/^\[\[/{s=($0==p)} s&&/^url/{u=$2} s&&/^branch/{r=$2} END{print u, r}' "${XDG_STATE_HOME:-$HOME/.local/state}/paru/devel.toml" 2>/dev/null)
+            [[ $url == https://* && $(GIT_TERMINAL_PROMPT=0 timeout 10 git ls-remote -- "$url" "${rama:-HEAD}" 2>/dev/null) == "$c"* ]] && continue
+        fi
+        [[ -n $n ]] && printf '%s %s %s %s\n' "$n" "$v" "$x" "$u"
+    done <<<"$b")
     kernel=$([ -d "/usr/lib/modules/$(uname -r)" ] && echo false || echo true)
     { printf '%s\n' "$a" | sed 's/$/\trepo/'; printf '%s\n' "$b" | sed 's/$/\taur/'; } |
         jq -Rn --arg err "$err" --argjson kernel "$kernel" '{error:$err,reiniciar:$kernel,lista:[inputs|split("\t")|select(.[0]!="")|(.[0]|split(" ")) as $p|{name:$p[0],old:$p[1],new:$p[3],aur:(.[1]=="aur")}]}' ;;

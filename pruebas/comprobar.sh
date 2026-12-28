@@ -29,6 +29,7 @@ paso "nombres sin definir en Lua" nombres_lua
 paso "JSON" sintaxis_json
 paso "paquetes de idioma" python3 -I pruebas/idiomas.py
 paso "memoria del mouse" python3 -I -B pruebas/raton.py
+paso "actualizaciones -git de verdad" pruebas/actualizaciones.sh
 paso "nada abre una terminal" sin_terminal
 paso "acciones de sesión sin apagar el equipo" sesion_qml
 paso "sin claves ni datos privados" ./revisar.sh
