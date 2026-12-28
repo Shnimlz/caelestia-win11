@@ -26,7 +26,7 @@ buscar() {
     jq -n --argjson r "$r" --argjson v "$v" --arg repo "$repo" '{error:"",repo:$repo,version:$r.tag_name,commit:($v.commit // ""),fecha:($v.fecha // 0),shell:($v.shell // ""),
         notas:($r.body // ""),pagina:$r.html_url,publicada:$r.published_at,
         paquete:([$r.assets[]|select(.name|endswith(".tar.gz"))][0]|{url:(.browser_download_url // ""),size:(.size // 0)}),
-        suma:([$r.assets[]|select(.name|endswith(".sha256"))][0].browser_download_url // "")}'
+        suma:([$r.assets[]|select(.name|endswith(".tar.gz.sha256"))][0].browser_download_url // "")}'
 }
 
 # Con una configuración que no carga, qs también sale con 0: lo que cuenta es lo que contesta
